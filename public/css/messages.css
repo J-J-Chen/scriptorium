@@ -1,0 +1,278 @@
+/* ── Slack message workspace ───────────────────────────────────────────────
+   A fixed top-level page, parallel to Requests. Its state/window manager lives
+   in slack-messages.js so terminal/file layout and legacy Slack notifications
+   stay behaviorally isolated. */
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  clip-path: inset(50%) !important;
+}
+
+.slack-messages-page-title {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  height: 24px;
+  min-width: 0;
+  padding: 0 14px;
+  color: var(--subtext-0);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.slack-message-text {
+  margin-top: 3px;
+  color: var(--subtext-1);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.48;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.slack-message-text:empty {
+  display: none;
+}
+
+.slack-inline-emoji {
+  display: inline-block;
+  width: 1.25em;
+  height: 1.25em;
+  margin: 0 0.08em;
+  vertical-align: -0.24em;
+  object-fit: contain;
+}
+
+/* Slack mrkdwn: inline emphasis + block quotes/code carried as display ranges
+   (see slack-display.js styles/segments). Scoped to message + shared-message
+   text so the reaction chips and other reuse of the classes stay unaffected. */
+.slack-message-text strong,
+.slack-message-shared-text strong {
+  font-weight: 800;
+  color: color-mix(in srgb, var(--subtext-1) 62%, var(--text));
+}
+
+.slack-message-text em,
+.slack-message-shared-text em {
+  font-style: italic;
+}
+
+.slack-message-text s,
+.slack-message-shared-text s {
+  text-decoration-line: line-through;
+  text-decoration-color: color-mix(in srgb, currentColor 65%, transparent);
+}
+
+.slack-message-reaction-picker {
+  position: fixed;
+  z-index: 120;
+  display: grid;
+  grid-template-rows: auto auto minmax(120px, 1fr) auto;
+  width: min(350px, calc(100vw * var(--ui-scale-inv, 1) - 16px));
+  height: min(370px, calc(100vh * var(--ui-scale-inv, 1) - 16px));
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--surface-2) 72%, var(--surface-1));
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--crust) 97%, var(--surface-0));
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.56);
+  color: var(--text);
+}
+
+.slack-message-reaction-picker[hidden] {
+  display: none;
+}
+
+.slack-message-reaction-picker-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px;
+  gap: 6px;
+  padding: 8px 8px 6px;
+}
+
+.slack-message-reaction-picker-header input {
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+  padding: 4px 9px;
+  border: 1px solid var(--surface-2);
+  border-radius: 6px;
+  outline: none;
+  background: var(--mantle);
+  color: var(--text);
+  font: 10px "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+.slack-message-reaction-picker-header input:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--pink) 38%, transparent);
+}
+
+.slack-message-reaction-picker-close,
+.slack-message-reaction-picker-category,
+.slack-message-reaction-picker-option,
+.slack-message-reaction-picker-exact {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--subtext-1);
+  cursor: pointer;
+}
+
+.slack-message-reaction-picker-close {
+  display: grid;
+  width: 28px;
+  height: 30px;
+  place-items: center;
+  border-radius: 6px;
+  font-size: 17px;
+}
+
+.slack-message-reaction-picker-close:hover,
+.slack-message-reaction-picker-close:focus-visible {
+  border-color: var(--surface-2);
+  outline: none;
+  background: var(--surface-0);
+  color: var(--text);
+}
+
+.slack-message-reaction-picker-categories {
+  display: flex;
+  gap: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 0 8px 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--surface-1) 72%, transparent);
+  scrollbar-width: none;
+}
+
+.slack-message-reaction-picker-categories::-webkit-scrollbar {
+  display: none;
+}
+
+.slack-message-reaction-picker-category {
+  display: grid;
+  flex: 0 0 27px;
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  place-items: center;
+  border-radius: 5px;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.slack-message-reaction-picker-category:hover,
+.slack-message-reaction-picker-category:focus-visible {
+  border-color: var(--surface-2);
+  outline: none;
+  background: var(--surface-0);
+}
+
+.slack-message-reaction-picker-category[aria-selected="true"] {
+  border-color: color-mix(in srgb, var(--pink) 62%, var(--surface-1));
+  background: color-mix(in srgb, var(--pink) 14%, transparent);
+  color: var(--pink);
+}
+
+.slack-message-reaction-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+  grid-auto-rows: 36px;
+  align-content: start;
+  gap: 3px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 7px 8px;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+
+.slack-message-reaction-picker-grid.is-empty {
+  display: grid;
+  place-items: center;
+}
+
+.slack-message-reaction-picker-option {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  height: 36px;
+  padding: 0;
+  place-items: center;
+  border-radius: 6px;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.slack-message-reaction-picker-option img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.slack-message-reaction-picker-option:hover:not(:disabled),
+.slack-message-reaction-picker-option:focus-visible {
+  border-color: color-mix(in srgb, var(--blue) 48%, var(--surface-1));
+  outline: none;
+  background: color-mix(in srgb, var(--blue) 13%, transparent);
+}
+
+.slack-message-reaction-picker-option.is-selected {
+  border-color: color-mix(in srgb, var(--green) 42%, var(--surface-1));
+  background: color-mix(in srgb, var(--green) 12%, transparent);
+  cursor: default;
+  opacity: 0.58;
+}
+
+.slack-message-reaction-picker-option.is-selected::after {
+  position: absolute;
+  right: 1px;
+  bottom: 0;
+  color: var(--green);
+  content: "✓";
+  font: 700 8px "SFMono-Regular", Consolas, monospace;
+}
+
+.slack-message-reaction-picker-exact {
+  grid-column: 1 / -1;
+  align-self: start;
+  min-height: 32px;
+  padding: 5px 9px;
+  border-color: var(--surface-2);
+  border-radius: 6px;
+  background: var(--mantle);
+  font: 10px "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  text-align: left;
+}
+
+.slack-message-reaction-picker-exact:hover,
+.slack-message-reaction-picker-exact:focus-visible {
+  border-color: var(--pink);
+  outline: none;
+  color: var(--pink);
+}
+
+.slack-message-reaction-picker-status {
+  min-height: 23px;
+  overflow: hidden;
+  padding: 5px 9px 6px;
+  border-top: 1px solid color-mix(in srgb, var(--surface-1) 72%, transparent);
+  color: var(--overlay-1);
+  font: 8.5px "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slack-messages-search-overlay,
+.slack-message-wake-dialog,
+.linear-plan-search-overlay {
+  z-index: 50;
+}
+

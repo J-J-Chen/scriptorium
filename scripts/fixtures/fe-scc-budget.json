@@ -1,0 +1,14 @@
+{
+  "sccs": [
+    {
+      "name": "window manager",
+      "why": "intentional runtime-only cycle among the four (public/js/CLAUDE.md, app.js)",
+      "modules": [
+        "public/js/layout.js",
+        "public/js/terminals.js",
+        "public/js/window.js",
+        "public/js/workspace.js"
+      ]
+    }
+  ]
+}

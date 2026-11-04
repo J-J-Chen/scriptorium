@@ -1,0 +1,12 @@
+{
+  "agent": "codex",
+  "version": "0.164.0",
+  "scenario": "turn-finished",
+  "recorded": null,
+  "synthetic": true,
+  "source": "probe-ai-activity.mjs: codex working, codex completion",
+  "timeline": [
+    {"event": 0, "state": "busy"},
+    {"event": 1, "state": "finished"}
+  ]
+}

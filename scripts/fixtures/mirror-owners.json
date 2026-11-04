@@ -1,0 +1,6 @@
+{
+  "owners": ["terminal-host.js", "terminal-screen.js"],
+  "allowedReads": {
+    "server.js": ["= promotion.screen;"]
+  }
+}

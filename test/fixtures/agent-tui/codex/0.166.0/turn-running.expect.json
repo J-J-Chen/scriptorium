@@ -1,0 +1,13 @@
+{
+  "agent": "codex",
+  "version": "0.166.0",
+  "scenario": "turn-running",
+  "recorded": "2026-11-03",
+  "synthetic": false,
+  "source": "scripts/record-agent-fixture.mjs --steps steps/turn-running.json",
+  "castSha256": "8f47636c9bde46b5aedfebe5ccd9e196a0433afcc6542b6488669317b9588e40",
+  "timeline": [
+    {"event": 40, "state": "idle"},
+    {"event": 90, "state": "busy"}
+  ]
+}

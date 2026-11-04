@@ -1,0 +1,344 @@
+.workspace {
+  display: grid;
+  grid-template-columns: var(--left-bar-width, 380px) 6px minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.left-bar-splitter {
+  background: color-mix(in srgb, var(--surface-0) 80%, var(--crust));
+  cursor: col-resize;
+}
+
+.left-bar-splitter:hover,
+.left-bar-splitter.dragging {
+  background: var(--blue);
+}
+
+.tree-pane {
+  display: grid;
+  /* row 1 = the WAKE strip (hot loops + awake tasks; auto — 0 when hidden/empty,
+     bounded when populated); row 2 = pane-header; row 3 = the workspace tree.
+     The children are PINNED to their rows below: hiding #wakeStrip sets it
+     display:none, which removes it from the grid ENTIRELY (an empty `auto` track
+     does NOT hold its slot). Without explicit placement, auto-placement then
+     reflows .pane-header into row 1 and #tree into the fixed 42px row 2, leaving
+     the 1fr row 3 empty — #tree collapses to a sliver and its rows are clipped by
+     overflow:hidden (the "sidebar vanished after clearing the last hot loop"
+     bug). Pinning #tree to row 3 keeps it in the 1fr track regardless. */
+  grid-template-rows: auto 42px minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--mantle) 92%, transparent);
+}
+
+.tree-pane > .wake-strip {
+  grid-row: 1;
+}
+.tree-pane > .pane-header {
+  grid-row: 2;
+}
+.tree-pane > .tree {
+  grid-row: 3;
+}
+
+.pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px 8px 14px;
+  border-bottom: 1px solid var(--surface-0);
+  color: var(--subtext-0);
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.icon-button {
+  display: inline-grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: var(--surface-0);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.icon-button:hover,
+.icon-button:focus-visible,
+.tree-row:focus-visible,
+.tab:focus-visible,
+.search-result:focus-visible,
+.terminal-close:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+.tree {
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 8px 8px 20px;
+  scroll-behavior: smooth;
+}
+
+.keyboard-sink {
+  position: fixed;
+  left: -1000px;
+  top: -1000px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The tree is a scroll container, so the browser's keyboard-focusable-scroller
+   behavior gives it a focus ring when scrolling/clicking clips to a blue rail on
+   the left (the .tree-pane's overflow:hidden crops the rest). We show our own
+   .focused rail instead — same as .requests-list. */
+.tree:focus {
+  outline: none;
+}
+
+.tree.focused {
+  box-shadow: inset 3px 0 0 var(--blue);
+}
+
+.date-group {
+  padding: 22px 8px 8px;
+  color: var(--mauve);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.date-group:first-child {
+  padding-top: 14px;
+}
+
+/* The sidebar's per-date list (workspace.js renderWorkspaceTree): plain
+   blocks, so its rows lay out exactly as they did as the tree's children. */
+.tree-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tree-item {
+  display: block;
+}
+
+.tree-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22px;
+  align-items: center;
+  width: 100%;
+  min-height: 38px;
+  margin: 1px 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--subtext-1);
+  cursor: pointer;
+  text-align: left;
+}
+
+.workspace-row {
+  position: relative;
+  min-height: 42px;
+  padding: 5px 8px 6px 0;
+}
+
+.tree-row:hover {
+  background: color-mix(in srgb, var(--surface-0) 78%, transparent);
+  color: var(--text);
+}
+
+.tree-row.selected {
+  background: color-mix(in srgb, var(--blue) 22%, var(--surface-0));
+  color: var(--text);
+}
+
+.tree-row.open-file {
+  border-color: var(--mauve);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--mauve) 22%, transparent), transparent 72%),
+    color-mix(in srgb, var(--surface-0) 86%, var(--base));
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mauve) 42%, transparent);
+}
+
+.tree-row.open-file::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 7px;
+  bottom: 7px;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--mauve);
+}
+
+/* Sidebar workspace rows carry class `tree-row workspace-row` (see
+   renderWorkspaceTree), so the activity coloring MUST select `.workspace-row` —
+   the old `.report-row` selectors were dead leftovers from the pre-workspaces
+   report-list and matched nothing, so the sidebar never breathed. The colored
+   left bar rides an inset box-shadow (the rows have no base left border to
+   recolor); the pulse class is removed once the pulse window ends, so the
+   static bar+tint takes over after the animation. */
+.workspace-row.report-ai-running {
+  box-shadow: inset 2px 0 0 color-mix(in srgb, var(--green) 80%, transparent);
+}
+
+.workspace-row.report-ai-waiting {
+  background: color-mix(in srgb, var(--yellow) 20%, var(--surface-0));
+  color: var(--text);
+  box-shadow: inset 2px 0 0 var(--yellow);
+}
+
+.workspace-row.report-ai-finished {
+  background: color-mix(in srgb, var(--blue) 20%, var(--surface-0));
+  color: var(--text);
+  box-shadow: inset 2px 0 0 var(--blue);
+}
+
+.workspace-row.report-ai-finished.report-ai-pulse {
+  animation: report-finished-pulse 5s ease-out forwards;
+}
+
+.workspace-row.report-ai-waiting.report-ai-pulse {
+  animation: report-waiting-pulse 5s ease-out forwards;
+}
+
+@keyframes report-finished-pulse {
+  0% {
+    background: color-mix(in srgb, var(--blue) 76%, var(--surface-0));
+    box-shadow: inset 0 0 0 1px var(--blue);
+  }
+
+  8% {
+    background: color-mix(in srgb, var(--blue) 24%, var(--surface-0));
+    box-shadow: inset 0 0 0 1px transparent;
+  }
+
+  16% {
+    background: color-mix(in srgb, var(--blue) 68%, var(--surface-0));
+    box-shadow: inset 0 0 0 1px var(--blue);
+  }
+
+  28% {
+    background: color-mix(in srgb, var(--blue) 24%, var(--surface-0));
+    box-shadow: inset 0 0 0 1px transparent;
+  }
+
+  42% {
+    background: color-mix(in srgb, var(--blue) 58%, var(--surface-0));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 70%, transparent);
+  }
+
+  60% {
+    background: color-mix(in srgb, var(--blue) 26%, var(--surface-0));
+    box-shadow: inset 0 0 0 1px transparent;
+  }
+
+  78% {
+    background: color-mix(in srgb, var(--blue) 42%, var(--surface-0));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 46%, transparent);
+  }
+
+  100% {
+    background: color-mix(in srgb, var(--blue) 24%, var(--surface-0));
+    box-shadow: inset 0 0 0 1px transparent;
+  }
+}
+
+/* Same fast-then-slowing rhythm as the blue finished pulse, in yellow, for a
+   workspace that's waiting on input. */
+@keyframes report-waiting-pulse {
+  0% {
+    background: color-mix(in srgb, var(--yellow) 76%, var(--surface-0));
+    box-shadow: inset 0 0 0 1px var(--yellow);
+  }
+
+  8% {
+    background: color-mix(in srgb, var(--yellow) 24%, var(--surface-0));
+    box-shadow: inset 0 0 0 1px transparent;
+  }
+
+  16% {
+    background: color-mix(in srgb, var(--yellow) 68%, var(--surface-0));
+    box-shadow: inset 0 0 0 1px var(--yellow);
+  }
+
+  28% {
+    background: color-mix(in srgb, var(--yellow) 24%, var(--surface-0));
+    box-shadow: inset 0 0 0 1px transparent;
+  }
+
+  42% {
+    background: color-mix(in srgb, var(--yellow) 58%, var(--surface-0));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--yellow) 70%, transparent);
+  }
+
+  60% {
+    background: color-mix(in srgb, var(--yellow) 26%, var(--surface-0));
+    box-shadow: inset 0 0 0 1px transparent;
+  }
+
+  78% {
+    background: color-mix(in srgb, var(--yellow) 42%, var(--surface-0));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--yellow) 46%, transparent);
+  }
+
+  100% {
+    background: color-mix(in srgb, var(--yellow) 24%, var(--surface-0));
+    box-shadow: inset 0 0 0 1px transparent;
+  }
+}
+
+.tree-row.open-file.selected {
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--mauve) 28%, transparent), transparent 72%),
+    color-mix(in srgb, var(--blue) 20%, var(--surface-0));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--blue) 58%, transparent),
+    inset 3px 0 0 var(--mauve);
+}
+
+.tree-row .label {
+  overflow: hidden;
+  min-width: 0;
+  padding: 0 8px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tree-row .badge {
+  color: var(--peach);
+  font-size: 12px;
+  font-weight: 900;
+  grid-column: 2;
+  text-align: center;
+}
+
+.window-layout {
+  display: grid;
+  grid-template-columns: minmax(420px, 1fr) 0 0;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--crust);
+}
+

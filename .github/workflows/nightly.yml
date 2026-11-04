@@ -1,0 +1,187 @@
+# The nightly full run (phase 5 increment 5.4). Every job runs on a dispatch,
+# and on the schedule only where the CI_NIGHTLY variable is `true` (set on the
+# public repo only, so the private one never spends scheduled minutes):
+# macOS on every tier, macOS unit on Node 26 (the owner's
+# runtime and the ABI the source-built pty module targets), the Slack relay
+# (its probes and its own lock's audit), Ubuntu on every tier, advisory, and
+# coverage over the unit and integration tiers (5.6: the report an artifact,
+# its summary the job's, failing only below test/coverage-floor.json). A
+# dispatch with `only: coverage` runs the coverage job alone (Ubuntu, no macOS
+# minutes).
+# Actions are pinned to full commit SHAs, the tag beside each. ci.yml runs on
+# every change; docs/agents/process-hygiene.md ("CI") owns both files.
+name: nightly
+
+on:
+  schedule:
+    - cron: "17 7 * * *"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "all: every job; coverage: the Ubuntu coverage job alone"
+        type: choice
+        options: [all, coverage]
+        default: all
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  macos-full:
+    if: (github.event_name == 'workflow_dispatch' && inputs.only != 'coverage') || (github.event_name == 'schedule' && vars.CI_NIGHTLY == 'true')
+    runs-on: macos-latest
+    timeout-minutes: 150
+    env:
+      PROBE_TIME_SCALE: "2"
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      # The probe servers spawn $SHELL in their terminals, and the runner's login
+      # shell is bash 3.2: the terminal probes test the generated zsh rc (its
+      # markers, invocation tokens and mode reset), so give them zsh.
+      SHELL: /bin/zsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - id: deps
+        run: npm ci
+      - run: echo "PROBE_ARTIFACT_DIR=$RUNNER_TEMP/probe-artifacts" >> "$GITHUB_ENV"
+      - run: npm run lint && npm run deexport:check && npm run lint:server
+      - run: npm run typecheck
+      - if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: npm run test:all -- --junit "$RUNNER_TEMP/all.xml"
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nightly-macos-full
+          path: |
+            ${{ runner.temp }}/all.xml
+            ${{ runner.temp }}/probe-artifacts
+          if-no-files-found: ignore
+          retention-days: 14
+
+  macos-node26:
+    if: (github.event_name == 'workflow_dispatch' && inputs.only != 'coverage') || (github.event_name == 'schedule' && vars.CI_NIGHTLY == 'true')
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: echo "PROBE_ARTIFACT_DIR=$RUNNER_TEMP/probe-artifacts" >> "$GITHUB_ENV"
+      - run: npm run lint && npm run lint:server
+      - run: node scripts/probe-run.mjs --tier unit --junit "$RUNNER_TEMP/unit.xml"
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nightly-macos-node26
+          path: |
+            ${{ runner.temp }}/unit.xml
+            ${{ runner.temp }}/probe-artifacts
+          if-no-files-found: ignore
+          retention-days: 14
+
+  relay:
+    if: (github.event_name == 'workflow_dispatch' && inputs.only != 'coverage') || (github.event_name == 'schedule' && vars.CI_NIGHTLY == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm ci --prefix cloudflare/slack-relay
+      - run: echo "PROBE_ARTIFACT_DIR=$RUNNER_TEMP/probe-artifacts" >> "$GITHUB_ENV"
+      - run: npm run probe:slack-relay
+      - if: ${{ !cancelled() }}
+        run: npm audit --prefix cloudflare/slack-relay --audit-level=high
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nightly-relay
+          path: ${{ runner.temp }}/probe-artifacts
+          if-no-files-found: ignore
+          retention-days: 14
+
+  ubuntu-full:
+    if: (github.event_name == 'workflow_dispatch' && inputs.only != 'coverage') || (github.event_name == 'schedule' && vars.CI_NIGHTLY == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    continue-on-error: true
+    env:
+      PROBE_TIME_SCALE: "2"
+      # The probe terminals spawn $SHELL; the terminal probes test the zsh rc.
+      SHELL: /usr/bin/zsh
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y zsh sqlite3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: echo "PROBE_ARTIFACT_DIR=$RUNNER_TEMP/probe-artifacts" >> "$GITHUB_ENV"
+      - run: npm run test:all -- --junit "$RUNNER_TEMP/all.xml"
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nightly-ubuntu-full
+          path: |
+            ${{ runner.temp }}/all.xml
+            ${{ runner.temp }}/probe-artifacts
+          if-no-files-found: ignore
+          retention-days: 14
+
+  coverage:
+    if: github.event_name == 'workflow_dispatch' || vars.CI_NIGHTLY == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PROBE_TIME_SCALE: "2"
+      SHELL: /usr/bin/zsh
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y zsh sqlite3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: echo "PROBE_ARTIFACT_DIR=$RUNNER_TEMP/probe-artifacts" >> "$GITHUB_ENV"
+      - run: npm run coverage -- --out "$RUNNER_TEMP/coverage"
+      - if: ${{ !cancelled() }}
+        run: |
+          if [ -f "$RUNNER_TEMP/coverage/summary.txt" ]; then
+            { echo '```'; cat "$RUNNER_TEMP/coverage/summary.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nightly-coverage
+          path: ${{ runner.temp }}/coverage/report
+          if-no-files-found: error
+          retention-days: 14

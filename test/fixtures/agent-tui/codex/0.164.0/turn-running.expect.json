@@ -1,0 +1,14 @@
+{
+  "agent": "codex",
+  "version": "0.164.0",
+  "scenario": "turn-running",
+  "recorded": null,
+  "synthetic": true,
+  "source": "probe-ai-activity.mjs: the Working rows, the ctrl-c transient, a read inside a synchronized update (raw bottom rows)",
+  "timeline": [
+    {"event": 0, "state": "busy"},
+    {"event": 1, "state": "unknown"},
+    {"event": 2, "state": "idle", "footer": "interrupted"},
+    {"event": 3, "state": "busy"}
+  ]
+}

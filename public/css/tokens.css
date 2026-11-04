@@ -1,0 +1,118 @@
+:root {
+  color-scheme: dark;
+
+  /* ── Color: Catppuccin Mocha — SINGLE SOURCE OF TRUTH ───────────────────
+     Swap the whole scheme by replacing the values in this :root block (keep
+     the token names); the light theme overrides them in the
+     :root[data-theme="light"] block below (core/theme.js). Every other color
+     in the app — all component CSS and the xterm terminal theme
+     (js/core/constants.js, resolved at runtime via getComputedStyle) —
+     derives from these tokens. The only colors NOT keyed here are material
+     effects (black drop-shadows, neutral white/black scrim alphas). */
+  --base: #1e1e2e;
+  --mantle: #181825;
+  --crust: #11111b;
+  --surface-0: #313244;
+  --surface-1: #45475a;
+  --surface-2: #585b70;
+  --overlay-0: #6c7086;
+  --overlay-1: #7f849c;
+  --overlay-2: #9399b2;
+  --text: #cdd6f4;
+  --subtext-0: #a6adc8;
+  --subtext-1: #bac2de;
+  --blue: #89b4fa;
+  --green: #a6e3a1;
+  --teal: #94e2d5;
+  --mauve: #cba6f7;
+  --pink: #f5c2e7;
+  --peach: #fab387;
+  --red: #f38ba8;
+  --yellow: #f9e2af;
+  --rosewater: #f5e0dc;
+  --flamingo: #f2cdcd;
+  --maroon: #eba0ac;
+  --sky: #89dceb;
+  --sapphire: #74c7ec;
+  --lavender: #b4befe;
+
+  /* Semantic roles — derive from the palette above; remap meaning here
+     without touching component CSS. */
+  --accent-warn: var(--peach);            /* warnings / "late" states */
+  /* Muted TEXT (hints, counts, times, key legends): at least 4.5:1 on --base
+     and on --surface-0, in each theme (test/unit/contrast.test.mjs). --overlay-0
+     is 3.4:1 and 2.6:1, so it stays for what is not read as text: borders,
+     separators, list markers, icon-only toggles and off/disabled states. */
+  --text-muted: #979db6;
+  --border-0: rgba(255, 255, 255, 0.08);  /* hairline divider on dark surfaces */
+  --iframe-bg: #ffffff;                   /* hosts external web pages; intentionally light, not a scheme color */
+  /* The xterm palette's greys (js/core/constants.js): the dark scheme draws
+     ANSI black/white from the surfaces/subtexts, a light one the other way. */
+  --terminal-black: var(--surface-1);
+  --terminal-bright-black: var(--surface-2);
+  --terminal-white: var(--subtext-1);
+  --terminal-bright-white: var(--subtext-0);
+  /* What shows under a terminal's last whole row: xterm.css paints its
+     viewport #000; the dark theme keeps that, a light one lets the
+     terminal's own background show. */
+  --terminal-viewport-bg: #000;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial,
+    sans-serif;
+}
+
+/* The light theme (Settings → Display; core/theme.js sets data-theme): the
+   same tokens, from Catppuccin Latte (its surfaces as they are) but darkened
+   to read at AA the way Mocha's do on the dark base (test/unit/contrast.test.mjs):
+   - the greys sit on Latte's base -> text line, past its text, in the dark
+     ramp's order and steps: text 11.4:1, subtexts 9.3 and 7.4, --text-muted
+     6.2 (4.5 on --surface-0), overlays 5.8, 5.1 (4.5 on --mantle) and 3.4;
+   - each accent keeps its hue, darkened until it reads at 4.5:1 on its own
+     tints (below), so it reads as text on --surface-0, --crust, --mantle and
+     --base too, and --base/--mantle/--crust text reads on it, as --crust does
+     on Mocha's.
+   This block sets only tokens and color-scheme. Where no token reaches AA
+   (a mid-tone tint, grey text on a parent's accent tint, a black scrim), a
+   `:root[data-theme="light"] <selector>` rule beside the dark rule overrides
+   it in light only; each says why. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --base: #eff1f5;
+  --mantle: #e6e9ef;
+  --crust: #dce0e8;
+  --surface-0: #ccd0da;
+  --surface-1: #bcc0cc;
+  --surface-2: #acb0be;
+  --overlay-0: #7e8194;
+  --overlay-1: #62657c;
+  --overlay-2: #595c75;
+  --text: #2c2f4e;
+  --subtext-0: #494c66;
+  --subtext-1: #3a3d5a;
+  /* Accents: Latte's hues, darkened in OKLCH (chroma clipped to sRGB) until
+     each reads at 4.5:1 as text on its own tint, up to 18% over --surface-0
+     and 26% over --mantle or --base: the heaviest tints a rule sets accent
+     text on (test/unit/contrast.test.mjs). */
+  --blue: #003bae;
+  --green: #125300;
+  --teal: #005054;
+  --mauve: #5f00b4;
+  --pink: #810a6a;
+  --peach: #7e2c00;
+  --red: #8c0021;
+  --yellow: #683e00;
+  --rosewater: #793022;
+  --flamingo: #81252c;
+  --maroon: #8c0020;
+  --sky: #004c6d;
+  --sapphire: #004f5c;
+  --lavender: #3238a8;
+  --text-muted: #545770;
+  --border-0: rgba(0, 0, 0, 0.1);
+  --terminal-black: var(--subtext-1);
+  --terminal-bright-black: var(--subtext-0);
+  --terminal-white: var(--surface-2);
+  --terminal-bright-white: var(--surface-1);
+  --terminal-viewport-bg: transparent;
+}
+

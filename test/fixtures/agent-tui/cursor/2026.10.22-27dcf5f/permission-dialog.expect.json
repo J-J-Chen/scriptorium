@@ -1,0 +1,14 @@
+{
+  "agent": "cursor",
+  "version": "2026.10.22-27dcf5f",
+  "scenario": "permission-dialog",
+  "recorded": "2026-11-04",
+  "synthetic": false,
+  "source": "scripts/record-agent-fixture.mjs --steps steps/permission-dialog.json",
+  "castSha256": "5f7ba5e32a9520d227ca3beed34736b026dc9c0539ee2b04b1b893a29c55ccdf",
+  "timeline": [
+    {"event": 3, "state": "idle"},
+    {"event": 13, "state": "busy"},
+    {"event": 26, "state": "waiting"}
+  ]
+}

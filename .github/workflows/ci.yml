@@ -1,0 +1,245 @@
+# CI on every change (phase 5 increment 5.4). The `plan` job picks a profile
+# from the event and the repo's visibility, never from a variable: a dispatch
+# takes its `profile` input; otherwise a public repo runs `full` (unit on
+# macOS and Ubuntu x Node 22 and 24, plus integration-macos and quickstart:
+# the README's quick start on a clean runner), a push to a
+# private one runs `skip` (the plan alone: every landing already passed its
+# gates locally; owner, Q-CI-PUSH 2026-10-31) and a private pull request runs
+# `lean` (unit on Ubuntu x Node 24 only), so the private origin spends no
+# macOS minutes and a ship's push no test minutes. In `full`, Ubuntu is advisory (continue-on-error)
+# until the CI_UBUNTU_REQUIRED variable is `true`; in `lean` it is the only
+# test job, so it counts. The `audit` job checks the shipped dependencies and
+# is never a required check. Actions are pinned to full commit SHAs, the tag
+# beside each. The `secrets` job runs gitleaks (a pinned, checksum-verified
+# release) with .gitleaks.toml over the checked-out tree (phase 1 increment
+# 1.12). A push runs `audit` and `secrets` only on a public repo. The nightly
+# run is nightly.yml. docs/agents/process-hygiene.md ("CI") owns this file.
+name: ci
+run-name: ci (${{ inputs.profile || 'auto' }})
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: "full: the unit matrix, integration-macos and quickstart; lean: unit on Ubuntu x Node 24"
+        type: choice
+        options: [full, lean]
+        default: full
+
+permissions:
+  contents: read
+
+# A pull request has one group per ref, and a newer commit cancels its older
+# run. A push or a dispatch has one group per commit, so no run on main is ever
+# cancelled or replaced while it waits: each merge commit keeps its result.
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      profile: ${{ steps.plan.outputs.profile }}
+      unit: ${{ steps.plan.outputs.unit }}
+      integration: ${{ steps.plan.outputs.integration }}
+    steps:
+      - id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_PROFILE: ${{ inputs.profile }}
+          PRIVATE: ${{ github.event.repository.private }}
+        run: |
+          # Only an explicit `false` is public: a missing field plans lean.
+          if [ "$EVENT" = workflow_dispatch ]; then
+            profile="$INPUT_PROFILE"
+          elif [ "$PRIVATE" = false ]; then
+            profile=full
+          elif [ "$EVENT" = push ]; then
+            profile=skip
+          else
+            profile=lean
+          fi
+          case "$profile" in
+            full)
+              unit='{"os":["macos-latest","ubuntu-latest"],"node":["22","24"]}'
+              integration=true
+              ;;
+            lean|skip)
+              unit='{"os":["ubuntu-latest"],"node":["24"]}'
+              integration=false
+              ;;
+            *)
+              echo "::error::unknown profile '$profile' (want full or lean)"
+              exit 1
+              ;;
+          esac
+          # A skipped job passes a required check, so a public pull request
+          # without integration-macos and quickstart (both follow
+          # `integration`) fails here instead.
+          if [ "$PRIVATE" = false ] && [ "$EVENT" = pull_request ] && [ "$integration" != true ]; then
+            echo "::error::a pull request on a public repo must run integration-macos and quickstart (profile $profile)"
+            exit 1
+          fi
+          {
+            echo "profile=$profile"
+            echo "unit=$unit"
+            echo "integration=$integration"
+          } >> "$GITHUB_OUTPUT"
+          echo "ci profile **$profile** ($EVENT, private: ${PRIVATE:-unknown}); unit $unit; integration-macos and quickstart: $integration" >> "$GITHUB_STEP_SUMMARY"
+
+  unit:
+    needs: plan
+    name: unit (${{ matrix.os }}, ${{ matrix.node }})
+    if: needs.plan.outputs.profile != 'skip'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    continue-on-error: ${{ matrix.os == 'ubuntu-latest' && needs.plan.outputs.profile == 'full' && vars.CI_UBUNTU_REQUIRED != 'true' }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.unit) }}
+    steps:
+      - name: Install zsh and sqlite3
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y zsh sqlite3
+      # Full history: some probes read files at older commits (`git show <sha>:<file>`).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: echo "PROBE_ARTIFACT_DIR=$RUNNER_TEMP/probe-artifacts" >> "$GITHUB_ENV"
+      - run: npm run lint
+      - run: npm run deexport:check
+      - run: npm run lint:server
+      # A change that needs upgrade notes adds one (docs/operations.md "Releases").
+      - if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/check-upgrade-notes.mjs --base "$BASE_SHA"
+      - run: npm run typecheck
+      - run: node scripts/probe-run.mjs --tier unit --junit "$RUNNER_TEMP/unit.xml"
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unit-${{ matrix.os }}-node${{ matrix.node }}
+          path: |
+            ${{ runner.temp }}/unit.xml
+            ${{ runner.temp }}/probe-artifacts
+          if-no-files-found: ignore
+          retention-days: 14
+
+  integration-macos:
+    needs: plan
+    if: needs.plan.outputs.integration == 'true'
+    name: integration-macos
+    runs-on: macos-latest
+    timeout-minutes: 60
+    env:
+      PROBE_TIME_SCALE: "2"
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      # The probe servers spawn $SHELL in their terminals, and the runner's login
+      # shell is bash 3.2: the terminal probes test the generated zsh rc (its
+      # markers, invocation tokens and mode reset), so give them zsh.
+      SHELL: /bin/zsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - id: deps
+        run: npm ci
+      - run: echo "PROBE_ARTIFACT_DIR=$RUNNER_TEMP/probe-artifacts" >> "$GITHUB_ENV"
+      # Each tier reports even when an earlier one failed.
+      - run: npm run test:integration -- --junit "$RUNNER_TEMP/integration.xml"
+      - if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: npm run test:terminal -- --junit "$RUNNER_TEMP/terminal.xml"
+      # Chrome is preinstalled on the image; fe-smoke is gate:fe's browser half.
+      - if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: npm run test:browser -- --junit "$RUNNER_TEMP/browser.xml"
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: integration-macos
+          path: |
+            ${{ runner.temp }}/*.xml
+            ${{ runner.temp }}/probe-artifacts
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # The README's quick start as a stranger runs it (phase 1 increment 1.15d):
+  # scripts/ci-quickstart.sh runs the block's npm ci, doctor and npm start
+  # itself, then checks the state landed in the default per-user dir (a path
+  # with a space) and not in the checkout. Wherever integration-macos runs, so
+  # the plan's public-PR guard covers it too.
+  quickstart:
+    needs: plan
+    if: needs.plan.outputs.integration == 'true'
+    runs-on: macos-latest
+    timeout-minutes: 20
+    env:
+      # A Mac's login shell, which the terminal it opens runs; the runner's is bash.
+      SHELL: /bin/zsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: scripts/ci-quickstart.sh
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: quickstart
+          path: ${{ runner.temp }}/quickstart
+          if-no-files-found: ignore
+          retention-days: 14
+
+  audit:
+    if: github.event_name != 'push' || !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - run: npm audit --omit=dev --audit-level=high
+
+  secrets:
+    if: github.event_name != 'push' || !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      # gitleaks_8.30.1_checksums.txt's line for the linux_x64 archive.
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install gitleaks (pinned, checksum-verified)
+        run: |
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/$archive" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/$archive"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/$archive" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" gitleaks
+      - name: Scan the tree
+        run: '"$RUNNER_TEMP/gitleaks" dir --config .gitleaks.toml --redact --no-banner .'

@@ -1,0 +1,1442 @@
+/* --- Top-bar chips (the shared chip-* frame; mauve is Linear's look) ------- */
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid color-mix(in srgb, var(--mauve) 50%, var(--surface-1));
+  border-radius: 9px;
+  background: var(--surface-0);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.chip-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--mauve);
+  cursor: pointer;
+  font: inherit;
+  line-height: 1;
+}
+
+.chip-toggle:hover,
+.chip.open .chip-toggle,
+.chip.is-inbox-open .chip-toggle {
+  background: color-mix(in srgb, var(--mauve) 18%, transparent);
+}
+
+.chip-glyph {
+  display: block;
+  flex: none;
+}
+
+.chip-count {
+  min-width: 16px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: var(--mauve);
+  color: var(--crust);
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.chip-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--subtext-0);
+  cursor: pointer;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.chip-clear:hover {
+  background: color-mix(in srgb, var(--red) 22%, transparent);
+  color: var(--red);
+}
+
+.notif-dnd-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--subtext-0);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.notif-dnd-toggle svg {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.notif-dnd-slash {
+  opacity: 0;
+}
+
+.chip.has-notifs .notif-dnd-toggle,
+.gcal-widget.has-events .notif-dnd-toggle,
+.chip.is-empty .notif-dnd-toggle {
+  display: inline-flex;
+}
+
+.notif-dnd-toggle:hover {
+  background: color-mix(in srgb, var(--mauve) 18%, transparent);
+  color: var(--mauve);
+}
+
+.chip.is-dnd .notif-dnd-toggle {
+  background: color-mix(in srgb, var(--mauve) 22%, transparent);
+  color: var(--mauve);
+}
+
+.chip.is-dnd .notif-dnd-slash {
+  opacity: 1;
+}
+
+.notif-dnd-toggle[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.55;
+}
+
+/* --- Notification center / watchdog (red = something needs attention) ------ */
+.notif-watchdog {
+  border-color: color-mix(in srgb, var(--red) 55%, var(--surface-1));
+}
+
+.notif-watchdog .notif-watchdog-toggle {
+  color: var(--red);
+}
+
+.notif-watchdog .notif-watchdog-toggle:hover,
+.notif-watchdog.open .notif-watchdog-toggle {
+  background: color-mix(in srgb, var(--red) 18%, transparent);
+}
+
+.notif-watchdog-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--crust);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.notif-watchdog.is-offline .notif-watchdog-glyph {
+  background: var(--yellow);
+}
+
+.notif-watchdog-count {
+  min-width: 16px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--crust);
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.notif-watchdog-count:empty {
+  display: none;
+}
+
+.notif-watchdog-dropdown {
+  border-color: color-mix(in srgb, var(--red) 30%, var(--surface-1));
+}
+
+.notif-watchdog-row {
+  position: relative;
+  padding: 8px 28px 8px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.notif-watchdog-row + .notif-watchdog-row {
+  margin-top: 4px;
+}
+
+.notif-watchdog-row.is-transport {
+  color: var(--yellow);
+}
+
+.notif-watchdog-row.is-empty {
+  color: var(--subtext-0);
+}
+
+.notif-watchdog-row-title {
+  font-weight: 700;
+}
+
+.notif-watchdog-row-body {
+  margin-top: 2px;
+  color: var(--subtext-1);
+  word-break: break-word;
+}
+
+.notif-watchdog-dismiss {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 18px;
+  height: 18px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--subtext-0);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.notif-watchdog-dismiss:hover {
+  background: color-mix(in srgb, var(--red) 22%, transparent);
+  color: var(--red);
+}
+
+.notif-watchdog-kill,
+.notif-toast-kill {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 10px;
+  border: 1px solid color-mix(in srgb, var(--red) 55%, transparent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--red) 16%, transparent);
+  color: var(--red);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.notif-watchdog-kill:hover,
+.notif-toast-kill:hover {
+  background: color-mix(in srgb, var(--red) 30%, transparent);
+}
+
+/* A system card's fix-it link (an <a>) styled like the watchdog's buttons. */
+.notif-watchdog-link {
+  text-decoration: none;
+}
+
+.chip-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  width: 340px;
+  max-height: min(calc(70vh * var(--ui-scale-inv, 1)), 460px);
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--surface-1);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--mantle) 92%, transparent);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.chip-dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px 8px;
+  color: var(--subtext-0);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* The running total, as a small badge on the top-left of the panel. */
+.chip-dropdown-count {
+  min-width: 16px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: var(--mauve);
+  color: var(--crust);
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.chip-notif {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 30px 9px 11px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.chip-notif:hover {
+  background: var(--surface-0);
+}
+
+.chip-notif + .chip-notif {
+  margin-top: 2px;
+}
+
+/* The latest notification is surfaced as a prominent summary card at the top. */
+.chip-notif.is-featured {
+  margin-bottom: 4px;
+  padding: 11px 30px 11px 12px;
+  border: 1px solid color-mix(in srgb, var(--mauve) 32%, transparent);
+  background: color-mix(in srgb, var(--mauve) 12%, transparent);
+}
+
+.chip-notif.is-featured:hover {
+  background: color-mix(in srgb, var(--mauve) 18%, transparent);
+}
+
+.chip-notif-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--mauve);
+}
+
+.chip-notif-latest {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mauve) 26%, transparent);
+  color: var(--mauve);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+
+.chip-notif-summary {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--subtext-1);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.chip-notif-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.chip-notif-meta {
+  font-size: 11px;
+  color: var(--subtext-0);
+}
+
+.chip-notif-close {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--subtext-0);
+  cursor: pointer;
+  font-size: 11px;
+  line-height: 1;
+  opacity: 0;
+}
+
+.chip-notif:hover .chip-notif-close {
+  opacity: 1;
+}
+
+.chip-notif-close:hover {
+  background: color-mix(in srgb, var(--red) 24%, transparent);
+  color: var(--red);
+}
+
+.chip-empty {
+  padding: 18px 12px;
+  text-align: center;
+  color: var(--subtext-0);
+  font-size: 12px;
+}
+
+/* Widget state: show only the pieces relevant to the current state. */
+.chip-count,
+.chip-clear,
+.chip-latest,
+.chip-connect-label {
+  display: none;
+}
+
+.chip.has-notifs .chip-count {
+  display: inline-block;
+}
+
+/* The most recent notification, previewed inline in the bar (macOS-style) so the
+   latest is visible at a glance without opening the dropdown. */
+.chip.has-notifs .chip-latest {
+  display: inline-block;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* DND keeps the inbox/count live but removes unsolicited message detail from
+   the bar. The full cards remain available on deliberate dropdown open. */
+.chip.is-dnd.has-notifs .chip-latest {
+  display: none;
+}
+
+.chip.has-notifs .chip-clear {
+  display: inline-flex;
+}
+
+.chip-connect-label {
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--mauve);
+}
+
+.chip.is-disconnected .chip-connect-label {
+  display: inline-flex;
+}
+
+/* Connected with an empty inbox: a quiet glyph that opens Linear on click. */
+.chip.is-empty .chip-glyph {
+  opacity: 0.65;
+}
+
+.chip-connect {
+  padding: 4px 8px 8px;
+}
+
+.chip-connect-help {
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.chip-connect-steps {
+  margin: 0 0 10px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--subtext-0);
+}
+
+.chip-connect-steps a {
+  color: var(--mauve);
+}
+
+.chip-connect-form {
+  display: flex;
+  gap: 6px;
+}
+
+.chip-connect-input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 9px;
+  border: 1px solid var(--surface-1);
+  border-radius: 7px;
+  background: var(--surface-0);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.chip-connect-input:focus {
+  outline: none;
+  border-color: var(--mauve);
+}
+
+.chip-connect-submit {
+  flex: none;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 7px;
+  background: var(--mauve);
+  color: var(--crust);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip-connect-submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.chip-connect-error {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--red);
+}
+
+/* The DM/mention badge — the "@ <direct>" half of "<total> @ <direct>". Hidden
+   unless there are direct mentions or DMs; its peach tint sets it apart from the
+   plain unread total to its left. */
+.slack-direct {
+  display: none;
+  align-items: center;
+  gap: 2px;
+  min-width: 16px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--peach);
+  color: var(--crust);
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.slack-direct:not([hidden]) {
+  display: inline-flex;
+}
+
+.slack-connection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  border-top: 1px solid var(--surface-0);
+}
+
+.slack-connection-action {
+  flex: 1 1 auto;
+  padding: 8px 10px;
+  border: none;
+  background: transparent;
+  color: var(--subtext-0);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+.slack-connection-action:hover {
+  background: var(--surface-0);
+  color: var(--green);
+}
+
+/* "Disconnect …" (widgets/frame.js): the last item of the Slack, Linear, Gmail
+   and Calendar dropdowns, opening an inline confirm step. */
+.integration-disconnect {
+  display: flex;
+  margin-top: 4px;
+  border-top: 1px solid var(--surface-0);
+}
+
+.integration-disconnect .integration-disconnect-open:hover {
+  color: var(--red);
+}
+
+.integration-disconnect.is-confirming {
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+}
+
+.integration-disconnect.is-confirming .chip-connect-help,
+.integration-disconnect.is-confirming .chip-connect-error {
+  margin: 0;
+}
+
+.integration-disconnect-forget {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--subtext-0);
+}
+
+.integration-disconnect-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.integration-disconnect-actions .chip-connect-submit.integration-disconnect-confirm {
+  background: var(--red);
+}
+
+/* In flight: aria-disabled, so the focused button keeps focus. */
+.integration-disconnect-actions [aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* --- Stopped Claude sessions chip --------------------------------------------- */
+/* The widget frame in the warning peach (--accent-warn; red stays the
+   watchdog's). Hidden at 0. Rows: reason label, window name, age + any note,
+   and a Continue button on the right for the continuable ones. A row that
+   needs a look (usage limit, login) labels yellow, the "needs you" colour. */
+.agent-stops-widget {
+  border-color: color-mix(in srgb, var(--accent-warn) 50%, var(--surface-1));
+}
+
+.agent-stops-toggle {
+  color: var(--accent-warn);
+}
+
+.agent-stops-toggle:hover,
+.agent-stops-widget.open .agent-stops-toggle {
+  background: color-mix(in srgb, var(--accent-warn) 18%, transparent);
+}
+
+.agent-stops-widget .chip-count,
+.agent-stops-dropdown .chip-dropdown-count {
+  background: var(--accent-warn);
+}
+
+.agent-stops-dropdown {
+  width: 372px;
+}
+
+.agent-stops-header {
+  position: sticky;
+  top: -6px;
+  z-index: 1;
+  margin: -6px -6px 0;
+  padding: 10px 14px 9px;
+  border-bottom: 1px solid var(--border-0);
+  background: color-mix(in srgb, var(--mantle) 96%, transparent);
+}
+
+.agent-stops-header .chip-dropdown-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.agent-stops-continue-all,
+.agent-stops-continue {
+  flex: none;
+  padding: 4px 9px;
+  border: 1px solid color-mix(in srgb, var(--accent-warn) 55%, var(--surface-0));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent-warn) 14%, var(--mantle));
+  color: var(--accent-warn);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.agent-stops-continue-all:hover:not(:disabled),
+.agent-stops-continue:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent-warn) 26%, var(--mantle));
+}
+
+.agent-stops-continue-all:focus-visible,
+.agent-stops-continue:focus-visible {
+  outline: 1px solid var(--accent-warn);
+  outline-offset: 1px;
+}
+
+.agent-stops-continue-all:disabled,
+.agent-stops-continue:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.agent-stops-group-title {
+  overflow: hidden;
+  padding: 10px 11px 3px;
+  color: var(--subtext-1);
+  font-size: 11px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agent-stops-group + .agent-stops-group {
+  margin-top: 4px;
+  border-top: 1px solid var(--border-0);
+}
+
+.agent-stops-dropdown .agent-stops-row {
+  padding-right: 92px;
+}
+
+.agent-stops-row:focus-visible {
+  outline: 1px solid color-mix(in srgb, var(--accent-warn) 70%, transparent);
+  outline-offset: -1px;
+}
+
+.agent-stops-dropdown .chip-notif-label {
+  color: var(--accent-warn);
+}
+
+.agent-stops-dropdown .agent-stops-row.is-manual .chip-notif-label {
+  color: var(--yellow);
+}
+
+.agent-stops-row.is-pending {
+  opacity: 0.6;
+}
+
+.agent-stops-continue {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  font-weight: 600;
+}
+
+.agent-stops-note.is-skipped {
+  color: var(--accent-warn);
+}
+
+.agent-stops-note.is-manual {
+  color: var(--yellow);
+}
+
+/* --- Reviews chip, quick queue and settings (widgets/pr-reviews.js,
+   reviews-settings.js). Same shape as the Linear/Slack chips with a sapphire
+   accent; the Reviews page itself is styled in the pr-reviews plugin's
+   styles.css (linked only while it is on). -------------------------------- */
+.pr-reviews-widget {
+  --reviews-accent: var(--sapphire);
+  border-color: color-mix(in srgb, var(--reviews-accent) 50%, var(--surface-1));
+}
+.pr-reviews-widget .chip-toggle { color: var(--reviews-accent); }
+.pr-reviews-widget .chip-toggle:hover,
+.pr-reviews-widget.open .chip-toggle,
+.pr-reviews-widget .reviews-toggle.active { background: color-mix(in srgb, var(--reviews-accent) 18%, transparent); }
+.pr-reviews-widget .notif-dnd-toggle { display: inline-flex; }
+.pr-reviews-widget .notif-dnd-toggle:hover,
+.pr-reviews-widget.is-dnd .notif-dnd-toggle {
+  background: color-mix(in srgb, var(--reviews-accent) 22%, transparent);
+  color: var(--reviews-accent);
+}
+.reviews-glyph,
+.reviews-icon,
+.reviews-spin {
+  display: block;
+  flex: none;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.reviews-glyph { width: 14px; height: 14px; stroke-width: 1.7; }
+.reviews-icon { width: 13px; height: 13px; stroke-width: 1.7; }
+.reviews-icon.is-caret { width: 11px; height: 11px; stroke-width: 2; }
+.reviews-spin { width: 11px; height: 11px; stroke-width: 1.9; animation: reviews-spin 1.1s linear infinite; }
+@keyframes reviews-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .reviews-spin,
+  .reviews-dd-refresh.is-spinning .reviews-icon { animation: none; }
+}
+/* Nothing to do: the quiet glyph (opens the queue) and the bell. The counts
+   stay hidden while that queue is open (no empty pill; .open lights the glyph). */
+.pr-reviews-widget.is-empty .reviews-toggle .reviews-glyph { opacity: 0.65; }
+.top-bar-right .pr-reviews-widget:not(.has-notifs,.is-disconnected) > #prReviewsToggle { display: none; }
+.top-bar-right .pr-reviews-widget:is(.has-notifs,.is-disconnected) .service-toggle { padding-right: 2px; }
+.top-bar-right .pr-reviews-widget:is(.has-notifs,.is-disconnected) > #prReviewsToggle { padding-left: 2px; }
+.pr-reviews-toggle { min-width: 0; }
+.pr-reviews-widget .reviews-count:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex: none;
+  background: var(--reviews-accent);
+  line-height: 1.35;
+}
+.pr-reviews-widget .reviews-count.is-running {
+  background: color-mix(in srgb, var(--reviews-accent) 22%, transparent);
+  color: var(--reviews-accent);
+}
+.pr-reviews-widget .reviews-count.is-failed { background: var(--red); }
+.pr-reviews-widget .reviews-preview:not([hidden]) {
+  display: inline-block;
+  min-width: 16px;
+  max-width: 160px;
+  flex: 0 1 auto;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pr-reviews-widget .reviews-preview[data-tone="red"] { color: var(--red); }
+.pr-reviews-widget .reviews-preview[data-tone="yellow"] { color: var(--yellow); }
+/* Muted: counts stay, the preview (like toasts) goes. */
+.pr-reviews-widget.is-dnd .reviews-preview { display: none !important; }
+.pr-reviews-widget.is-loading .pr-reviews-toggle { opacity: 0.7; }
+@media (max-width: 1280px) {
+  .pr-reviews-widget .reviews-preview { display: none !important; }
+}
+
+/* The quick queue (dropdown). */
+.reviews-dropdown {
+  width: 360px;
+  max-height: min(calc(80vh * var(--ui-scale-inv, 1)), 660px);
+  overscroll-behavior: contain;
+  color: var(--text);
+  font-size: 12px;
+  outline: none;
+}
+.reviews-dropdown :is(button, .reviews-card[data-act]) { font: inherit; }
+.reviews-dropdown :focus-visible { outline: 1px solid var(--blue); outline-offset: 1px; }
+.reviews-dd-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 8px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 650;
+}
+.reviews-dd-head > .reviews-glyph { color: var(--sapphire); }
+.reviews-dd-spacer { margin-left: auto; }
+.reviews-dd-refresh.is-spinning .reviews-icon { animation: reviews-spin 1.1s linear infinite; }
+.reviews-ib {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--overlay-1);
+  cursor: pointer;
+}
+.reviews-ib:hover { background: var(--surface-0); color: var(--text); }
+.reviews-ib[data-copied="true"] { color: var(--green); }
+.reviews-dd-status {
+  padding: 0 8px 6px;
+  color: var(--subtext-0);
+  font-size: 11px;
+}
+.reviews-dd-notice {
+  margin: 0 8px 6px;
+  color: var(--subtext-1);
+  font-size: 11px;
+}
+.reviews-ignored {
+  margin: 4px 8px 6px;
+  color: var(--subtext-1);
+  font-size: 11px;
+}
+.reviews-ignored-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  margin-top: 4px;
+}
+.reviews-ignored-row .reviews-title { color: var(--subtext-0); }
+/* server-restart.js: a 401 after a restart (API token enforce mode). */
+.auth-expired-banner {
+  position: fixed;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  padding: 7px 14px;
+  border: 1px solid color-mix(in srgb, var(--red) 45%, var(--surface-1));
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--red) 18%, var(--base));
+  color: var(--text);
+  font-size: 13px;
+}
+.auth-expired-banner code {
+  color: var(--red);
+}
+.reviews-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 2px 6px;
+  padding: 7px 9px;
+  border: 1px solid;
+  border-radius: 7px;
+  font-size: 11.5px;
+}
+.reviews-banner > .reviews-btn { margin-left: auto; }
+.reviews-banner.is-warn {
+  border-color: color-mix(in srgb, var(--yellow) 35%, var(--surface-1));
+  background: color-mix(in srgb, var(--yellow) 7%, transparent);
+  color: var(--yellow);
+}
+.reviews-banner.is-bad {
+  border-color: color-mix(in srgb, var(--red) 35%, var(--surface-1));
+  background: color-mix(in srgb, var(--red) 7%, transparent);
+  color: var(--red);
+}
+.reviews-mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+.reviews-skeleton {
+  display: grid;
+  gap: 9px;
+  padding: 6px 8px 12px;
+}
+.reviews-skeleton > span {
+  display: block;
+  height: 9px;
+  border-radius: 4px;
+  background: var(--surface-0);
+  animation: reviews-pulse 1.4s ease-in-out infinite;
+}
+@keyframes reviews-pulse { 50% { opacity: 0.55; } }
+.reviews-sec {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 8px 4px;
+  color: var(--overlay-1);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.reviews-sec-n { margin-left: auto; font-weight: 600; letter-spacing: 0; }
+.reviews-sec.is-you { color: var(--sapphire); }
+.reviews-sec.is-failed { color: var(--red); }
+.reviews-sec.is-running { color: var(--green); }
+.reviews-sec.is-approved { color: var(--teal); }
+.reviews-sec.is-warn { color: var(--yellow); }
+.reviews-stack {
+  margin: 2px 0 4px;
+  border: 1px solid var(--surface-0);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface-0) 22%, transparent);
+}
+.reviews-stack-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 22px;
+  padding: 6px 8px 2px;
+  color: var(--subtext-0);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+.reviews-stack-head > .reviews-btn { margin-left: auto; font-family: inherit; letter-spacing: 0; }
+.reviews-card {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding: 7px 8px;
+  border-radius: 7px;
+}
+.reviews-card.is-compact { padding-block: 5px; cursor: pointer; outline: none; }
+.reviews-card.is-compact:hover { background: color-mix(in srgb, var(--overlay-1) 9%, transparent); }
+.reviews-card.is-selected {
+  background: color-mix(in srgb, var(--overlay-1) 17%, transparent);
+  box-shadow: inset 2px 0 0 var(--overlay-1);
+}
+.reviews-card.is-bad {
+  background: color-mix(in srgb, var(--red) 9%, transparent);
+  box-shadow: inset 2px 0 0 var(--red);
+}
+.reviews-card.is-amber {
+  background: color-mix(in srgb, var(--yellow) 7%, transparent);
+  box-shadow: inset 2px 0 0 var(--yellow);
+}
+.reviews-card.is-bad.is-selected { background: color-mix(in srgb, var(--red) 15%, transparent); }
+.reviews-card.is-amber.is-selected { background: color-mix(in srgb, var(--yellow) 12%, transparent); }
+.reviews-l1 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.reviews-l2,
+.reviews-l3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--subtext-0);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.reviews-l2 > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+/* Another reviewer's approval leads its line; the parts after it clip first,
+   and a name too long for the line ellipsizes ("· older commit" stays). */
+.reviews-l2 > .reviews-note { display: inline-flex; flex: none; gap: 6px; max-width: 100%; }
+.reviews-l2 > .reviews-note > .t-green { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.reviews-l2 > .reviews-note > :not(.t-green) { flex: none; }
+.reviews-repo { color: var(--overlay-1); }
+.reviews-title > .reviews-repo { margin-right: 6px; }
+.reviews-l2.is-wrap { display: block; line-height: 1.4; white-space: normal; }
+.reviews-l2 b { font-weight: 700; }
+.reviews-l3 { color: var(--overlay-1); }
+/* The plain words span (files · base …) gives way first; +/- and the links never clip. */
+.reviews-l3 > span:not([class]) { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.reviews-num {
+  flex: none;
+  color: var(--subtext-1);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 11px;
+}
+.reviews-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.reviews-card.is-compact .reviews-title { color: var(--subtext-0); }
+.reviews-card-time { flex: none; color: var(--overlay-1); font-size: 11px; }
+.reviews-check { flex: none; color: var(--green); font-size: 11px; }
+.reviews-add { color: var(--green); }
+.reviews-del { color: var(--red); }
+.reviews-card-links { display: flex; flex: none; gap: 2px; margin-left: auto; }
+.reviews-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--subtext-0);
+  font-size: 11px;
+  text-decoration: underline;
+  text-decoration-color: var(--surface-2);
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.reviews-link:hover { color: var(--text); }
+.reviews-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.reviews-card-error { color: var(--red); font-size: 11px; line-height: 1.35; }
+.reviews-dropdown .t-green,
+.reviews-settings .t-green { color: var(--green); }
+.reviews-dropdown .t-red { color: var(--red); }
+.reviews-dropdown .t-yellow { color: var(--yellow); }
+
+/* Tags (renderTag) — the server picks the tone, shared with the page. */
+.reviews-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: color-mix(in srgb, currentcolor 14%, transparent);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.reviews-tag .reviews-spin { width: 10px; height: 10px; }
+.reviews-tag.tone-sapphire { color: var(--sapphire); }
+.reviews-tag.tone-green { color: var(--green); }
+.reviews-tag.tone-yellow { color: var(--yellow); }
+.reviews-tag.tone-red { color: var(--red); }
+.reviews-tag.tone-mauve { color: var(--mauve); }
+.reviews-tag.tone-quiet { color: var(--overlay-1); }
+.reviews-tag.tone-muted { color: var(--subtext-0); }
+.reviews-tag-check { color: var(--green); }
+
+/* Buttons. */
+.reviews-btn {
+  --c: var(--sapphire);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: none;
+  padding: 6px 10px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--subtext-1);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.reviews-btn:hover:not(:disabled) { background: var(--surface-0); color: var(--text); }
+.reviews-btn.is-sm { padding: 4px 8px; font-size: 11px; }
+.reviews-btn.is-primary {
+  border-color: color-mix(in srgb, var(--c) 55%, var(--surface-0));
+  background: color-mix(in srgb, var(--c) 14%, var(--mantle));
+  color: var(--c);
+}
+.reviews-btn.is-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--c) 24%, var(--mantle)); color: var(--c); }
+.reviews-btn.is-danger { --c: var(--red); border-color: color-mix(in srgb, var(--red) 45%, var(--surface-1)); color: var(--red); }
+.reviews-btn.is-danger:hover:not(:disabled) { color: var(--red); }
+.reviews-btn:disabled { cursor: default; opacity: 0.55; }
+.reviews-btn .reviews-icon { width: 11px; height: 11px; }
+.reviews-split { display: inline-flex; flex: none; }
+.reviews-split > .reviews-btn:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.reviews-split > .reviews-btn + .reviews-btn { padding-inline: 5px; border-left: 0; border-radius: 0 6px 6px 0; }
+
+/* Add-on chooser (⇧⏎ / ▾). */
+.reviews-addons {
+  display: grid;
+  gap: 7px;
+  margin-top: 5px;
+  padding: 7px;
+  border: 1px solid var(--surface-0);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--mantle) 70%, transparent);
+}
+.reviews-addons-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.reviews-addon-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border: 1px solid var(--surface-1);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--subtext-1);
+  cursor: pointer;
+  font-size: 11px;
+}
+.reviews-addon-chip kbd {
+  color: var(--overlay-1);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 9.5px;
+}
+.reviews-addon-chip[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--sapphire) 55%, var(--surface-1));
+  background: color-mix(in srgb, var(--sapphire) 16%, transparent);
+  color: var(--sapphire);
+}
+.reviews-addons-actions { display: flex; align-items: center; gap: 6px; }
+.reviews-addons-hint,
+.reviews-addons-empty { color: var(--overlay-1); font-size: 10.5px; }
+.reviews-addons-hint { margin-left: auto; }
+.reviews-dd-foot {
+  display: grid;
+  gap: 2px;
+  margin-top: 4px;
+  padding: 8px 8px 3px;
+  border-top: 1px solid var(--surface-0);
+  color: var(--overlay-1);
+  font-size: 10.5px;
+}
+.reviews-dd-foot b { color: var(--subtext-0); font-weight: 500; }
+.reviews-dropdown kbd,
+.service-nav-tab kbd {
+  padding: 0 4px;
+  border: 1px solid var(--surface-1);
+  border-radius: 4px;
+  color: var(--overlay-1);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 10px;
+  line-height: 14px;
+}
+.service-nav-tab kbd { border: 0; padding: 0; }
+/* The Reviews page's note fills the top bar's free space (basis 0, so it never
+   squeezes a widget) and shows only whole: when it doesn't fit, it wraps below
+   the zero-width ::before onto a clipped second line. That measures the bar
+   itself, so it holds at any UI-scale zoom and with any set of tiles loaded. */
+.service-nav-note {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  min-width: 0;
+  height: 16px;
+  overflow: hidden;
+  color: var(--overlay-1);
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.service-nav-note::before { content: ""; height: 16px; }
+.top-bar:not(:has(#reviewsServiceNavigation:not([hidden]))) .service-nav-note { display: none; }
+
+/* Settings modal (workspace-config shell, the mock's denser fields). */
+.workspace-config-panel.reviews-settings-panel {
+  width: min(540px, calc(100vw * var(--ui-scale-inv, 1) - 64px));
+  max-height: min(860px, calc(100vh * var(--ui-scale-inv, 1) - 64px));
+  border-color: var(--surface-1);
+  outline: none;
+}
+.reviews-settings-heading { display: inline-flex; align-items: center; gap: 8px; }
+.reviews-settings-heading .reviews-glyph { width: 15px; height: 15px; color: var(--sapphire); }
+.workspace-config-body.reviews-settings-body { gap: 14px; padding: 16px 20px; }
+.reviews-settings .workspace-config-label {
+  color: var(--subtext-0);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.reviews-settings .workspace-config-label.is-cap {
+  color: var(--overlay-1);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.reviews-settings-label-note { color: var(--overlay-1); }
+.reviews-settings .workspace-config-input {
+  padding: 7px 9px;
+  background: var(--crust);
+  font-size: 12px;
+}
+.reviews-settings .workspace-config-input.reviews-mono { font-size: 11px; }
+.reviews-settings .workspace-config-input[aria-invalid="true"] { border-color: var(--red); }
+.reviews-settings-copy,
+.reviews-settings-agent {
+  padding: 7px 9px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.reviews-settings-agent { display: grid; gap: 3px; }
+.reviews-dim { color: var(--overlay-1); }
+.reviews-settings-note { color: var(--overlay-1); font-size: 11px; line-height: 1.4; }
+.reviews-settings-repos { display: grid; gap: 4px; }
+.reviews-settings-repo {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr) 22px;
+  align-items: center;
+  gap: 6px;
+}
+.reviews-settings-repo-name {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+span.reviews-settings-repo-name { padding-left: 2px; }
+.reviews-settings-remove,
+.reviews-settings-addon-remove {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--overlay-1);
+  cursor: pointer;
+  font-size: 11px;
+}
+.reviews-settings-remove:hover,
+.reviews-settings-addon-remove:hover { background: var(--surface-0); color: var(--red); }
+.reviews-settings-add {
+  justify-self: start;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--overlay-1);
+  cursor: pointer;
+  font-size: 11px;
+}
+.reviews-settings-add:hover { color: var(--text); }
+.reviews-settings-prompt { min-height: 58px; line-height: 1.5; resize: vertical; }
+.reviews-settings-verdicts { display: grid; gap: 4px; }
+.reviews-settings-verdict {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-size: 12px;
+}
+.reviews-settings-addons { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.reviews-settings-addon {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 2px 1px 7px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--subtext-1) 16%, transparent);
+  color: var(--subtext-1);
+  font-size: 10.5px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.reviews-settings-addon[aria-invalid="true"] { box-shadow: inset 0 0 0 1px var(--red); }
+.reviews-settings-addon.is-add {
+  padding: 2px 8px;
+  background: color-mix(in srgb, var(--overlay-1) 16%, transparent);
+  color: var(--overlay-1);
+  cursor: pointer;
+}
+.reviews-settings-addon.is-add:hover:not(:disabled) { color: var(--text); }
+.reviews-settings-addon.is-add:disabled { cursor: default; opacity: 0.55; }
+.reviews-settings-addon .reviews-settings-addon-remove { width: 16px; height: 16px; font-size: 9px; }
+.reviews-settings-addon-input { width: 200px !important; padding-block: 3px !important; }
+.reviews-settings-cleanup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.reviews-settings-cleanup-text { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.reviews-settings-cleanup-result { display: grid; flex: 1; gap: 3px; min-width: 0; }
+.reviews-settings-cleanup-result ul { margin: 0; padding-left: 16px; color: var(--subtext-0); font-size: 11px; }
+.reviews-settings-cleanup-result li { overflow-wrap: anywhere; }
+.reviews-settings-field-error { color: var(--red); font-size: 11px; }
+.workspace-config-hint.reviews-settings-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 20px;
+}
+.reviews-settings-keys { margin-right: auto; }
+.reviews-settings-error:not([hidden]) {
+  margin-right: auto;
+  color: var(--red);
+  font-size: 11.5px;
+}
+.reviews-settings-error:not([hidden]) + .reviews-settings-keys { display: none; }
+
+/* Review toast: sapphire accent, the PR as title, [Open] / [Later]. */
+.report-notification-review, .toast-review { border-color: color-mix(in srgb, var(--sapphire) 45%, var(--surface-1)); }
+.report-notification-review .report-notification-timer, .toast-review .toast-timer { background: var(--sapphire); }
+.report-notification-review.is-clickable:hover, .toast-review.is-clickable:hover { border-color: color-mix(in srgb, var(--sapphire) 80%, var(--surface-1)); }
+.report-notification-review .report-notification-title, .toast-review .toast-title { display: flex; align-items: center; gap: 7px; }
+.report-notification-review .report-notification-title::before,
+.toast-review .toast-title::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  flex: none;
+  background: var(--sapphire);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='5' cy='4' r='2'/%3E%3Ccircle cx='5' cy='16' r='2'/%3E%3Ccircle cx='15' cy='16' r='2'/%3E%3Cpath d='M5 6v8m10 0V8a4 4 0 0 0-4-4H9m2-2L9 4l2 2'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='5' cy='4' r='2'/%3E%3Ccircle cx='5' cy='16' r='2'/%3E%3Ccircle cx='15' cy='16' r='2'/%3E%3Cpath d='M5 6v8m10 0V8a4 4 0 0 0-4-4H9m2-2L9 4l2 2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.report-notification.has-actions, .toast.has-actions { pointer-events: auto; }
+.report-notification-actions, .toast-actions { display: flex; gap: 6px; margin-top: 4px; }
+.report-notification-action,
+.toast-action {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--subtext-1);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.2;
+}
+.report-notification-action:hover, .toast-action:hover { background: var(--surface-0); color: var(--text); }
+.report-notification-action.is-primary,
+.toast-action.is-primary {
+  border-color: color-mix(in srgb, var(--sapphire) 55%, var(--surface-0));
+  background: color-mix(in srgb, var(--sapphire) 14%, var(--mantle));
+  color: var(--sapphire);
+}
+.report-notification-action:focus-visible, .toast-action:focus-visible { outline: 1px solid var(--blue); outline-offset: 1px; }
+
+/* Messages / Wake / Requests are ICON-ONLY compact squares — the label text was
+   dropped from the markup; title + aria-label carry the name for hover/AT. */
+.requests-toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--surface-1);
+  border-radius: 8px;
+  background: linear-gradient(var(--surface-0), var(--mantle));
+  color: var(--text);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.requests-toggle:hover {
+  border-color: var(--mauve);
+  color: var(--mauve);
+}
+
+.requests-toggle-glyph {
+  color: var(--mauve);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.requests-toggle.active {
+  border-color: var(--mauve);
+  color: var(--crust);
+  background: var(--mauve);
+}
+
+.requests-toggle.active .requests-toggle-glyph {
+  color: var(--crust);
+}
+

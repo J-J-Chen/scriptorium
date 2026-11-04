@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scriptorium</title>
+    <link rel="stylesheet" href="/vendor/xterm/css/xterm.css" />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/shell.css" />
+    <link rel="stylesheet" href="/css/workspaces.css" />
+    <link rel="stylesheet" href="/css/terminals.css" />
+    <link rel="stylesheet" href="/css/overlays.css" />
+    <link rel="stylesheet" href="/css/notifications.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <link rel="stylesheet" href="/css/topbar.css" />
+    <link rel="stylesheet" href="/css/widgets.css" />
+    <link rel="stylesheet" href="/css/windows.css" />
+    <link rel="stylesheet" href="/css/picker.css" />
+    <link rel="stylesheet" href="/css/settings.css" />
+    <link rel="stylesheet" href="/css/wake.css" />
+    <link rel="stylesheet" href="/css/messages.css" />
+    <link rel="stylesheet" href="/css/keymap.css" />
+    <script>
+      // History and restored-tab loads (navigation type back_forward) take
+      // every file from the HTTP cache without revalidating (static files are
+      // no-cache, not no-store: src/server/http/static.js), so they would boot
+      // the code this tab last ran beside a fresh plugin client imported after
+      // load. Reload them first: stop() ends this parse, so no stale script
+      // runs, and the reload revalidates every file (its type is "reload").
+      (function () {
+        try {
+          var nav = performance.getEntriesByType("navigation")[0];
+          if (nav && nav.type === "back_forward") { window.stop(); location.reload(); }
+        } catch (e) {}
+      })();
+      // Pre-paint UI-scale bootstrap. app.js loads as a deferred ES module, so
+      // its initUiScale() now runs after first paint — which would let an
+      // un-scaled layout flash on a 4K-at-1x display (or one with a persisted
+      // non-1 scale) before the zoom applies. This tiny classic script applies
+      // the same zoom synchronously, before paint, preserving the "scale never
+      // flashes in" contract. initUiScale() re-applies the identical value
+      // (idempotent). Mirrors applyUiScale/scaleForCurrentDisplay/
+      // uiScaleAutoValue/displaySignature in uiscale.js — keep in sync (drift
+      // just self-heals one frame later when the module runs).
+      (function () {
+        try {
+          var dpr = window.devicePixelRatio || 1;
+          var sig = screen.width + "x" + screen.height + "@" + (dpr >= 1.5 ? "hi" : "lo");
+          var prefs = {};
+          try { prefs = JSON.parse(localStorage.getItem("report-viewer-ui-scale-v1") || "{}") || {}; } catch (e) {}
+          var stored = Number(prefs[sig]);
+          var scale = (isFinite(stored) && stored >= 0.5 && stored <= 3)
+            ? stored
+            : (dpr >= 1.5 ? 1 : (screen.width >= 3500 ? 1.5 : 1));
+          var root = document.documentElement;
+          if (scale === 1) root.style.removeProperty("zoom");
+          else root.style.zoom = String(scale);
+          root.style.setProperty("--ui-scale-inv", String(1 / scale));
+        } catch (e) {}
+      })();
+      // Pre-paint theme (core/theme.js, which applies the same choice again
+      // at boot; keep in sync): only a stored light, or system on a light OS,
+      // changes anything, so a light tab never flashes dark first.
+      (function () {
+        try {
+          var choice = localStorage.getItem("report-viewer-theme-v1");
+          var light = choice === "light" ||
+            (choice === "system" && !!window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches);
+          if (light) document.documentElement.setAttribute("data-theme", "light");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-bar">
+        <nav id="tabs" class="tabs" aria-label="Open workspaces"></nav>
+        <!-- slot:slack-page-title -->
+        <!-- slot:linear-page-titles -->
+        <nav id="serviceNavigation" class="service-navigation" aria-label="Service navigation" hidden>
+          <button id="serviceBack" class="service-back" type="button" title="Back to workspace" aria-label="Back to workspace">←</button>
+          <!-- slot:slack-service-nav -->
+          <!-- slot:linear-service-nav -->
+          <!-- slot:pr-reviews-nav -->
+        </nav>
+        <div class="top-bar-right">
+          <!-- slot:pr-reviews-nav-note -->
+          <!-- Which instance this is: shown only on a dev instance ("dev :<port>",
+               or "isolated" when inferred), the title says why and what is off
+               (core/instance-badge.js). Hidden on the primary, a probe, or an
+               older server whose /api/config has no `instance`. -->
+          <span id="instanceBadge" class="instance-badge" hidden></span>
+          <!-- The plugins' chips (plugin-loader.js mounts each one a plugin's
+               client adds with host.topbar.addChip, by order; the WhatsApp
+               chip leads and the WeChat chip ends it, where their markup sat
+               until 3.6 and 3.7). display:
+               contents, so its chips sit in this flex row like the ones
+               below and an empty slot adds no gap. -->
+          <div id="topBarChips" class="top-bar-chips"></div>
+          <div id="gcalWidget" class="chip gcal-widget" hidden>
+            <button
+              id="gcalToggle"
+              class="chip-toggle gcal-toggle"
+              type="button"
+              aria-haspopup="true"
+              aria-expanded="false"
+              title="Calendar"
+              aria-label="Calendar"
+            >
+              <svg
+                class="chip-glyph gcal-glyph"
+                viewBox="0 0 24 24"
+                width="14"
+                height="14"
+                aria-hidden="true"
+              >
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M7 2.5v3M17 2.5v3M3.5 9h17M5.5 4h13a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"
+                />
+              </svg>
+              <span id="gcalCount" class="chip-count gcal-count">0</span>
+              <span id="gcalNext" class="gcal-next"></span>
+              <span id="gcalConnect" class="chip-connect-label">Connect</span>
+            </button>
+            <button
+              id="gcalDnd"
+              class="notif-dnd-toggle"
+              type="button"
+              aria-pressed="false"
+              aria-disabled="false"
+              title="Turn on Do Not Disturb for Calendar"
+              aria-label="Turn on Do Not Disturb for Calendar"
+            >
+              <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" />
+                <path class="notif-dnd-slash" d="M4 4l16 16" />
+              </svg>
+            </button>
+            <div
+              id="gcalDropdown"
+              class="chip-dropdown gcal-dropdown"
+              hidden
+              role="dialog"
+              aria-label="Day calendar"
+            ></div>
+          </div>
+          <div id="gmailWidget" class="chip gmail-widget" hidden>
+            <button
+              id="gmailToggle"
+              class="chip-toggle gmail-toggle"
+              type="button"
+              aria-haspopup="true"
+              aria-expanded="false"
+              title="Gmail notifications"
+              aria-label="Gmail notifications"
+            >
+              <svg
+                class="chip-glyph gmail-glyph"
+                viewBox="0 0 24 24"
+                width="14"
+                height="14"
+                aria-hidden="true"
+              >
+                <path
+                  fill="currentColor"
+                  d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"
+                />
+              </svg>
+              <span id="gmailCount" class="chip-count">0</span>
+              <span id="gmailLatest" class="chip-latest"></span>
+              <span id="gmailConnect" class="chip-connect-label">Connect</span>
+            </button>
+            <button
+              id="gmailDnd"
+              class="notif-dnd-toggle"
+              type="button"
+              aria-pressed="false"
+              aria-disabled="false"
+              title="Turn on Do Not Disturb for Gmail"
+              aria-label="Turn on Do Not Disturb for Gmail"
+            >
+              <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" />
+                <path class="notif-dnd-slash" d="M4 4l16 16" />
+              </svg>
+            </button>
+            <button
+              id="gmailClear"
+              class="chip-clear"
+              type="button"
+              title="Clear all notifications"
+              aria-label="Clear all Gmail notifications"
+            >
+              ✕
+            </button>
+            <div
+              id="gmailDropdown"
+              class="chip-dropdown gmail-dropdown"
+              hidden
+              role="menu"
+              aria-label="Gmail notifications"
+            ></div>
+          </div>
+          <!-- slot:linear-chip -->
+          <!-- slot:slack-chip -->
+          <!-- slot:pr-reviews-chip -->
+          <div id="usageBar" class="usage-bar" hidden tabindex="0" aria-label="Agent usage limits"></div>
+          <div id="uiScaleWidget" class="chip ui-scale-widget">
+            <button
+              id="uiScaleToggle"
+              class="chip-toggle ui-scale-toggle"
+              type="button"
+              aria-haspopup="true"
+              aria-expanded="false"
+              title="Display zoom"
+              aria-label="Display zoom"
+            >
+              <svg
+                class="chip-glyph ui-scale-glyph"
+                viewBox="0 0 24 24"
+                width="14"
+                height="14"
+                aria-hidden="true"
+              >
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3.5 4.5h17a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1ZM9 21h6"
+                />
+              </svg>
+            </button>
+            <div
+              id="uiScaleDropdown"
+              class="chip-dropdown ui-scale-dropdown"
+              hidden
+              role="dialog"
+              aria-label="Display zoom"
+            ></div>
+          </div>
+          <div id="notifWatchdog" class="chip notif-watchdog" hidden>
+            <button
+              id="notifWatchdogToggle"
+              class="chip-toggle notif-watchdog-toggle"
+              type="button"
+              aria-haspopup="true"
+              aria-expanded="false"
+              title="Notification center"
+              aria-label="Notification center"
+            >
+              <span class="notif-watchdog-glyph" aria-hidden="true">!</span>
+              <span id="notifWatchdogCount" class="notif-watchdog-count"></span>
+            </button>
+            <div
+              id="notifWatchdogDropdown"
+              class="chip-dropdown notif-watchdog-dropdown"
+              hidden
+              role="dialog"
+              aria-label="Notification center"
+            ></div>
+          </div>
+          <!-- Stopped Claude sessions: turns an API error ended (the gateway's
+               503, the computer sleeping mid-response, a dropped connection).
+               Hidden at 0; the dropdown lists them by workspace with Continue /
+               Continue all (widgets/agent-stops.js). -->
+          <div id="agentStopsWidget" class="chip agent-stops-widget" hidden>
+            <button
+              id="agentStopsToggle"
+              class="chip-toggle agent-stops-toggle"
+              type="button"
+              aria-haspopup="true"
+              aria-expanded="false"
+              title="Stopped Claude sessions"
+              aria-label="Stopped Claude sessions"
+            >
+              <svg
+                class="chip-glyph agent-stops-glyph"
+                viewBox="0 0 16 16"
+                width="14"
+                height="14"
+                aria-hidden="true"
+              >
+                <circle cx="8" cy="8" r="6.75" fill="none" stroke="currentColor" stroke-width="1.5" />
+                <rect x="5.6" y="5" width="1.6" height="6" rx="0.6" fill="currentColor" />
+                <rect x="8.8" y="5" width="1.6" height="6" rx="0.6" fill="currentColor" />
+              </svg>
+              <span id="agentStopsCount" class="chip-count">0</span>
+            </button>
+            <div
+              id="agentStopsDropdown"
+              class="chip-dropdown agent-stops-dropdown"
+              hidden
+              role="dialog"
+              aria-label="Stopped Claude sessions"
+            ></div>
+          </div>
+          <button
+            id="wakeToggle"
+            class="requests-toggle wake-toggle"
+            type="button"
+            title="WAKE tasks (q)"
+            aria-label="Open WAKE tasks"
+            hidden
+          >
+            <span class="requests-toggle-glyph" aria-hidden="true">☼</span>
+            <!-- Live count of in-flight hot loops. The top bar sits ABOVE the
+                 Slack Messages + requests overlays (inset:56px) that occlude the
+                 in-pane #wakeStrip, so this is the surface that survives them. -->
+            <span id="wakeToggleBadge" class="wake-toggle-badge" hidden aria-hidden="true"></span>
+          </button>
+          <!-- Settings (settings-page.js, phase 2 increment 2.10): no key of its
+               own. Hidden until GET /api/settings answers anything but 404
+               (a server older than 2.9a has no settings). -->
+          <button id="settingsToggle" class="requests-toggle settings-toggle" type="button" title="Settings" aria-label="Open settings" hidden>
+            <span class="requests-toggle-glyph" aria-hidden="true">⚙</span>
+          </button>
+          <span id="status" class="status" hidden>Loading…</span>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="tree-pane" aria-label="Workspace list">
+          <!-- WAKE strip: hot agent loops, then sleeping tasks (soonest wake
+               first), then normal awake tasks. Hidden only when all three
+               sections are empty. -->
+          <div id="wakeStrip" class="wake-strip" hidden aria-label="WAKE hot loops, sleeping tasks and awake tasks"></div>
+          <div class="pane-header">
+            <span>Workspaces</span>
+            <div class="pane-header-actions">
+              <button
+                id="workspaceListToggleButton"
+                class="icon-button workspace-list-toggle nf"
+                type="button"
+                title="Hide workspaces"
+                aria-label="Hide workspaces"
+                aria-controls="tree"
+                aria-expanded="true"
+              >&#xf107;</button>
+              <button id="pickerButton" class="icon-button" type="button" title="Open file (c)" aria-label="Open file">
+                📁
+              </button>
+              <button id="workspaceConfigButton" class="icon-button" type="button" title="Workspace settings (p)" aria-label="Workspace settings">
+                ⚙️
+              </button>
+            </div>
+          </div>
+          <input
+            id="keyboardSink"
+            class="keyboard-sink"
+            aria-hidden="true"
+            autocomplete="off"
+            spellcheck="false"
+            tabindex="-1"
+          />
+          <!-- The workspaces sidebar (workspace.js renderWorkspaceTree): a
+               navigation landmark holding one list per date group. -->
+          <div id="tree" class="tree" role="navigation" aria-label="Workspaces"></div>
+        </aside>
+
+        <div
+          id="leftBarSplitter"
+          class="left-bar-splitter"
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="Resize workspace list"
+        ></div>
+
+        <section id="windowLayout" class="window-layout" aria-label="Workspace windows">
+          <div id="terminalSpawnBar" class="terminal-spawn-bar">
+            <!-- Per-ticket worktree-terminal buttons are inserted here (left of +). -->
+            <button
+              id="addTerminalButton"
+              class="icon-button terminal-spawn-button"
+              type="button"
+              title="New terminal (base dir)"
+              aria-label="New terminal"
+            >
+              +
+            </button>
+          </div>
+          <!-- The master region (left, large). The window manager (renderWindows)
+               relocates whichever window is master (a terminal or a file window)
+               into here; everything else goes into #terminalWindows (the stack).
+               When the active workspace has no windows, #emptyWorkspace shows. -->
+          <section id="masterRegion" class="master-region" aria-label="Master window">
+            <div id="emptyWorkspace" class="empty-state workspace-empty">
+              <h1>No window open</h1>
+              <p>Press <kbd>e</kbd> to open a terminal or <kbd>c</kbd> to open a file.</p>
+              <p>Press <kbd>,</kbd> then <kbd>?</kbd> for every key.</p>
+            </div>
+          </section>
+
+          <div
+            id="layoutSplitter"
+            class="layout-splitter"
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="Resize window layout"
+          ></div>
+
+          <section id="terminalStack" class="terminal-stack" aria-label="Window stack">
+            <div class="terminal-stack-header">
+              <span>Windows</span>
+            </div>
+            <div id="terminalWindows" class="terminal-windows"></div>
+          </section>
+        </section>
+      </main>
+
+      <!-- slot:slack-pages -->
+
+      <!-- slot:linear-pages -->
+
+      <!-- slot:pr-reviews-page -->
+
+      <!-- slot:linear-search -->
+
+      <!-- slot:slack-overlays -->
+
+      <section id="requestsView" class="requests-view" hidden aria-label="Feature and bug requests">
+        <aside class="requests-list-pane">
+          <div class="pane-header">
+            <span>Requests</span>
+            <button id="newRequestButton" class="icon-button" type="button" title="New request" aria-label="New request">
+              +
+            </button>
+          </div>
+          <div id="requestsList" class="requests-list" role="list"></div>
+        </aside>
+        <div class="requests-detail-pane">
+          <div id="requestsDetail" class="requests-detail"></div>
+        </div>
+      </section>
+
+      <div id="requestsSearchOverlay" class="search-overlay requests-search-overlay" hidden>
+        <section class="search-panel" role="dialog" aria-label="Search requests">
+          <div class="search-fields requests-search-fields">
+            <label>
+              <span>Search requests</span>
+              <input
+                id="requestsSearchInput"
+                type="search"
+                placeholder="Title and body — title matches first"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </label>
+          </div>
+          <div id="requestsSearchResults" class="search-results" role="listbox"></div>
+        </section>
+      </div>
+
+      <div id="workspaceSearchOverlay" class="search-overlay workspace-search-overlay" hidden>
+        <section class="search-panel" role="dialog" aria-label="Search workspaces">
+          <div class="search-fields workspace-search-fields">
+            <label>
+              <span>Search workspaces</span>
+              <input
+                id="workspaceSearchInput"
+                type="search"
+                placeholder="Workspace name or directory — ⏎ opens"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </label>
+          </div>
+          <div id="workspaceSearchResults" class="search-results" role="listbox"></div>
+        </section>
+      </div>
+
+      <div id="windowPopBackdrop" class="window-pop-backdrop" hidden></div>
+
+      <!-- The key help (, then ?; js/keymap-help.js): the key table
+           (js/core/keymap.js) by group, plugin keys included. Escape or , ?
+           again closes it; its keys ride the one router (ladder order 50). -->
+      <div id="keymapHelp" class="keymap-help" hidden>
+        <section class="keymap-help-panel" role="dialog" aria-modal="true" aria-labelledby="keymapHelpTitle" tabindex="-1">
+          <header class="keymap-help-head">
+            <h2 id="keymapHelpTitle">Keyboard</h2>
+            <span class="keymap-help-hint"><kbd>Esc</kbd> or <kbd>,</kbd> <kbd>?</kbd> closes</span>
+            <button type="button" class="keymap-help-close" data-act="close" aria-label="Close the key help">×</button>
+          </header>
+          <div id="keymapHelpBody" class="keymap-help-body"></div>
+        </section>
+      </div>
+
+      <!-- Clicking an image in a file window opens this full-size preview. The
+           viewer owns Escape while it is visible, just like the other overlays. -->
+      <div
+        id="imageLightbox"
+        class="image-lightbox"
+        hidden
+        role="dialog"
+        aria-modal="true"
+        aria-label="Image preview"
+        aria-hidden="true"
+        tabindex="-1"
+      >
+        <img id="lightboxImage" alt="" />
+      </div>
+
+
+      <!-- File picker: a centered floating panel (mirrors the user's neo-tree
+           float + toggleterm). Toggled by c / the 📁 button. A directory tree
+           with lazy expand; "/" enters fuzzy mode. Opens the picked file as a
+           new window. -->
+      <div id="filePicker" class="file-picker" hidden>
+        <section class="file-picker-panel" role="dialog" aria-label="Open file" aria-modal="true">
+          <div class="file-picker-header">
+            <span class="file-picker-path" id="filePickerPath"></span>
+            <input
+              id="filePickerFilter"
+              class="file-picker-filter"
+              type="text"
+              placeholder="/ to fuzzy-find"
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Fuzzy filter"
+              hidden
+            />
+          </div>
+          <div id="filePickerList" class="file-picker-list" role="listbox" tabindex="-1" aria-label="Files"></div>
+          <!-- Open-by-path: type a path (absolute, ~/, or relative to the shown
+               dir) and ⏎ opens it; a directory navigates the tree instead. -->
+          <div id="filePickerOpenPathRow" class="file-picker-openpath">
+            <input
+              id="filePickerOpenPath"
+              class="file-picker-openpath-input"
+              type="text"
+              placeholder="Open path… (absolute or relative to this dir)"
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Open file by path"
+            />
+          </div>
+          <div class="file-picker-hint">
+            <button id="filePickerChooseDir" class="file-picker-choose" type="button" hidden>Use this folder</button>
+            <span id="filePickerHintText">↑↓ move · → open/expand · ← collapse/up · ⏎ open · / fuzzy · o path · esc close</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Workspace config: a centered floating panel (mirrors the file picker).
+           Toggled by p / the ⚙️ button. Edits the active workspace's name,
+           associated Linear tickets, and the plugins' fields. -->
+      <div id="workspaceConfig" class="workspace-config" hidden>
+        <section class="workspace-config-panel" role="dialog" aria-label="Workspace settings" aria-modal="true">
+          <div class="workspace-config-header">
+            <span class="workspace-config-title">Workspace settings</span>
+            <button id="workspaceConfigClose" class="workspace-config-close" type="button" aria-label="Close">✕</button>
+          </div>
+          <div class="workspace-config-body">
+            <label class="workspace-config-field">
+              <span class="workspace-config-label">Name</span>
+              <input
+                id="workspaceConfigName"
+                class="workspace-config-input"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Workspace name"
+              />
+            </label>
+            <div class="workspace-config-field">
+              <span class="workspace-config-label">Workspace folder</span>
+              <code id="workspaceConfigDirPath" class="workspace-config-dir-path" title=""></code>
+              <div class="workspace-config-dir-actions">
+                <button id="workspaceConfigDirTerminal" class="workspace-config-add" type="button">Open in terminal</button>
+                <button id="workspaceConfigDirCopy" class="workspace-config-add" type="button">Copy path</button>
+              </div>
+            </div>
+            <!-- The linear plugin's tickets field (3.11): hidden until it registers. -->
+            <div id="workspaceConfigTicketsField" class="workspace-config-field" hidden>
+              <span class="workspace-config-label">Associated tickets</span>
+              <div id="workspaceConfigTickets" class="workspace-config-tickets" aria-label="Associated tickets"></div>
+              <form id="workspaceConfigTicketAdd" class="workspace-config-ticket-add">
+                <input
+                  id="workspaceConfigTicketInput"
+                  class="workspace-config-input"
+                  type="text"
+                  placeholder="Paste a Linear URL or ID (e.g. ABC-123)"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-label="Add a ticket"
+                />
+                <button type="submit" class="workspace-config-add">Add</button>
+              </form>
+            </div>
+            <!-- Plugins' fields (workspaceConfig.addField; the report-watcher
+                 plugin's auto-open toggle): boxless, so each field is a body row. -->
+            <div id="workspaceConfigPluginFields" class="workspace-config-plugin-fields"></div>
+            <div class="workspace-config-field">
+              <span class="workspace-config-label">Base terminal dir</span>
+              <div class="workspace-config-basedir">
+                <input
+                  id="workspaceConfigBaseDir"
+                  class="workspace-config-input"
+                  type="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-label="Base terminal directory"
+                />
+                <button id="workspaceConfigBaseDirBrowse" class="workspace-config-add" type="button">Browse…</button>
+              </div>
+            </div>
+          </div>
+          <div class="workspace-config-hint">
+            <span>esc to close · changes save automatically</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- slot:pr-reviews-settings -->
+      <!-- The Settings page and first-run checklist (settings-page.js): keys
+           reach it only through app.js's ladder page "settings". -->
+      <div id="settingsPage" class="workspace-config settings-page" hidden>
+        <section id="settingsPagePanel" class="workspace-config-panel settings-page-panel" role="dialog" aria-modal="true" aria-labelledby="settingsPageTitle" tabindex="-1">
+          <div class="workspace-config-header">
+            <span id="settingsPageTitle" class="workspace-config-title">Settings</span>
+            <button id="settingsPageClose" class="workspace-config-close" type="button" aria-label="Close" title="Close (esc)">✕</button>
+          </div>
+          <div id="settingsPageBody" class="workspace-config-body settings-page-body"></div>
+          <div id="settingsPageFoot" class="workspace-config-hint settings-page-foot"></div>
+        </section>
+      </div>
+
+      <!-- WAKE: the task system popup (design docs/designs/TASKS-DESIGN.md). The "modal" shell —
+           a centered card over a dimmed+blurred backdrop (swap the .wake-view
+           positioning for console/drawer/focus later). Toggled by q / the ☼
+           button. Left = the dormant ledger; right = HOT loops + tray + today. -->
+      <div id="wakeView" class="wake-view" hidden>
+        <div class="wake-panes" role="dialog" aria-label="WAKE tasks" aria-modal="true">
+          <aside class="wake-ledger">
+            <div class="wake-pane-header">
+              <span class="t">Ledger</span><span class="c" id="wakeLedgerCount"></span>
+            </div>
+            <div class="wake-ledger-scroll" id="wakeLedgerScroll"></div>
+          </aside>
+          <div class="wake-day">
+            <div class="wake-day-header">
+              <span class="wake-day-title"><span class="glyph">☼</span>wake</span>
+              <span class="wake-day-date" id="wakeDate"></span>
+              <span class="wake-day-spacer"></span>
+              <span class="wake-chip" id="wakeChipHot" hidden></span>
+              <span class="wake-chip" id="wakeChipTray"></span>
+              <span class="wake-chip" id="wakeChipToday"></span>
+              <button class="wake-close" id="wakeClose" type="button" aria-label="Close">✕</button>
+            </div>
+            <form
+              id="wakeNewTask"
+              class="wake-new-task"
+              aria-labelledby="wakeNewTaskHeading"
+              hidden
+            >
+              <div class="wake-new-heading" id="wakeNewTaskHeading">New task</div>
+              <label id="wakeNewTaskNameField" class="wake-new-field" for="wakeNewTaskName">
+                <span>Name</span>
+                <input
+                  id="wakeNewTaskName"
+                  type="text"
+                  maxlength="240"
+                  autocomplete="off"
+                  spellcheck="true"
+                  required
+                />
+              </label>
+              <label class="wake-new-field" for="wakeNewTaskWake">
+                <span id="wakeNewTaskWakeLabel">Wake <em>optional</em></span>
+                <input
+                  id="wakeNewTaskWake"
+                  type="text"
+                  placeholder="90m · 3w2d · 8/15"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <output
+                  id="wakeNewWhenPreview"
+                  class="wake-when-preview"
+                  for="wakeNewTaskWake"
+                  aria-live="polite"
+                ></output>
+              </label>
+              <div class="wake-new-actions">
+                <button id="wakeNewTaskCancel" type="button">Cancel</button>
+                <button id="wakeNewTaskSubmit" class="primary" type="submit">Create task</button>
+              </div>
+            </form>
+            <div class="wake-scroll" id="wakeDaySurface"></div>
+            <div class="wake-state" id="wakeStateLine" role="status" aria-live="polite"></div>
+            <div class="wake-foot">
+              <span class="counts" id="wakeFootCounts"></span>
+              <span class="keys" id="wakeFootKeys"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="toolFrameOverlay" class="tool-frame-overlay" hidden>
+        <section class="tool-frame-panel" role="dialog" aria-label="Core flow">
+          <div class="tool-frame-bar">
+            <div class="tool-frame-tabrow">
+              <div id="toolFrameTabs" class="tool-frame-tabs" role="tablist" aria-label="Browser tabs"></div>
+              <button
+                id="toolFrameNewTabButton"
+                class="icon-button tool-frame-new-tab"
+                type="button"
+                title="New tab"
+                aria-label="Open a new browser tab"
+              >
+                +
+              </button>
+            </div>
+            <div class="tool-frame-navrow">
+              <button
+                id="toolFrameBackButton"
+                class="icon-button tool-frame-nav"
+                type="button"
+                title="Back"
+                aria-label="Go back"
+              >
+                &lt;
+              </button>
+              <button
+                id="toolFrameForwardButton"
+                class="icon-button tool-frame-nav"
+                type="button"
+                title="Forward"
+                aria-label="Go forward"
+              >
+                &gt;
+              </button>
+              <button
+                id="toolFrameRefreshButton"
+                class="icon-button tool-frame-refresh"
+                type="button"
+                title="Refresh"
+                aria-label="Refresh"
+              >
+                R
+              </button>
+              <input
+                id="toolFrameAddressInput"
+                class="tool-frame-address"
+                type="text"
+                inputmode="url"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Enter a URL"
+                aria-label="Address bar"
+              />
+              <button
+                id="toolFrameCloseButton"
+                class="icon-button tool-frame-close"
+                type="button"
+                title="Close"
+                aria-label="Close browser"
+              >
+                X
+              </button>
+            </div>
+          </div>
+          <div id="toolFrameHost" class="tool-frame-host"></div>
+        </section>
+      </div>
+
+      <div
+        id="toastStack"
+        class="toast-stack"
+        aria-live="polite"
+        aria-atomic="true"
+      ></div>
+    </div>
+
+    <script src="/vendor/dompurify/purify.min.js"></script>
+    <script src="/vendor/marked/marked.min.js"></script>
+    <script src="/vendor/xterm/lib/xterm.js"></script>
+    <script src="/vendor/xterm-fit/lib/addon-fit.js"></script>
+    <!-- WebGL renderer addon: loaded unconditionally (tiny), ACTIVATED only
+         when /api/config reports webglTerminals (REPORT_VIEWER_WEBGL=1). -->
+    <script src="/vendor/xterm-webgl/lib/addon-webgl.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

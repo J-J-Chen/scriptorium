@@ -1,0 +1,216 @@
+/* plugins/window-descriptions/styles.css — the describe button and the hover
+   card (phase 3 increment 3.14; public/styles.css until then). The loader links
+   it only while the plugin is on. The header's title row and its
+   `title | headline` suffix (.terminal-title-row, .terminal-title-desc) stay in
+   core: terminals.js builds them for every window. */
+
+/* Describe button: lights up with its header wherever hovering the header shows
+   the card (not over the other controls, the chips or a rename: the selector
+   mirrors HEADER_HOVER_EXCLUDE in client/window-description.js) and while its
+   card is pinned. flex:none so the shrinking agent-session id gives way first.
+   The spinner reuses core's reviews-spin keyframes (public/css/widgets.css). */
+.window-describe {
+  flex: none;
+}
+
+.window-describe svg {
+  display: block;
+}
+
+.terminal-window-header:hover:not(:has(:is(.terminal-control:not(.window-describe), .terminal-agent-session, .terminal-agent-support, .terminal-shell-integration, .terminal-geom-chip):hover, .window-title-input)) .window-describe,
+.window-describe[aria-expanded="true"] {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.window-describe:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+/* The window description hover card (client/window-description.js). One
+   element in <body>; above popped windows (39) and the tool frame (40), below
+   the top-bar popovers (45) and every overlay/modal (50+). */
+.window-description-card {
+  position: fixed;
+  z-index: 44;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(360px, calc(100vw * var(--ui-scale-inv, 1) - 16px));
+  max-height: calc(100vh * var(--ui-scale-inv, 1) - 16px);
+  padding: 14px 16px;
+  border: 1px solid var(--surface-1);
+  border-radius: 12px;
+  background: var(--mantle);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  color: var(--subtext-1);
+  font-size: 12.5px;
+  line-height: 1.5;
+  /* clip + margin, not hidden: the ::before bridge sits 8px outside the box
+     and must stay hit-testable. */
+  overflow: clip;
+  overflow-clip-margin: 8px;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+}
+
+.window-description-card[hidden] {
+  display: none;
+}
+
+/* Bridge over the gap to the header, so moving onto the card keeps it open. */
+.window-description-card::before {
+  position: absolute;
+  top: -8px;
+  right: 0;
+  left: 0;
+  height: 8px;
+  content: "";
+}
+
+.window-description-card.is-above::before {
+  top: auto;
+  bottom: -8px;
+}
+
+.wdc-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+}
+
+.wdc-dot {
+  flex: none;
+  box-sizing: border-box;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.wdc-dot[data-tone="running"] { background: var(--green); }
+.wdc-dot[data-tone="waiting"] { background: var(--yellow); }
+.wdc-dot[data-tone="finished"] { background: var(--blue); }
+.wdc-dot[data-tone="hollow"] { border: 1.5px solid var(--overlay-1); }
+.wdc-dot[data-tone="exited"] { border: 1.5px solid var(--red); }
+
+.wdc-label {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--subtext-0);
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wdc-label[data-tone="running"] { color: var(--green); }
+.wdc-label[data-tone="waiting"] { color: var(--yellow); }
+.wdc-label[data-tone="finished"] { color: var(--blue); }
+.wdc-label[data-tone="exited"] { color: var(--red); }
+
+.wdc-provider {
+  flex: none;
+  margin-left: auto;
+  color: var(--overlay-2);
+}
+
+.wdc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wdc-body.is-dim {
+  opacity: 0.55;
+}
+
+.window-description-card[data-state="ended"] .wdc-body.is-dim {
+  opacity: 0.6;
+}
+
+.wdc-headline {
+  color: var(--text);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.wdc-headline.is-muted {
+  color: var(--overlay-2);
+  font-weight: 650;
+}
+
+.wdc-text {
+  margin: 0;
+}
+
+/* Earlier work in the session (the history), oldest first: quieter and
+   smaller than the description, which it sits under. */
+.wdc-earlier {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: -2px;
+  color: var(--overlay-2);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.wdc-earlier-label {
+  color: var(--overlay-1);
+  font-size: 10.5px;
+  font-weight: 650;
+}
+
+.wdc-earlier-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0 0 0 14px;
+}
+
+.wdc-earlier-item::marker {
+  color: var(--overlay-0);
+}
+
+.wdc-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+}
+
+.wdc-note[data-tone="running"] { color: var(--green); }
+.wdc-note[data-tone="updating"] { color: var(--blue); }
+.wdc-note[data-tone="failed"] { color: var(--accent-warn); }
+
+.wdc-spin {
+  flex: none;
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: reviews-spin 1.1s linear infinite;
+}
+
+.wdc-foot {
+  padding-top: 8px;
+  border-top: 1px solid var(--border-0);
+  color: var(--overlay-1);
+  font-size: 10.5px;
+}
+
+.wdc-foot.is-mono {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wdc-spin { animation: none; }
+}

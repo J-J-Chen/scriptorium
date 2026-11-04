@@ -1,0 +1,291 @@
+/* Toasts (js/notifications/toasts.js). Every toast rule also lists the class
+   name it had before 4.36 as an alias, for one release, so a plugin client
+   that still builds the old class keeps painting (an open tab keeps its own
+   old stylesheet until it reloads); Phase 5's release contract removes the
+   aliases (test/unit/toast-css-alias.test.mjs pins them). */
+.report-notification-stack,
+.toast-stack {
+  display: grid;
+  gap: 10px;
+  position: fixed;
+  top: 58px;
+  right: 14px;
+  z-index: 30;
+  width: min(340px, calc(100vw * var(--ui-scale-inv, 1) - 28px));
+  pointer-events: none;
+}
+
+.report-notification,
+.toast {
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--green) 55%, var(--surface-1));
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--mantle) 96%, black);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.34);
+  color: var(--text);
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease;
+}
+
+.report-notification.dismissing,
+.toast.dismissing {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* The stack ignores pointer events so it never blocks the page; a clickable
+   toast opts back in and reads as actionable (jumps to its source on click). */
+.report-notification.is-clickable,
+.toast.is-clickable {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.report-notification.is-clickable:hover,
+.toast.is-clickable:hover {
+  border-color: color-mix(in srgb, var(--green) 80%, var(--surface-1));
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.44);
+}
+
+.report-notification-work.is-clickable:hover,
+.toast-work.is-clickable:hover {
+  border-color: color-mix(in srgb, var(--blue) 80%, var(--surface-1));
+}
+
+.report-notification-ship.is-clickable:hover,
+.toast-ship.is-clickable:hover {
+  border-color: color-mix(in srgb, var(--mauve) 80%, var(--surface-1));
+}
+
+.report-notification.is-clickable:focus-visible,
+.toast.is-clickable:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--green) 70%, transparent);
+  outline-offset: 2px;
+}
+
+/* Accent per source: report = green (default), completed work = blue, shipped
+   request = mauve — matching the workspace tab colors. */
+.report-notification-work,
+.toast-work {
+  border-color: color-mix(in srgb, var(--blue) 55%, var(--surface-1));
+}
+
+.report-notification-work .report-notification-timer,
+.toast-work .toast-timer {
+  background: var(--blue);
+}
+
+.report-notification-ship,
+.toast-ship {
+  border-color: color-mix(in srgb, var(--mauve) 55%, var(--surface-1));
+}
+
+.report-notification-ship .report-notification-timer,
+.toast-ship .toast-timer {
+  background: var(--mauve);
+}
+
+/* A WAKE return (a slept task came due) = the ☼ sun's yellow. */
+.report-notification-wake,
+.toast-wake {
+  border-color: color-mix(in srgb, var(--yellow) 55%, var(--surface-1));
+}
+
+.report-notification-wake .report-notification-timer,
+.toast-wake .toast-timer {
+  background: var(--yellow);
+}
+
+.report-notification-wake.is-clickable:hover,
+.toast-wake.is-clickable:hover {
+  border-color: color-mix(in srgb, var(--yellow) 85%, var(--surface-1));
+}
+
+/* Claude sessions an API error stopped = the stopped-sessions chip's peach. */
+.report-notification-agent-stop,
+.toast-agent-stop {
+  border-color: color-mix(in srgb, var(--accent-warn) 55%, var(--surface-1));
+}
+
+.report-notification-agent-stop .report-notification-timer,
+.toast-agent-stop .toast-timer {
+  background: var(--accent-warn);
+}
+
+.report-notification-agent-stop.is-clickable:hover,
+.toast-agent-stop.is-clickable:hover {
+  border-color: color-mix(in srgb, var(--accent-warn) 85%, var(--surface-1));
+}
+
+.report-notification-agent-stop .report-notification-action.is-primary,
+.toast-agent-stop .toast-action.is-primary {
+  border-color: color-mix(in srgb, var(--accent-warn) 55%, var(--surface-0));
+  background: color-mix(in srgb, var(--accent-warn) 14%, var(--mantle));
+  color: var(--accent-warn);
+}
+
+/* Calendar reminder = sapphire/blue, matching the gcal widget. */
+.report-notification-calendar,
+.toast-calendar {
+  border-color: color-mix(in srgb, var(--sapphire, var(--blue)) 60%, var(--surface-1));
+}
+
+.report-notification-calendar .report-notification-timer,
+.toast-calendar .toast-timer {
+  background: var(--sapphire, var(--blue));
+}
+
+.report-notification-calendar.is-clickable:hover,
+.toast-calendar.is-clickable:hover {
+  border-color: color-mix(in srgb, var(--sapphire, var(--blue)) 85%, var(--surface-1));
+}
+
+/* App errors (reportError: sticky until Dismiss) = red; app notices
+   (reportNotice) = lavender. Their message is the whole point, so it wraps
+   instead of ellipsizing like a product preview. */
+.report-notification-error,
+.toast-error {
+  border-color: color-mix(in srgb, var(--red) 60%, var(--surface-1));
+}
+
+.report-notification-error .report-notification-title,
+.toast-error .toast-title {
+  color: var(--red);
+}
+
+.report-notification-notice,
+.toast-notice {
+  border-color: color-mix(in srgb, var(--lavender) 55%, var(--surface-1));
+}
+
+.report-notification-notice .report-notification-timer,
+.toast-notice .toast-timer {
+  background: var(--lavender);
+}
+
+.report-notification-error .report-notification-body,
+.report-notification-notice .report-notification-body,
+.toast-error .toast-body,
+.toast-notice .toast-body {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+/* The full-page boot error (app.js showBootError): /api/config failed, so no
+   part of the app can run. */
+.boot-error {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--base);
+  color: var(--text);
+}
+
+.boot-error-panel {
+  display: grid;
+  gap: 12px;
+  max-width: 560px;
+  padding: 22px 24px;
+  border: 1px solid color-mix(in srgb, var(--red) 55%, var(--surface-1));
+  border-radius: 8px;
+  background: var(--mantle);
+}
+
+.boot-error-title {
+  margin: 0;
+  color: var(--red);
+  font-size: 18px;
+}
+
+.boot-error-message {
+  margin: 0;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.boot-error-hint {
+  margin: 0;
+  color: var(--subtext-0);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.boot-error-hint code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--surface-0);
+  color: var(--text);
+}
+
+.boot-error-reload {
+  justify-self: start;
+  padding: 6px 12px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: var(--surface-0);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.boot-error-reload:hover {
+  background: var(--surface-1);
+}
+
+.report-notification-content,
+.toast-content {
+  display: grid;
+  gap: 4px;
+  padding: 12px 13px 10px;
+}
+
+.report-notification-title,
+.toast-title {
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.report-notification-body,
+.toast-body {
+  overflow: hidden;
+  color: var(--subtext-0);
+  font-size: 12px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.report-notification-timer,
+.toast-timer {
+  width: 100%;
+  height: 3px;
+  background: var(--green);
+  transform-origin: left center;
+  animation: toast-timer 5s linear forwards;
+}
+
+/* A retained toast has no running deadline while the page is away. Its timer
+   becomes visible and starts from full when focus releases the retention. */
+.report-notification[data-sticky="1"] .report-notification-timer,
+.toast[data-sticky="1"] .toast-timer {
+  visibility: hidden;
+  animation: none;
+}
+
+@keyframes toast-timer {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+

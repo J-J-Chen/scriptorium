@@ -1,0 +1,170 @@
+/* The picker overlay: a centered floating rounded-border panel (neo-tree float
+   + toggleterm curved), above everything. */
+.file-picker {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: calc(8vh * var(--ui-scale-inv, 1)) 24px;
+  background: rgba(17, 17, 27, 0.62);
+  backdrop-filter: blur(5px);
+}
+.file-picker-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  width: min(760px, calc(100vw * var(--ui-scale-inv, 1) - 64px));
+  height: min(620px, calc(100vh * var(--ui-scale-inv, 1) - 120px));
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--blue) 40%, var(--surface-1));
+  border-radius: 12px;
+  background: var(--mantle);
+  box-shadow: 0 28px 100px rgba(0, 0, 0, 0.6);
+}
+.file-picker-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--surface-0);
+}
+.file-picker-path {
+  flex: 1 1 auto;
+  overflow: hidden;
+  color: var(--subtext-1);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: rtl; /* keep the tail (basename) visible when truncated */
+  text-align: left;
+}
+.file-picker-filter {
+  flex: 0 0 auto;
+  width: 220px;
+  padding: 5px 9px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: var(--base);
+  color: var(--text);
+  font-size: 13px;
+}
+.file-picker-filter:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+.file-picker-list {
+  overflow: auto;
+  padding: 6px 6px;
+}
+.file-picker-list:focus {
+  outline: none;
+}
+.file-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.file-picker-row .file-picker-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.file-picker-twisty {
+  flex: 0 0 14px;
+  width: 14px;
+  color: var(--subtext-0);
+  text-align: center;
+  font-size: 12px;
+}
+.file-picker-icon {
+  flex: 0 0 18px;
+  width: 18px;
+  text-align: center;
+  font-size: 15px;
+}
+/* The ".." go-up row reads as navigation, not a file. */
+.file-picker-row.file-picker-updir .file-picker-name {
+  color: var(--subtext-0);
+}
+.file-picker-row:hover {
+  background: var(--surface-0);
+}
+.file-picker-row.selected {
+  background: color-mix(in srgb, var(--blue) 26%, transparent);
+  color: var(--text);
+}
+/* Light: --subtext-0 is 4.3:1 on the selected row's tint, --subtext-1 5.4. */
+:root[data-theme="light"] .file-picker-row.selected .file-picker-twisty,
+:root[data-theme="light"] .file-picker-row.selected.file-picker-updir .file-picker-name {
+  color: var(--subtext-1);
+}
+.file-picker-empty {
+  padding: 24px;
+  color: var(--subtext-0);
+  text-align: center;
+  font-size: 13px;
+}
+/* Open-by-path: type an absolute / ~ / cwd-relative path, ⏎ opens it. */
+.file-picker-openpath {
+  padding: 8px 14px;
+  border-top: 1px solid var(--surface-0);
+}
+.file-picker-openpath-input {
+  width: 100%;
+  padding: 5px 9px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: var(--base);
+  color: var(--text);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 12px;
+}
+.file-picker-openpath-input:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+.file-picker-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border-top: 1px solid var(--surface-0);
+  color: var(--subtext-0);
+  font-size: 11px;
+}
+#filePickerHintText {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.file-picker-choose {
+  flex: 0 0 auto;
+  padding: 3px 10px;
+  border: 1px solid color-mix(in srgb, var(--blue) 50%, var(--surface-1));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--blue) 16%, var(--surface-0));
+  color: var(--blue);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+}
+.file-picker-choose:hover,
+.file-picker-choose:focus-visible {
+  outline: none;
+  border-color: var(--blue);
+}
+
+/* Workspace-list header action buttons (collapse, file picker, config). */
+.pane-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+

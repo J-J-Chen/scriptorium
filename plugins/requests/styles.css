@@ -1,0 +1,664 @@
+/* plugins/requests/styles.css — the Requests console's styles (phase 3
+   increment 3.17; public/styles.css until then). The loader links it only
+   while the plugin is on. The ✦ toggle's base look (.requests-toggle) stays in
+   core: WAKE, Messages and Plan share it. */
+
+/* The ✦ is a chip in #topBarChips (display: contents, so its chips are flex
+   items of .top-bar-right): order it after the hand-written items, the bar's
+   right end, where it sat before it became a chip. */
+#topBarChips > #requestsToggle {
+  order: 1;
+}
+
+/* The peek terminal's screen gets its own compositing layer, as a workspace
+   terminal's does (public/css/terminals.css, .terminal-body .xterm-screen). */
+.detail-peek-host .xterm-screen {
+  will-change: transform;
+}
+
+/* A request just shipped while the panel was closed: a slight pink glow draws
+   the eye to the toggle until it's opened (switch-to-clear, like the tabs). It
+   breathes in fast→slow on arrival, then settles into the steady soft glow. */
+.requests-toggle.has-shipped:not(.active) {
+  border-color: color-mix(in srgb, var(--pink) 55%, var(--surface-1));
+  box-shadow: 0 0 9px 1px color-mix(in srgb, var(--pink) 38%, transparent);
+  animation: requests-shipped-glow 5s ease-out;
+}
+
+@keyframes requests-shipped-glow {
+  0% {
+    box-shadow: 0 0 15px 3px color-mix(in srgb, var(--pink) 80%, transparent);
+  }
+
+  8% {
+    box-shadow: 0 0 4px 0 color-mix(in srgb, var(--pink) 16%, transparent);
+  }
+
+  16% {
+    box-shadow: 0 0 13px 2px color-mix(in srgb, var(--pink) 70%, transparent);
+  }
+
+  28% {
+    box-shadow: 0 0 4px 0 color-mix(in srgb, var(--pink) 16%, transparent);
+  }
+
+  42% {
+    box-shadow: 0 0 12px 2px color-mix(in srgb, var(--pink) 58%, transparent);
+  }
+
+  60% {
+    box-shadow: 0 0 5px 0 color-mix(in srgb, var(--pink) 20%, transparent);
+  }
+
+  78% {
+    box-shadow: 0 0 10px 1px color-mix(in srgb, var(--pink) 46%, transparent);
+  }
+
+  100% {
+    box-shadow: 0 0 9px 1px color-mix(in srgb, var(--pink) 38%, transparent);
+  }
+}
+
+/* A request FAILED while the panel was closed: a red outline flags that
+   something needs attention. It pulses once on arrival, then holds a steady
+   red outline until the panel is opened. Declared AFTER .has-shipped so red
+   wins when a request failed and another shipped in the same closed interval. */
+.requests-toggle.has-failed:not(.active) {
+  border-color: var(--red);
+  box-shadow: 0 0 9px 1px color-mix(in srgb, var(--red) 42%, transparent);
+  animation: requests-failed-glow 1.4s ease-out;
+}
+
+@keyframes requests-failed-glow {
+  0% {
+    box-shadow: 0 0 16px 4px color-mix(in srgb, var(--red) 85%, transparent);
+  }
+
+  40% {
+    box-shadow: 0 0 5px 0 color-mix(in srgb, var(--red) 20%, transparent);
+  }
+
+  70% {
+    box-shadow: 0 0 13px 2px color-mix(in srgb, var(--red) 65%, transparent);
+  }
+
+  100% {
+    box-shadow: 0 0 9px 1px color-mix(in srgb, var(--red) 42%, transparent);
+  }
+}
+
+.requests-view {
+  position: fixed;
+  top: 56px;
+  inset: 56px 0 0 0;
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  background: var(--base);
+  z-index: 30;
+  overflow: hidden;
+}
+
+.requests-view[hidden] {
+  display: none;
+}
+
+.requests-list-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--surface-0);
+  background: var(--mantle);
+}
+
+/* The requests search is a dedicated overlay window (like the report search),
+   so it must sit above the requests view itself. */
+.requests-search-overlay {
+  z-index: 40;
+}
+
+.requests-search-fields {
+  grid-template-columns: 1fr;
+}
+
+.requests-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.requests-section-head {
+  padding: 10px 4px 6px;
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--overlay-1);
+  border-top: 1px solid var(--surface-0);
+}
+
+.request-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 11px 12px;
+  margin-bottom: 6px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.request-item:hover {
+  background: var(--surface-0);
+}
+
+.request-item.selected {
+  background: var(--surface-0);
+  border-color: var(--surface-2);
+}
+
+/* ,c focuses the list — show the same blue rail as the main report tree and
+   lift the selected item so j/k navigation is easy to follow. */
+.requests-list:focus {
+  outline: none;
+}
+
+.requests-list.focused {
+  box-shadow: inset 3px 0 0 var(--blue);
+}
+
+.requests-list.focused .request-item.selected {
+  background: color-mix(in srgb, var(--blue) 22%, var(--surface-0));
+  border-color: var(--blue);
+}
+
+.request-item-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.request-item-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.request-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--subtext-0);
+}
+
+.request-kind {
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--overlay-1);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--surface-1);
+  color: var(--subtext-1);
+}
+
+.status-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-badge[data-status="queued"] {
+  color: var(--overlay-1);
+}
+.status-badge[data-status="follow-up"] {
+  color: var(--pink);
+}
+.status-badge[data-status="implementing"] {
+  color: var(--blue);
+}
+.status-badge[data-status="merging"] {
+  color: var(--mauve);
+}
+.status-badge[data-status="clarifying"] {
+  color: var(--yellow);
+}
+.status-badge[data-status="merged"] {
+  color: var(--green);
+}
+.status-badge[data-status="followed-up"] {
+  color: var(--green);
+}
+.status-badge[data-status="needs-restart"] {
+  color: var(--peach);
+}
+.status-badge[data-status="failed"] {
+  color: var(--red);
+}
+.status-badge[data-status="complete"] {
+  color: var(--mauve);
+}
+
+.status-badge.spin::before {
+  animation: request-pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes request-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.requests-detail-pane {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.requests-detail {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Tab hands this pane focus directly when it holds no text field (the empty
+   state) — show the same blue rail as the focused list, not a stock outline. */
+.requests-detail:focus {
+  outline: none;
+  box-shadow: inset 3px 0 0 var(--blue);
+}
+
+.requests-empty {
+  margin: auto;
+  text-align: center;
+  color: var(--subtext-0);
+  max-width: 420px;
+  padding: 24px;
+}
+
+.requests-empty h2 {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* detail header */
+.detail-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--surface-0);
+}
+
+.detail-header-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.detail-title {
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--text);
+  margin: 0 0 6px;
+}
+
+.detail-sub {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--subtext-0);
+}
+
+.detail-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.detail-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--surface-1);
+  border-radius: 8px;
+  background: var(--surface-0);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.detail-btn:hover {
+  border-color: var(--overlay-0);
+}
+
+.detail-btn.primary {
+  background: var(--mauve);
+  border-color: var(--mauve);
+  color: var(--crust);
+}
+
+.detail-btn.warn {
+  background: var(--peach);
+  border-color: var(--peach);
+  color: var(--crust);
+}
+
+.detail-btn.ghost {
+  background: transparent;
+}
+
+.detail-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Delete (5.15): a finished request's Delete…, its in-place confirm, the
+   confirm's note and a refusal's line under the title. */
+.detail-btn.danger {
+  border-color: color-mix(in srgb, var(--red) 55%, var(--surface-1));
+  color: var(--red);
+}
+
+.detail-btn.danger:not(.ghost) {
+  background: color-mix(in srgb, var(--red) 14%, var(--surface-0));
+}
+
+.detail-btn[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.detail-delete-confirm {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.detail-delete-note,
+.detail-action-error {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.detail-delete-note {
+  color: var(--subtext-0);
+}
+
+.detail-action-error {
+  color: var(--red);
+}
+
+/* thread */
+.detail-thread {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.thread-msg {
+  max-width: 720px;
+  padding: 11px 14px;
+  border-radius: 11px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.thread-msg .thread-who {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  color: var(--text-muted);
+}
+
+.thread-msg .thread-time {
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.thread-msg.user {
+  align-self: flex-end;
+  background: var(--surface-1);
+  color: var(--text);
+}
+
+.thread-msg.agent {
+  align-self: flex-start;
+  background: var(--surface-0);
+  color: var(--text);
+  border: 1px solid var(--surface-1);
+}
+
+.thread-msg.system {
+  align-self: center;
+  background: transparent;
+  color: var(--subtext-0);
+  font-size: 12px;
+  border: 1px dashed var(--surface-1);
+}
+
+.thread-msg.agent.clarification {
+  border-color: var(--yellow);
+}
+.thread-msg.agent.merged {
+  border-color: var(--green);
+}
+.thread-msg.agent.failed {
+  border-color: var(--red);
+}
+
+.thread-msg .thread-meta {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--subtext-0);
+  font-family: "SF Mono", Menlo, monospace;
+}
+
+.thread-msg .thread-action {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.thread-msg .thread-action-note {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--subtext-0);
+}
+
+/* A refused restart: the preflight's error, kept under the button. */
+.thread-msg .thread-action-error {
+  flex-basis: 100%;
+  margin: 0;
+  max-height: 180px;
+  overflow: auto;
+  color: var(--red);
+  font-family: "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* composer */
+.detail-composer {
+  border-top: 1px solid var(--surface-0);
+  padding: 12px 16px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.detail-composer textarea {
+  flex: 1;
+  resize: none;
+  min-height: 42px;
+  max-height: 160px;
+  padding: 10px 12px;
+  border: 1px solid var(--surface-1);
+  border-radius: 9px;
+  background: var(--crust);
+  color: var(--text);
+  font-size: 13.5px;
+  line-height: 1.45;
+  outline: none;
+}
+
+.detail-composer textarea:focus {
+  border-color: var(--mauve);
+}
+
+/* peek terminal */
+.detail-peek {
+  border-top: 1px solid var(--surface-0);
+  background: var(--crust);
+  display: none;
+  flex-direction: column;
+  height: 280px;
+}
+
+.detail-peek.open {
+  display: flex;
+}
+
+.detail-peek-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  font-size: 11.5px;
+  color: var(--subtext-0);
+  border-bottom: 1px solid var(--surface-0);
+}
+
+.detail-peek-bar button {
+  border: none;
+  background: transparent;
+  color: var(--subtext-0);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.detail-peek-host {
+  flex: 1;
+  min-height: 0;
+  padding: 6px 8px;
+  /* Same effective-zoom-1 requirement as .terminal-body. */
+  zoom: var(--ui-scale-inv, 1);
+}
+
+/* new request form */
+.new-request-form {
+  margin: auto;
+  width: min(560px, 92%);
+  padding: 26px;
+  background: var(--mantle);
+  border: 1px solid var(--surface-0);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.new-request-form h2 {
+  margin: 0;
+  font-size: 17px;
+  color: var(--text);
+}
+
+.new-request-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--subtext-0);
+}
+
+.new-request-form input[type="text"],
+.new-request-form textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--surface-1);
+  border-radius: 9px;
+  background: var(--crust);
+  color: var(--text);
+  font-size: 13.5px;
+  outline: none;
+}
+
+.new-request-form textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.new-request-form input:focus,
+.new-request-form textarea:focus {
+  border-color: var(--mauve);
+}
+
+.kind-toggle {
+  display: flex;
+  gap: 8px;
+}
+
+.kind-toggle button {
+  flex: 1;
+  padding: 9px;
+  border: 1px solid var(--surface-1);
+  border-radius: 9px;
+  background: var(--crust);
+  color: var(--subtext-0);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.kind-toggle button.active {
+  border-color: var(--mauve);
+  color: var(--text);
+  background: var(--surface-0);
+}
+
+.new-request-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}

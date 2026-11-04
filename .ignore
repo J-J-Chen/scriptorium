@@ -1,0 +1,4 @@
+# ripgrep (Claude Code's and Codex's search) honours .gitignore even for tracked
+# files: re-include the tracked overlay docs .gitignore lists for contributors.
+!CLAUDE.local.md
+!AGENTS.override.md

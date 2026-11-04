@@ -1,0 +1,141 @@
+/* plugins/whatsapp/styles.css — the WhatsApp unread chip's styles (phase 3
+   increment 3.6; public/styles.css until then). The loader links it only while
+   the plugin is on. The chip frame (.chip, the count pill) stays
+   in core; the WeChat chip's red "!" rules are its plugin's own copy. */
+
+/* The Gmail recipe retinted teal (Slack owns green in this bar). Hidden at 0
+   unread and while WhatsApp is closed; the red "!" (unreadable) reuses the count
+   pill and adds a status label so a problem never reads as "nothing unread". */
+.whatsapp-widget {
+  border-color: color-mix(in srgb, var(--teal) 50%, var(--surface-1));
+}
+
+.whatsapp-toggle {
+  color: var(--teal);
+}
+
+.whatsapp-toggle:hover,
+.whatsapp-widget.open .whatsapp-toggle {
+  background: color-mix(in srgb, var(--teal) 18%, transparent);
+}
+
+.whatsapp-widget .chip-count,
+.whatsapp-dropdown .chip-dropdown-count {
+  background: var(--teal);
+}
+
+.whatsapp-dropdown .chip-notif-label {
+  color: var(--teal);
+}
+
+.whatsapp-dropdown .chip-notif-latest {
+  background: color-mix(in srgb, var(--teal) 26%, transparent);
+  color: var(--teal);
+}
+
+.whatsapp-dropdown .chip-notif.is-featured {
+  border-color: color-mix(in srgb, var(--teal) 32%, transparent);
+  background: color-mix(in srgb, var(--teal) 12%, transparent);
+}
+
+.whatsapp-dropdown .chip-notif.is-featured:hover {
+  background: color-mix(in srgb, var(--teal) 18%, transparent);
+}
+
+.whatsapp-dropdown .chip-notif.is-mention .chip-notif-label {
+  color: var(--peach);
+}
+
+.whatsapp-dropdown .slack-connection-action:hover {
+  color: var(--teal);
+}
+
+.whatsapp-more {
+  padding: 8px 12px 2px;
+  color: var(--overlay-1);
+  font-size: 11px;
+}
+
+.whatsapp-go {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  color: var(--overlay-1);
+  font-size: 11px;
+}
+
+/* The "!" state below: the red is-error rules match the WeChat chip's
+   (plugins/wechat/styles.css). Neither chip has a "closed" state: both hide while
+   their app is closed (WeChat 2026-10-08, WhatsApp 2026-11-02). */
+.whatsapp-status {
+  display: none;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.whatsapp-widget.is-error {
+  border-color: color-mix(in srgb, var(--red) 50%, var(--surface-1));
+}
+
+.whatsapp-widget.is-error :is(.chip-count, .whatsapp-status) {
+  display: inline-block;
+}
+
+.whatsapp-widget.is-error .chip-count {
+  background: var(--red);
+}
+
+.whatsapp-widget.is-error .whatsapp-status {
+  color: var(--red);
+}
+
+.whatsapp-banner {
+  display: grid;
+  gap: 6px;
+  margin: 2px 2px 6px;
+  padding: 10px 11px;
+  border: 1px solid;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.whatsapp-banner.is-bad {
+  color: var(--red);
+  border-color: color-mix(in srgb, var(--red) 35%, var(--surface-1));
+  background: color-mix(in srgb, var(--red) 7%, transparent);
+}
+
+.whatsapp-banner-title {
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.whatsapp-banner-text {
+  color: var(--subtext-1);
+}
+
+.whatsapp-banner-path {
+  color: var(--overlay-1);
+  font-family: "SF Mono", ui-monospace, Menlo, monospace;
+  font-size: 10.5px;
+  word-break: break-all;
+}
+
+.whatsapp-banner-action {
+  justify-self: start;
+  padding: 5px 10px;
+  border: 1px solid currentcolor;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.whatsapp-banner-action:hover {
+  background: color-mix(in srgb, currentcolor 14%, transparent);
+}

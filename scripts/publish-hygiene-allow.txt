@@ -1,0 +1,12 @@
+# scripts/publish-hygiene-allow.txt: lines scripts/probe-publish-hygiene.mjs lets
+# through. Each entry is <path glob><TAB><regex>; a line whose path and text both match
+# is exempt from every rule of that probe. A group of entries follows a # line giving
+# its reason; a blank line ends the group. This file is published, so an entry never
+# names a denylist entry, and a regex that matches an empty line would exempt
+# everything: the probe fails on either. Prefer a fictional value to an entry here.
+
+# Only a placeholder: the inference gateway replaces Authorization with the lease.
+plugins/window-descriptions/server/window-description-claude.js	^const PLACEHOLDER_TOKEN = "sk-ant-[a-z0-9-]+-placeholder";$
+
+# The LICENSE copyright line names the copyright holder (decision D17).
+LICENSE	^Copyright \(c\) \d{4} 

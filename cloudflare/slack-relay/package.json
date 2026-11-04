@@ -1,0 +1,15 @@
+{
+  "name": "slack-events-relay",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Always-on Slack Events API relay for report-viewer: buffers events in a Durable Object and forwards them to the laptop over a WebSocket.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.153.0"
+  }
+}

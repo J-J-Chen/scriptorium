@@ -1,0 +1,104 @@
+{
+  "about": "probe-fe-layering (s), 4.30: each core/state.js slice field's owner module, the accessors whose result is a piece of a slice, and per file and slice the writes to fields that file does not own. A count may not grow; lower it when a write goes.",
+  "owners": {
+    "layoutSlice": {
+      "focus": "public/js/window.js",
+      "vimMode": "public/js/window.js",
+      "activeWindow": "public/js/window.js",
+      "activeWindowByGroup": "public/js/window.js",
+      "masterWindow": "public/js/window.js",
+      "masterWindowByWorkspace": "public/js/window.js",
+      "poppedWindow": "public/js/window.js",
+      "terminalLayouts": "public/js/layout.js",
+      "terminalOrders": "public/js/layout.js",
+      "fileScrollTops": "public/js/filewindow.js",
+      "leftBarWidth": "public/js/layout.js"
+    },
+    "workspaceSlice": {
+      "workspaces": "public/js/workspace.js",
+      "hiddenWorkspaceKeys": "public/js/workspace.js",
+      "activeWorkspaceKey": "public/js/workspace.js",
+      "selectedWorkspaceIndex": "public/js/workspace.js",
+      "editingWorkspaceKey": "public/js/workspace.js",
+      "fileWindows": "public/js/workspace.js",
+      "workspaceListCollapsed": "public/js/workspace.js",
+      "config": "public/app.js"
+    },
+    "terminalsSlice": {
+      "terminals": "public/js/terminals.js",
+      "activeTerminalGroupKey": "public/js/terminals.js",
+      "allTerminals": "public/js/terminals.js",
+      "terminalActivities": "public/js/terminals.js",
+      "terminalStatesById": "public/js/terminals.js",
+      "acknowledgedTerminalActivities": "public/js/terminals.js",
+      "terminalActivityBaselineComplete": "public/js/terminals.js"
+    },
+    "overlaysSlice": {
+      "leader": "public/js/search.js",
+      "pendingG": "public/js/keyboard.js",
+      "pickerCwd": "public/js/picker.js",
+      "requestsOpen": "plugins/requests/client/requests.js",
+      "requestsSelectedId": "plugins/requests/client/requests.js",
+      "requestsComposing": "plugins/requests/client/requests.js",
+      "viewOpenedSinceBoot": "public/app.js"
+    }
+  },
+  "accessors": {
+    "terminalLayoutForWorkspace": "layoutSlice.terminalLayouts",
+    "terminalOrderForWorkspace": "layoutSlice.terminalOrders",
+    "findWorkspace": "workspaceSlice.workspaces",
+    "activeWorkspace": "workspaceSlice.workspaces",
+    "visibleWorkspaces": "workspaceSlice.workspaces",
+    "sidebarWorkspaces": "workspaceSlice.workspaces",
+    "selectedWorkspace": "workspaceSlice.workspaces"
+  },
+  "writes": {
+    "plugins/linear/client/legacy/linear-inbox.js": {
+      "overlaysSlice": 4
+    },
+    "plugins/linear/client/legacy/linear-plan.js": {
+      "overlaysSlice": 4
+    },
+    "plugins/requests/client/index.js": {
+      "overlaysSlice": 1
+    },
+    "plugins/requests/client/requests.js": {
+      "overlaysSlice": 5
+    },
+    "public/js/core/integrations.js": {
+      "workspaceSlice": 2
+    },
+    "public/js/core/persistence.js": {
+      "layoutSlice": 7,
+      "workspaceSlice": 4,
+      "overlaysSlice": 3
+    },
+    "public/js/layout.js": {
+      "workspaceSlice": 1,
+      "terminalsSlice": 2
+    },
+    "public/js/model/workspaces.js": {
+      "workspaceSlice": 1
+    },
+    "public/js/picker.js": {
+      "overlaysSlice": 4
+    },
+    "public/js/settings-page.js": {
+      "workspaceSlice": 1
+    },
+    "public/js/terminals.js": {
+      "layoutSlice": 4
+    },
+    "public/js/wake/detail.js": {
+      "overlaysSlice": 4
+    },
+    "public/js/window.js": {
+      "workspaceSlice": 2
+    },
+    "public/js/workspace.js": {
+      "layoutSlice": 1,
+      "terminalsSlice": 6,
+      "overlaysSlice": 1
+    }
+  }
+}

@@ -1,0 +1,30 @@
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 920px) {
+  body {
+    min-width: 0;
+  }
+
+  .top-bar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .status {
+    display: none;
+  }
+
+  .workspace {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+
+  .markdown-body {
+    padding: 24px 24px 58px;
+  }
+
+  .search-fields {
+    grid-template-columns: 1fr;
+  }
+}
+

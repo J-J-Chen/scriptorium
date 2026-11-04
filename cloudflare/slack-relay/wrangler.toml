@@ -1,0 +1,30 @@
+# Slack Events API relay (see README.md). Account-agnostic on purpose: no
+# account_id, routes or custom domains. `scripts/slack-relay.sh setup` deploys
+# it to whichever Cloudflare account wrangler is logged into (or
+# CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID name), on that account's
+# workers.dev subdomain. `--name` overrides the default name below.
+name = "slack-events-relay"
+main = "src/index.js"
+compatibility_date = "2026-10-15"
+workers_dev = true
+
+# Secrets, never in this file: SLACK_SIGNING_SECRET and RELAY_TOKEN
+# (`wrangler secret put`, which the setup script does via stdin).
+#
+# Optional knobs (code defaults shown); uncomment to override:
+# [vars]
+# RELAY_RETENTION_HOURS = "24"
+# RELAY_MAX_EVENTS = "50000"
+
+[[durable_objects.bindings]]
+name = "RELAY"
+class_name = "SlackEventsRelay"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SlackEventsRelay"]
+
+# Workers Logs off: the relay carries message text, and nothing should
+# retain request metadata about it. The code itself never logs.
+[observability]
+enabled = false

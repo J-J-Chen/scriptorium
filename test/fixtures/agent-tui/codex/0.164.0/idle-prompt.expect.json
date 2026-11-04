@@ -1,0 +1,12 @@
+{
+  "agent": "codex",
+  "version": "0.164.0",
+  "scenario": "idle-prompt",
+  "recorded": null,
+  "synthetic": true,
+  "source": "probe-ai-activity.mjs: the Codex composer and status row, the shortcuts row of its alternate-buffer read",
+  "timeline": [
+    {"event": 0, "state": "idle"},
+    {"event": 1, "state": "idle"}
+  ]
+}

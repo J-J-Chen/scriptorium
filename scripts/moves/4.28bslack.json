@@ -1,0 +1,133 @@
+{
+  "increment": "4.28bslack",
+  "moves": [
+    {
+      "from": "public/js/slack-app-open.js",
+      "to": "plugins/slack/client/legacy/slack-app-open.js"
+    },
+    {
+      "from": "public/js/slack-channel-levels.js",
+      "to": "plugins/slack/client/legacy/slack-channel-levels.js"
+    },
+    {
+      "from": "public/js/slack-composer.js",
+      "to": "plugins/slack/client/legacy/slack-composer.js"
+    },
+    {
+      "from": "public/js/slack-directory.js",
+      "to": "plugins/slack/client/legacy/slack-directory.js"
+    },
+    {
+      "from": "public/js/slack-level-menu.js",
+      "to": "plugins/slack/client/legacy/slack-level-menu.js"
+    },
+    {
+      "from": "public/js/slack-message-attachments.js",
+      "to": "plugins/slack/client/legacy/slack-message-attachments.js"
+    },
+    {
+      "from": "public/js/slack-message-edit.js",
+      "to": "plugins/slack/client/legacy/slack-message-edit.js"
+    },
+    {
+      "from": "public/js/slack-message-render.js",
+      "to": "plugins/slack/client/legacy/slack-message-render.js"
+    },
+    {
+      "from": "public/js/slack-messages-activity.js",
+      "to": "plugins/slack/client/legacy/slack-messages-activity.js"
+    },
+    {
+      "from": "public/js/slack-messages-api.js",
+      "to": "plugins/slack/client/legacy/slack-messages-api.js"
+    },
+    {
+      "from": "public/js/slack-messages-controller.js",
+      "to": "plugins/slack/client/legacy/slack-messages-controller.js"
+    },
+    {
+      "from": "public/js/slack-messages-dom.js",
+      "to": "plugins/slack/client/legacy/slack-messages-dom.js"
+    },
+    {
+      "from": "public/js/slack-messages-keys.js",
+      "to": "plugins/slack/client/legacy/slack-messages-keys.js"
+    },
+    {
+      "from": "public/js/slack-messages-metadata.js",
+      "to": "plugins/slack/client/legacy/slack-messages-metadata.js"
+    },
+    {
+      "from": "public/js/slack-messages-model.js",
+      "to": "plugins/slack/client/legacy/slack-messages-model.js"
+    },
+    {
+      "from": "public/js/slack-messages-nav.js",
+      "to": "plugins/slack/client/legacy/slack-messages-nav.js"
+    },
+    {
+      "from": "public/js/slack-messages-refs.js",
+      "to": "plugins/slack/client/legacy/slack-messages-refs.js"
+    },
+    {
+      "from": "public/js/slack-messages-runtime.js",
+      "to": "plugins/slack/client/legacy/slack-messages-runtime.js"
+    },
+    {
+      "from": "public/js/slack-messages-search.js",
+      "to": "plugins/slack/client/legacy/slack-messages-search.js"
+    },
+    {
+      "from": "public/js/slack-messages-state.js",
+      "to": "plugins/slack/client/legacy/slack-messages-state.js"
+    },
+    {
+      "from": "public/js/slack-messages-timeline.js",
+      "to": "plugins/slack/client/legacy/slack-messages-timeline.js"
+    },
+    {
+      "from": "public/js/slack-messages-wake.js",
+      "to": "plugins/slack/client/legacy/slack-messages-wake.js"
+    },
+    {
+      "from": "public/js/slack-messages-window.js",
+      "to": "plugins/slack/client/legacy/slack-messages-window.js"
+    },
+    {
+      "from": "public/js/slack-messages.js",
+      "to": "plugins/slack/client/legacy/slack-messages.js"
+    },
+    {
+      "from": "public/js/slack-notify-levels.js",
+      "to": "plugins/slack/client/legacy/slack-notify-levels.js"
+    },
+    {
+      "from": "public/js/slack-reaction-tooltip.js",
+      "to": "plugins/slack/client/legacy/slack-reaction-tooltip.js"
+    },
+    {
+      "from": "public/js/slack-read-sync.js",
+      "to": "plugins/slack/client/legacy/slack-read-sync.js"
+    },
+    {
+      "from": "public/js/slack-search-view.js",
+      "to": "plugins/slack/client/legacy/slack-search-view.js"
+    },
+    {
+      "from": "public/js/slack-search.js",
+      "to": "plugins/slack/client/legacy/slack-search.js"
+    },
+    {
+      "from": "public/js/slack-thread-follow.js",
+      "to": "plugins/slack/client/legacy/slack-thread-follow.js"
+    },
+    {
+      "from": "public/js/widgets/slack.js",
+      "to": "plugins/slack/client/legacy/widgets/slack.js"
+    },
+    {
+      "from": "scripts/probe-slack-messages-frontend.mjs",
+      "to": "plugins/slack/probes/probe-slack-messages-frontend.mjs"
+    }
+  ]
+}

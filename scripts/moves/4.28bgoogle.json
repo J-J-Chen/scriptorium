@@ -1,0 +1,13 @@
+{
+  "increment": "4.28bgoogle",
+  "moves": [
+    {
+      "from": "public/js/widgets/gcal.js",
+      "to": "plugins/google/client/legacy/widgets/gcal.js"
+    },
+    {
+      "from": "public/js/widgets/gmail.js",
+      "to": "plugins/google/client/legacy/widgets/gmail.js"
+    }
+  ]
+}

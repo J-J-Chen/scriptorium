@@ -1,0 +1,13 @@
+{
+  "agent": "cursor",
+  "version": "2026.10.14-941492e",
+  "scenario": "turn-running",
+  "recorded": null,
+  "synthetic": true,
+  "source": "probe-ai-activity.mjs: the fresh-launch composer, the follow-up placeholder with ctrl+c on its line",
+  "timeline": [
+    {"event": 0, "state": "idle"},
+    {"event": 1, "state": "busy"},
+    {"event": 2, "state": "busy"}
+  ]
+}

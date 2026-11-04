@@ -1,0 +1,14 @@
+{
+  "agent": "claude",
+  "version": "2.1.288",
+  "scenario": "permission-dialog",
+  "recorded": "2026-11-03",
+  "synthetic": false,
+  "source": "scripts/record-agent-fixture.mjs --steps steps/permission-dialog.json",
+  "castSha256": "69ca573eea09dc15c33fd66ed53dfd53a1d9ba8e1bbe43c1a6b361ce25438293",
+  "timeline": [
+    {"event": 7, "state": "idle"},
+    {"event": 25, "state": "busy"},
+    {"event": 33, "state": "waiting"}
+  ]
+}

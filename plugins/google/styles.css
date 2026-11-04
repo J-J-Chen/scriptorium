@@ -1,0 +1,751 @@
+/* plugins/google/styles.css — the Gmail and Calendar chips: their accents,
+   cards and actions, the day view, the event card and the reminder glow
+   (phase 4 increment 4.32; public/styles.css until then). The loader links it
+   only while the plugin is on, after the shell's public/css/*.css; the chips'
+   markup is index.html's, hidden until this plugin's client shows it. */
+
+/* --- Gmail notifications widget ---------------------------------------------- */
+/* Reuses the shared chip markup and styles with a red accent, and adds the
+   per-card action row (Mark read / Trash — the Gmail-side actions; the × close
+   stays a local dismiss like the other widgets). */
+.gmail-widget {
+  border-color: color-mix(in srgb, var(--red) 50%, var(--surface-1));
+}
+
+.gmail-toggle {
+  color: var(--red);
+}
+
+.gmail-toggle:hover,
+.gmail-widget.open .gmail-toggle {
+  background: color-mix(in srgb, var(--red) 18%, transparent);
+}
+
+.gmail-widget .notif-dnd-toggle:hover,
+.gmail-widget.is-dnd .notif-dnd-toggle {
+  background: color-mix(in srgb, var(--red) 18%, transparent);
+  color: var(--red);
+}
+
+.gmail-widget .chip-count {
+  background: var(--red);
+}
+
+.gmail-widget .chip-connect-label {
+  color: var(--red);
+}
+
+.gmail-dropdown .chip-connect-steps a {
+  color: var(--red);
+}
+
+.gmail-dropdown .chip-connect-input:focus {
+  border-color: var(--red);
+}
+
+.gmail-dropdown .chip-connect-submit {
+  background: var(--red);
+}
+
+.gmail-dropdown .chip-dropdown-count {
+  background: var(--red);
+}
+
+/* Two stacked inputs (client ID + secret), like the Slack connect form. */
+.gmail-connect-form {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+/* The authorize stage's button is an anchor, so it needs the button box. */
+.gmail-authorize {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* "N unread" on a card that collapses several unread messages of one thread;
+   the Linear "Latest" pill's box in the widget's red. */
+.gmail-thread-count {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--red) 22%, transparent);
+  color: var(--red);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+
+.gmail-notif-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.gmail-notif-action {
+  padding: 3px 10px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: var(--surface-0);
+  color: var(--subtext-0);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gmail-notif-action:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.gmail-notif-action.is-trash:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+/* Header bulk action: mark everything read in Gmail + dismiss. The header is
+   uppercase 11px; the button opts back out of that. */
+.gmail-mark-all {
+  margin-left: auto;
+  padding: 2px 9px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: var(--surface-0);
+  color: var(--subtext-0);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.gmail-mark-all:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+/* --- Google Calendar widget --------------------------------------------------- */
+/* Same widget frame with a blue accent. The face holds up to two "HH:MM Title"
+   chips (the next not-yet-ended events today); the dropdown is an in-app day
+   view: hour grid, overlap columns, now line, ‹ › day navigation. */
+.gcal-widget {
+  border-color: color-mix(in srgb, var(--blue) 50%, var(--surface-1));
+}
+
+.gcal-toggle {
+  color: var(--blue);
+}
+
+.gcal-toggle:hover,
+.gcal-widget.open .gcal-toggle {
+  background: color-mix(in srgb, var(--blue) 18%, transparent);
+}
+
+.gcal-widget .notif-dnd-toggle:hover,
+.gcal-widget.is-dnd .notif-dnd-toggle {
+  background: color-mix(in srgb, var(--blue) 18%, transparent);
+  color: var(--blue);
+}
+
+.gcal-widget .gcal-count {
+  background: var(--blue);
+}
+
+.gcal-widget.is-dnd.has-events .gcal-count {
+  display: inline-block;
+}
+
+.gcal-widget.is-dnd.has-events .gcal-next {
+  display: none;
+}
+
+.gcal-widget .chip-connect-label {
+  color: var(--blue);
+}
+
+.gcal-widget.is-empty .gcal-glyph {
+  opacity: 0.65;
+}
+
+/* --- Calendar reminder glow ------------------------------------------------
+   A blue glow that blooms well past the widget border and softly fades to
+   nothing, pulsing so it's hard to miss, with a brighter arc rotating around
+   it. --gcal-glow (0..1, set by JS from how overdue the reminder is) scales
+   the reach and brightness, so it grows the longer it goes unacknowledged.
+   Two layers, both behind the widget (z-index:-1) — the opaque body hides
+   their centers, leaving the halo:
+     ::before = soft radial bloom, reaches far past the border, breathes
+     ::after  = rotating brighter arc ("moves in a circle"). */
+@property --gcal-glow-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.gcal-widget.has-reminder {
+  --gcal-glow: 0.3;
+}
+
+.gcal-widget.has-reminder::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  /* Reaches far beyond the border so the glow clearly spills out and fades. */
+  inset: calc(-12px - 34px * var(--gcal-glow));
+  border-radius: 26px;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse farthest-side at center,
+    color-mix(in srgb, var(--sapphire, var(--blue)) 95%, white) 0%,
+    var(--sapphire, var(--blue)) 34%,
+    color-mix(in srgb, var(--sapphire, var(--blue)) 45%, transparent) 60%,
+    transparent 100%
+  );
+  opacity: calc(0.5 + 0.5 * var(--gcal-glow));
+  filter: blur(calc(4px + 7px * var(--gcal-glow)));
+  animation: gcal-glow-breathe 2.6s ease-in-out infinite;
+}
+
+.gcal-widget.has-reminder::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(-7px - 20px * var(--gcal-glow));
+  border-radius: 20px;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--gcal-glow-angle),
+    transparent 0deg,
+    color-mix(in srgb, var(--sapphire, var(--blue)) 80%, white) 45deg,
+    var(--sapphire, var(--blue)) 80deg,
+    transparent 160deg,
+    transparent 360deg
+  );
+  opacity: calc(0.45 + 0.55 * var(--gcal-glow));
+  filter: blur(calc(5px + 9px * var(--gcal-glow)));
+  animation: gcal-glow-spin 3.4s linear infinite;
+}
+
+@keyframes gcal-glow-spin {
+  to {
+    --gcal-glow-angle: 360deg;
+  }
+}
+
+/* Slow breathe: the bloom swells and fades, then settles, over and over. */
+@keyframes gcal-glow-breathe {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: calc(0.35 + 0.4 * var(--gcal-glow));
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: calc(0.65 + 0.35 * var(--gcal-glow));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gcal-widget.has-reminder::before,
+  .gcal-widget.has-reminder::after {
+    animation: none;
+  }
+}
+
+.gcal-next {
+  display: none;
+  align-items: center;
+  gap: 9px;
+}
+
+.gcal-widget.has-events .gcal-next {
+  display: inline-flex;
+}
+
+.gcal-next-item {
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.gcal-next-item b {
+  margin-right: 4px;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+/* An in-progress meeting's time gets the warm accent. */
+.gcal-next-item.is-now b {
+  color: var(--peach);
+}
+
+.gcal-next-item + .gcal-next-item {
+  padding-left: 9px;
+  border-left: 1px solid var(--surface-1);
+}
+
+/* The day view manages its own scrolling (the hour grid scrolls, the header
+   stays put), so undo the base dropdown's outer scroll. */
+.gcal-dropdown {
+  width: 400px;
+  max-height: none;
+  overflow: visible;
+  padding: 8px;
+}
+
+.gcal-day-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 2px 8px;
+}
+
+.gcal-nav {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--surface-1);
+  border-radius: 7px;
+  background: var(--surface-0);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.gcal-nav:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.gcal-day-title {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.gcal-today-chip {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--blue) 16%, transparent);
+  color: var(--blue);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.gcal-jump-today {
+  flex: none;
+  padding: 3px 9px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: var(--surface-0);
+  color: var(--subtext-0);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gcal-jump-today:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.gcal-open-web {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  color: var(--subtext-0);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.gcal-open-web:hover {
+  background: color-mix(in srgb, var(--blue) 18%, transparent);
+  color: var(--blue);
+}
+
+.gcal-allday {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 2px 8px;
+}
+
+.gcal-allday-chip {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gcal-ev, var(--blue)) 18%, transparent);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gcal-allday-chip:hover {
+  background: color-mix(in srgb, var(--gcal-ev, var(--blue)) 30%, transparent);
+}
+
+.gcal-scroll {
+  max-height: 440px;
+  overflow-y: auto;
+  border: 1px solid var(--surface-0);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--crust) 40%, transparent);
+}
+
+.gcal-grid {
+  position: relative;
+  margin-left: 48px;
+  border-left: 1px solid var(--surface-0);
+}
+
+.gcal-hour {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--surface-0);
+}
+
+.gcal-hour span {
+  position: absolute;
+  left: -46px;
+  top: -7px;
+  width: 40px;
+  text-align: right;
+  font-size: 10px;
+  color: var(--subtext-0);
+}
+
+.gcal-events {
+  position: absolute;
+  inset: 0;
+}
+
+/* Each block tints to its source calendar's Google color via --gcal-ev
+   (server-validated hex), falling back to the widget's blue. */
+.gcal-event {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 3px 7px;
+  border-left: 3px solid var(--gcal-ev, var(--blue));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--gcal-ev, var(--blue)) 26%, var(--surface-0));
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.gcal-event:hover {
+  background: color-mix(in srgb, var(--gcal-ev, var(--blue)) 38%, var(--surface-0));
+}
+
+/* Light: --text is 4.4:1 on the light --blue at 38%, 4.8 at 34%. A maybe
+   event keeps its own fill, as in dark. */
+:root[data-theme="light"] .gcal-event:not(.is-maybe):hover {
+  background: color-mix(in srgb, var(--gcal-ev, var(--blue)) 34%, var(--surface-0));
+}
+
+.gcal-event-title {
+  flex: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gcal-event-time {
+  flex: none;
+  font-size: 10px;
+  color: var(--subtext-0);
+  white-space: nowrap;
+}
+
+/* Short events (~30min) get one row: the name leads and keeps priority, the
+   start time sits on the right and is first to give way when space runs out. */
+.gcal-event.is-compact {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  padding: 0 7px;
+}
+
+.gcal-event.is-compact .gcal-event-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Not yet accepted (needsAction/tentative): hollow treatment, dashed accent. */
+.gcal-event.is-maybe {
+  border-left-style: dashed;
+  background: color-mix(in srgb, var(--gcal-ev, var(--blue)) 11%, var(--surface-0));
+}
+
+.gcal-event.is-declined,
+.gcal-allday-chip.is-declined {
+  opacity: 0.45;
+}
+
+.gcal-event.is-declined .gcal-event-title {
+  text-decoration: line-through;
+}
+
+.gcal-now {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 2px solid var(--red);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.gcal-now::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: -4.5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.gcal-empty-note {
+  padding: 14px 12px;
+  text-align: center;
+  color: var(--subtext-0);
+  font-size: 12px;
+}
+
+/* A fetch problem shows in the view itself — a tooltip-only error reads as
+   "no events" and sends the user hunting. */
+.gcal-error-note {
+  margin: 0 2px 8px;
+  padding: 6px 9px;
+  border: 1px solid color-mix(in srgb, var(--red) 40%, transparent);
+  border-radius: 7px;
+  color: var(--red);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* The in-app event detail card (replaces the day view; back returns). The
+   card inherits its calendar's color via --gcal-ev like the blocks do. */
+.gcal-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 2px 4px 6px;
+}
+
+.gcal-detail-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.gcal-detail-open {
+  padding: 4px 10px;
+  border: 1px solid var(--surface-1);
+  border-radius: 7px;
+  background: var(--surface-0);
+  color: var(--subtext-0);
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.gcal-detail-open:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.gcal-detail-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.gcal-detail-swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--gcal-ev, var(--blue));
+}
+
+.gcal-detail-cal .gcal-detail-swatch {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+}
+
+.gcal-detail-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-left: 18px;
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.gcal-detail-time {
+  color: var(--subtext-0);
+}
+
+.gcal-detail-cal {
+  color: var(--subtext-0);
+  font-size: 11px;
+}
+
+.gcal-detail-rsvp {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--peach);
+}
+
+.gcal-detail-rsvp.is-declined {
+  color: var(--red);
+}
+
+.gcal-detail-meet {
+  align-self: flex-start;
+  margin-left: 18px;
+  padding: 5px 12px;
+  border-radius: 7px;
+  background: var(--green);
+  color: var(--crust);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.gcal-detail-meet:hover {
+  filter: brightness(1.1);
+}
+
+.gcal-detail-guests {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-left: 18px;
+  padding: 7px 9px;
+  border: 1px solid var(--surface-0);
+  border-radius: 8px;
+  max-height: 130px;
+  overflow-y: auto;
+}
+
+.gcal-detail-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--subtext-0);
+}
+
+.gcal-guest {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text);
+}
+
+.gcal-guest i {
+  flex: none;
+  width: 13px;
+  text-align: center;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--subtext-0);
+}
+
+.gcal-guest.is-accepted i {
+  color: var(--green);
+}
+
+.gcal-guest.is-declined i {
+  color: var(--red);
+}
+
+.gcal-guest.is-tentative i {
+  color: var(--peach);
+}
+
+.gcal-guest em {
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--subtext-0);
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--surface-0);
+}
+
+.gcal-detail-desc {
+  margin-left: 18px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--crust) 50%, transparent);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text);
+  max-height: 180px;
+  overflow-y: auto;
+  word-break: break-word;
+}
+
+.gcal-detail-desc a {
+  color: var(--blue);
+}
+
+.gcal-detail-desc p {
+  margin: 0 0 6px;
+}
+
+/* The face chip's source-calendar dot. */
+.gcal-dot {
+  flex: none;
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 5px;
+  border-radius: 50%;
+  vertical-align: 1px;
+}

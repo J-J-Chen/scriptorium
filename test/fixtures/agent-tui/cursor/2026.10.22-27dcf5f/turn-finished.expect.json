@@ -1,0 +1,14 @@
+{
+  "agent": "cursor",
+  "version": "2026.10.22-27dcf5f",
+  "scenario": "turn-finished",
+  "recorded": "2026-11-04",
+  "synthetic": false,
+  "source": "scripts/record-agent-fixture.mjs --steps steps/turn-finished.json",
+  "castSha256": "2ee360673c762b1365b7f23a5f6825da7dd5f431e7e7faa056f3f881f2a95ae2",
+  "timeline": [
+    {"event": 3, "state": "idle"},
+    {"event": 13, "state": "busy"},
+    {"event": 54, "state": "finished"}
+  ]
+}

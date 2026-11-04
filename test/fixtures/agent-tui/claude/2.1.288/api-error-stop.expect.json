@@ -1,0 +1,12 @@
+{
+  "agent": "claude",
+  "version": "2.1.288",
+  "scenario": "api-error-stop",
+  "recorded": null,
+  "synthetic": true,
+  "source": "agent-state-fixtures.mjs's API-error turn (the error row wrapped, then the completion transient)",
+  "timeline": [
+    {"event": 0, "state": "busy"},
+    {"event": 1, "state": "finished"}
+  ]
+}

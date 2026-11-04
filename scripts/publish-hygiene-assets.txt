@@ -1,0 +1,22 @@
+# scripts/publish-hygiene-assets.txt: every binary that may be published, with its
+# sha256 (<path><TAB><sha256>). scripts/probe-publish-hygiene.mjs fails on a binary
+# missing here or changed since it was listed: look at it first (a screenshot can carry
+# a real name, avatar, channel or usage figure), then list it under a # line saying why
+# it is safe to publish.
+
+# Design mocks: fictional people and channels only (viewed 2026-10-30). The Ask Slack
+# capture's top-bar usage chips are painted over (2026-11-03): its capture had no usage
+# fixture, so they showed a real install's figures. A `--screenshot` recapture needs the
+# usage plugin off or fixtured.
+docs/designs/slack-search/implemented.png	4300f8b929f5261ee4125cc71cb79fa73a0ffb178cdb4a17affa5639d610fd78
+# The Messages mock is re-encoded without its generator's provenance (C2PA) chunk
+# (2026-11-03); its pixels are unchanged.
+docs/slack-messages-frontend-mock.png	46b1a5ad7a12ece8a12cf36ce4a119982e765cfbd11cbe67a527ccf92eccaed9
+
+# README hero: a headless capture of a fixture instance (probe server, temp HOME, a
+# fictional "atlas" repo; integrations not connected, no usage figures). Viewed 2026-10-30:
+# fictional workspaces, commits, tickets (ACME-1xx) and people (ada, ben); no real path.
+docs/images/hero.png	1e18e026afc852649eb6e60d5103e23aff4ad4f8fffbd7d339b3702be99b1345
+
+# A glyph subset of Symbols Nerd Font Mono (public/fonts/README.md, THIRD_PARTY_NOTICES.md).
+public/fonts/symbols-nerd.woff2	5259510230ad44c2506f3bd247083c91ab4c95008f8b17f65a4c893137d7cb99

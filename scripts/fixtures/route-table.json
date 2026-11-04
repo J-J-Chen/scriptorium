@@ -1,0 +1,2302 @@
+{
+  "middleware": [
+    {
+      "kind": "use",
+      "name": "<anonymous>",
+      "path": "/"
+    },
+    {
+      "kind": "use",
+      "name": "<anonymous>",
+      "path": "/"
+    },
+    {
+      "kind": "use",
+      "name": "<anonymous>",
+      "path": "/"
+    },
+    {
+      "kind": "use",
+      "name": "jsonParser",
+      "path": "/"
+    },
+    {
+      "kind": "use",
+      "name": "<anonymous>",
+      "path": "/"
+    },
+    {
+      "kind": "use",
+      "name": "middleware",
+      "path": "/"
+    },
+    {
+      "kind": "use",
+      "name": "<anonymous>",
+      "path": "/"
+    },
+    {
+      "kind": "use",
+      "name": "serveStatic",
+      "path": "/"
+    },
+    {
+      "kind": "use",
+      "name": "serveStatic",
+      "path": "/shared"
+    },
+    {
+      "kind": "use",
+      "name": "router",
+      "path": "/plugins"
+    },
+    {
+      "kind": "use",
+      "name": "<anonymous>",
+      "path": "/vendor/marked"
+    },
+    {
+      "kind": "use",
+      "name": "<anonymous>",
+      "path": "/vendor/dompurify"
+    },
+    {
+      "kind": "use",
+      "name": "<anonymous>",
+      "path": "/vendor/emoji-datasource"
+    },
+    {
+      "kind": "use",
+      "name": "<anonymous>",
+      "path": "/vendor/xterm"
+    },
+    {
+      "kind": "use",
+      "name": "<anonymous>",
+      "path": "/vendor/xterm-fit"
+    },
+    {
+      "kind": "use",
+      "name": "<anonymous>",
+      "path": "/vendor/xterm-webgl"
+    },
+    {
+      "kind": "use",
+      "name": "<anonymous>",
+      "path": "/vendor/lit-html"
+    },
+    {
+      "kind": "error",
+      "name": "<anonymous>",
+      "path": "/api/settings"
+    },
+    {
+      "kind": "use",
+      "name": "<anonymous>",
+      "path": "/api/files"
+    },
+    {
+      "kind": "error",
+      "name": "<anonymous>",
+      "path": "/"
+    },
+    {
+      "kind": "use",
+      "name": "slackTelemetryMiddleware",
+      "path": "/api/slack",
+      "plugin": "slack"
+    }
+  ],
+  "order": {
+    "core": [
+      "use / <anonymous>",
+      "use / <anonymous>",
+      "use / <anonymous>",
+      "use / jsonParser",
+      "use / <anonymous>",
+      "use / middleware",
+      "use / <anonymous>",
+      "use / serveStatic",
+      "POST /api/csp-report",
+      "use /shared serveStatic",
+      "use /plugins router",
+      "use /vendor/marked <anonymous>",
+      "use /vendor/dompurify <anonymous>",
+      "use /vendor/emoji-datasource <anonymous>",
+      "use /vendor/xterm <anonymous>",
+      "use /vendor/xterm-fit <anonymous>",
+      "use /vendor/xterm-webgl <anonymous>",
+      "use /vendor/lit-html <anonymous>",
+      "GET /api/config",
+      "error /api/settings <anonymous>",
+      "GET /api/settings",
+      "PATCH /api/settings",
+      "GET /api/settings/status",
+      "GET /api/capabilities",
+      "GET /api/diagnostics",
+      "POST /api/_test/process/reject",
+      "POST /api/_test/process/invariant",
+      "GET /api/_test/routes",
+      "GET /api/storage",
+      "POST /api/storage/apply",
+      "GET /api/plugins",
+      "GET /api/notifications",
+      "GET /api/notifications/history",
+      "POST /api/notifications/ack",
+      "POST /api/notifications/bulk",
+      "POST /api/notifications/report-error",
+      "GET /api/notifications/config",
+      "POST /api/notifications/config",
+      "POST /api/notifications/kill-process",
+      "POST /api/notifications/clean-leaked-daemons",
+      "POST /api/notifications/_test/emit",
+      "POST /api/notifications/_test/connector",
+      "POST /api/notifications/_test/rule",
+      "POST /api/notifications/_test/source-cache",
+      "POST /api/notifications/_test/agent-activity",
+      "POST /api/notifications/_test/reviews",
+      "POST /api/notifications/_test/system",
+      "POST /api/notifications/_test/sweep",
+      "POST /api/notifications/_test/reconcile",
+      "GET /api/notifications/_test/stats",
+      "POST /api/notifications/open",
+      "GET /api/workspaces",
+      "POST /api/workspaces/create",
+      "POST /api/workspaces/update",
+      "POST /api/workspaces/add-item",
+      "POST /api/workspaces/remove-item",
+      "POST /api/workspaces/rename-item",
+      "POST /api/workspaces/reorder-items",
+      "POST /api/workspaces/home-dir",
+      "POST /api/workspaces/reorder",
+      "POST /api/workspaces/duplicate",
+      "POST /api/workspaces/delete",
+      "POST /api/workspaces/_test/sweep",
+      "GET /api/workspaces/_test/stats",
+      "POST /api/workspaces/_test/reset",
+      "GET /api/tasks",
+      "POST /api/tasks/:command",
+      "POST /api/tasks/_test/sweep",
+      "GET /api/tasks/_test/stats",
+      "GET /api/tasks/_test/invariants",
+      "POST /api/tasks/_test/fail-saves",
+      "POST /api/tasks/_test/forget-signal-cursor",
+      "POST /api/tasks/_test/hot-signal",
+      "POST /api/tasks/_test/hot-resume",
+      "POST /api/tasks/_test/hot-input",
+      "POST /api/tasks/_test/hot-gone",
+      "POST /api/tasks/_test/missed-hot-activity",
+      "POST /api/tasks/_test/review-screen-read",
+      "POST /api/tasks/_test/review-ps",
+      "POST /api/tasks/_test/arm-agent",
+      "GET /api/tasks/_test/agent-state",
+      "POST /api/tasks/_test/drop-ptyhost-link",
+      "GET /api/tasks/_test/mirror-stats",
+      "POST /api/tasks/_test/mirror-read",
+      "POST /api/tasks/_test/hot-floor",
+      "POST /api/integrations/:id/disconnect",
+      "GET /api/terminals",
+      "POST /api/terminals",
+      "DELETE /api/terminals/:id",
+      "POST /api/terminals/:id/claude-accounts",
+      "POST /api/terminals/:id/describe",
+      "POST /api/terminals/:id/fork",
+      "POST /api/terminals/:id/hibernate",
+      "POST /api/terminals/:id/wake",
+      "POST /api/agents/continue-stopped",
+      "GET /api/agents/support",
+      "POST /api/terminals/:id/signal",
+      "use /api/files <anonymous>",
+      "GET /api/files/list",
+      "GET /api/files/content",
+      "POST /api/server/restart",
+      "error / <anonymous>"
+    ],
+    "plugins": {
+      "google": [
+        "GET /api/gmail/notifications",
+        "POST /api/gmail/notifications/dismiss",
+        "POST /api/gmail/notifications/clear",
+        "POST /api/gmail/notifications/read",
+        "POST /api/gmail/notifications/trash",
+        "POST /api/gmail/open",
+        "POST /api/gmail/connect",
+        "GET /api/gmail/auth/start",
+        "GET /api/gmail/oauth/callback",
+        "GET /api/gcal/events"
+      ],
+      "linear": [
+        "GET /api/linear/notifications",
+        "POST /api/linear/inbox/_test/set",
+        "GET /api/linear/inbox",
+        "POST /api/linear/notifications/dismiss",
+        "POST /api/linear/notifications/clear",
+        "POST /api/linear/notifications/read",
+        "POST /api/linear/open",
+        "POST /api/linear/issue",
+        "POST /api/linear/plan/_test/set",
+        "POST /api/linear/plan/_test/reactions",
+        "GET /api/linear/plan/_test/stats",
+        "GET /api/linear/plan/issue/:identifier",
+        "POST /api/linear/plan/issue/:identifier/comment",
+        "POST /api/linear/plan/issue/:identifier/reaction",
+        "GET /api/linear/emojis",
+        "GET /api/linear/emoji/:name",
+        "GET /api/linear/plan",
+        "POST /api/linear/notifications/connect"
+      ],
+      "notion": [
+        "POST /api/notion/open"
+      ],
+      "pr-reviews": [
+        "GET /api/pr-reviews",
+        "POST /api/pr-reviews/refresh",
+        "PATCH /api/pr-reviews/settings",
+        "POST /api/pr-reviews/runs",
+        "GET /api/pr-reviews/runs/:id",
+        "POST /api/pr-reviews/runs/:id/send",
+        "POST /api/pr-reviews/runs/:id/restart",
+        "POST /api/pr-reviews/runs/:id/resume",
+        "POST /api/pr-reviews/runs/:id/restore",
+        "POST /api/pr-reviews/runs/:id/close",
+        "POST /api/pr-reviews/runs/:id/ack",
+        "POST /api/pr-reviews/skip",
+        "POST /api/pr-reviews/ignore",
+        "GET /api/pr-reviews/cleanup-checkouts",
+        "POST /api/pr-reviews/cleanup-checkouts"
+      ],
+      "requests": [
+        "GET /api/requests",
+        "GET /api/requests/events",
+        "GET /api/requests/:id",
+        "POST /api/requests",
+        "POST /api/requests/:id/message",
+        "POST /api/requests/:id/cancel",
+        "POST /api/requests/:id/complete",
+        "POST /api/requests/:id/retry",
+        "DELETE /api/requests/:id",
+        "GET /api/requests/_test/boot-id",
+        "GET /api/requests/_test/run-log-limits"
+      ],
+      "slack": [
+        "use /api/slack slackTelemetryMiddleware",
+        "GET /api/slack/search/status",
+        "POST /api/slack/search",
+        "POST /api/slack/ask",
+        "POST /api/slack/messages/search",
+        "POST /api/slack/search/release",
+        "GET /api/slack/search/history",
+        "POST /api/slack/search/history/open",
+        "POST /api/slack/search/history/remove",
+        "POST /api/slack/search/history/clear",
+        "GET /api/slack/notifications",
+        "GET /api/slack/_test/telemetry",
+        "POST /api/slack/_test/refresh",
+        "POST /api/slack/_test/age-refresh-floor",
+        "POST /api/slack/_test/pause-recovery",
+        "POST /api/slack/_test/reset-recovery",
+        "GET /api/slack/_test/recovery-state",
+        "POST /api/slack/_test/non-ok-body",
+        "POST /api/slack/_test/paced-failure",
+        "POST /api/slack/open",
+        "GET /api/slack/messages/status",
+        "GET /api/slack/messages/directory",
+        "GET /api/slack/messages/files/:fileId/preview",
+        "GET /api/slack/messages/wakes",
+        "POST /api/slack/messages/wakes",
+        "DELETE /api/slack/messages/wakes",
+        "GET /api/slack/messages/threads",
+        "GET /api/slack/messages/conversations",
+        "GET /api/slack/messages/conversations/:conversationId",
+        "GET /api/slack/messages/conversations/:conversationId/history",
+        "GET /api/slack/messages/conversations/:conversationId/threads/:threadTs",
+        "POST /api/slack/messages/conversations/:conversationId/read",
+        "POST /api/slack/messages/conversations/:conversationId/post",
+        "POST /api/slack/messages/conversations/:conversationId/update",
+        "POST /api/slack/messages/conversations/:conversationId/files",
+        "POST /api/slack/messages/reaction",
+        "POST /api/slack/notifications/dismiss",
+        "POST /api/slack/notifications/clear",
+        "GET /api/slack/notifications/channels",
+        "GET /api/slack/notifications/channel-directory",
+        "POST /api/slack/notifications/mode",
+        "GET /api/slack/notifications/threads",
+        "POST /api/slack/notifications/thread",
+        "POST /api/slack/notifications/connect",
+        "GET /api/slack/notifications/stream"
+      ],
+      "ticket-worktrees": [
+        "GET /api/ticket-worktrees/repos",
+        "POST /api/ticket-worktrees/repo"
+      ],
+      "usage": [
+        "GET /api/usage"
+      ],
+      "wechat": [
+        "GET /api/wechat/unread",
+        "POST /api/wechat/open"
+      ],
+      "whatsapp": [
+        "GET /api/whatsapp/unread",
+        "POST /api/whatsapp/open"
+      ]
+    }
+  },
+  "platform": "darwin",
+  "plugins": [
+    {
+      "field": "streams",
+      "path": "/api/slack/notifications/stream",
+      "plugin": "slack",
+      "serving": true,
+      "state": "on"
+    },
+    {
+      "field": "routePrefixes",
+      "path": "/api/ticket-worktrees",
+      "plugin": "ticket-worktrees",
+      "serving": true,
+      "state": "on"
+    },
+    {
+      "field": "streams",
+      "path": "/api/requests/events",
+      "plugin": "requests",
+      "serving": true,
+      "state": "on"
+    },
+    {
+      "field": "routePrefixes",
+      "path": "/api/pr-reviews",
+      "plugin": "pr-reviews",
+      "serving": true,
+      "state": "on"
+    },
+    {
+      "field": "routePrefixes",
+      "path": "/api/whatsapp",
+      "plugin": "whatsapp",
+      "serving": true,
+      "state": "on"
+    },
+    {
+      "field": "routePrefixes",
+      "path": "/api/requests",
+      "plugin": "requests",
+      "serving": true,
+      "state": "on"
+    },
+    {
+      "field": "upgradePaths",
+      "path": "/api/requests",
+      "plugin": "requests",
+      "serving": true,
+      "state": "on"
+    },
+    {
+      "field": "routePrefixes",
+      "path": "/api/wechat",
+      "plugin": "wechat",
+      "serving": true,
+      "state": "on"
+    },
+    {
+      "field": "routePrefixes",
+      "path": "/api/notion",
+      "plugin": "notion",
+      "serving": true,
+      "state": "on"
+    },
+    {
+      "field": "routePrefixes",
+      "path": "/api/linear",
+      "plugin": "linear",
+      "serving": true,
+      "state": "on"
+    },
+    {
+      "field": "routePrefixes",
+      "path": "/api/gmail",
+      "plugin": "google",
+      "serving": true,
+      "state": "on"
+    },
+    {
+      "field": "routePrefixes",
+      "path": "/api/usage",
+      "plugin": "usage",
+      "serving": true,
+      "state": "on"
+    },
+    {
+      "field": "routePrefixes",
+      "path": "/api/slack",
+      "plugin": "slack",
+      "serving": true,
+      "state": "on"
+    },
+    {
+      "field": "routePrefixes",
+      "path": "/api/gcal",
+      "plugin": "google",
+      "serving": true,
+      "state": "on"
+    }
+  ],
+  "routes": [
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/_test/process/invariant",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/_test/process/reject",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/_test/routes",
+      "stack": [
+        "route"
+      ]
+    },
+    {
+      "jsonOnly": true,
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/agents/continue-stopped",
+      "stack": [
+        "jsonOnly",
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/agents/support",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/capabilities",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/config",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/csp-report",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/diagnostics",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/files/content",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/files/list",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/gcal/events",
+      "plugin": "google",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/gmail/auth/start",
+      "plugin": "google",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/gmail/connect",
+      "plugin": "google",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/gmail/notifications",
+      "plugin": "google",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/gmail/notifications/clear",
+      "plugin": "google",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/gmail/notifications/dismiss",
+      "plugin": "google",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/gmail/notifications/read",
+      "plugin": "google",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/gmail/notifications/trash",
+      "plugin": "google",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/gmail/oauth/callback",
+      "plugin": "google",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/gmail/open",
+      "plugin": "google",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "jsonOnly": true,
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/integrations/:id/disconnect",
+      "stack": [
+        "jsonOnly",
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/linear/emoji/:name",
+      "plugin": "linear",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/linear/emojis",
+      "plugin": "linear",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/linear/inbox",
+      "plugin": "linear",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/linear/inbox/_test/set",
+      "plugin": "linear",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/linear/issue",
+      "plugin": "linear",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/linear/notifications",
+      "plugin": "linear",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/linear/notifications/clear",
+      "plugin": "linear",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/linear/notifications/connect",
+      "plugin": "linear",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/linear/notifications/dismiss",
+      "plugin": "linear",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/linear/notifications/read",
+      "plugin": "linear",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "jsonOnly": true,
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/linear/open",
+      "plugin": "linear",
+      "served": true,
+      "stack": [
+        "requireJson",
+        "mintUserAction",
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/linear/plan",
+      "plugin": "linear",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/linear/plan/_test/reactions",
+      "plugin": "linear",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/linear/plan/_test/set",
+      "plugin": "linear",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/linear/plan/_test/stats",
+      "plugin": "linear",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/linear/plan/issue/:identifier",
+      "plugin": "linear",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/linear/plan/issue/:identifier/comment",
+      "plugin": "linear",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "jsonOnly": true,
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/linear/plan/issue/:identifier/reaction",
+      "plugin": "linear",
+      "served": true,
+      "stack": [
+        "jsonOnly",
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/notifications",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/notifications/_test/agent-activity",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/notifications/_test/connector",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/notifications/_test/emit",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/notifications/_test/reconcile",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/notifications/_test/reviews",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/notifications/_test/rule",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/notifications/_test/source-cache",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/notifications/_test/stats",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/notifications/_test/sweep",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/notifications/_test/system",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/notifications/ack",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/notifications/bulk",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "jsonOnly": true,
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/notifications/clean-leaked-daemons",
+      "stack": [
+        "jsonOnly",
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/notifications/config",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/notifications/config",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/notifications/history",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/notifications/kill-process",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/notifications/open",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/notifications/report-error",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "jsonOnly": true,
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/notion/open",
+      "plugin": "notion",
+      "served": true,
+      "stack": [
+        "requireJson",
+        "mintUserAction",
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/plugins",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/pr-reviews",
+      "plugin": "pr-reviews",
+      "served": true,
+      "stack": [
+        "route"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/pr-reviews/cleanup-checkouts",
+      "plugin": "pr-reviews",
+      "served": true,
+      "stack": [
+        "route"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/pr-reviews/cleanup-checkouts",
+      "plugin": "pr-reviews",
+      "served": true,
+      "stack": [
+        "route"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/pr-reviews/ignore",
+      "plugin": "pr-reviews",
+      "served": true,
+      "stack": [
+        "route"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/pr-reviews/refresh",
+      "plugin": "pr-reviews",
+      "served": true,
+      "stack": [
+        "route"
+      ]
+    },
+    {
+      "jsonOnly": true,
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/pr-reviews/runs",
+      "plugin": "pr-reviews",
+      "served": true,
+      "stack": [
+        "requireJson",
+        "mintUserAction",
+        "route"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/pr-reviews/runs/:id",
+      "plugin": "pr-reviews",
+      "served": true,
+      "stack": [
+        "route"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/pr-reviews/runs/:id/ack",
+      "plugin": "pr-reviews",
+      "served": true,
+      "stack": [
+        "route"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/pr-reviews/runs/:id/close",
+      "plugin": "pr-reviews",
+      "served": true,
+      "stack": [
+        "route"
+      ]
+    },
+    {
+      "jsonOnly": true,
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/pr-reviews/runs/:id/restart",
+      "plugin": "pr-reviews",
+      "served": true,
+      "stack": [
+        "requireJson",
+        "mintUserAction",
+        "route"
+      ]
+    },
+    {
+      "jsonOnly": true,
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/pr-reviews/runs/:id/restore",
+      "plugin": "pr-reviews",
+      "served": true,
+      "stack": [
+        "jsonOnly",
+        "route"
+      ]
+    },
+    {
+      "jsonOnly": true,
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/pr-reviews/runs/:id/resume",
+      "plugin": "pr-reviews",
+      "served": true,
+      "stack": [
+        "requireJson",
+        "mintUserAction",
+        "route"
+      ]
+    },
+    {
+      "jsonOnly": true,
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/pr-reviews/runs/:id/send",
+      "plugin": "pr-reviews",
+      "served": true,
+      "stack": [
+        "requireJson",
+        "mintUserAction",
+        "route"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "PATCH",
+      "path": "/api/pr-reviews/settings",
+      "plugin": "pr-reviews",
+      "served": true,
+      "stack": [
+        "route"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/pr-reviews/skip",
+      "plugin": "pr-reviews",
+      "served": true,
+      "stack": [
+        "route"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/requests",
+      "plugin": "requests",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/requests",
+      "plugin": "requests",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "jsonOnly": true,
+      "kind": "route",
+      "method": "DELETE",
+      "path": "/api/requests/:id",
+      "plugin": "requests",
+      "served": true,
+      "stack": [
+        "jsonOnly",
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/requests/:id",
+      "plugin": "requests",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/requests/:id/cancel",
+      "plugin": "requests",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/requests/:id/complete",
+      "plugin": "requests",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/requests/:id/message",
+      "plugin": "requests",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/requests/:id/retry",
+      "plugin": "requests",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/requests/_test/boot-id",
+      "plugin": "requests",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/requests/_test/run-log-limits",
+      "plugin": "requests",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/requests/events",
+      "plugin": "requests",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/server/restart",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/settings",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "jsonOnly": true,
+      "kind": "route",
+      "method": "PATCH",
+      "path": "/api/settings",
+      "stack": [
+        "jsonOnly",
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/settings/status",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/slack/_test/age-refresh-floor",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/slack/_test/non-ok-body",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/slack/_test/paced-failure",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/slack/_test/pause-recovery",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/slack/_test/recovery-state",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/slack/_test/refresh",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/slack/_test/reset-recovery",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/slack/_test/telemetry",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/slack/ask",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "route"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/slack/messages/conversations",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/slack/messages/conversations/:conversationId",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/slack/messages/conversations/:conversationId/files",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/slack/messages/conversations/:conversationId/history",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/slack/messages/conversations/:conversationId/post",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/slack/messages/conversations/:conversationId/read",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/slack/messages/conversations/:conversationId/threads/:threadTs",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/slack/messages/conversations/:conversationId/update",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/slack/messages/directory",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/slack/messages/files/:fileId/preview",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/slack/messages/reaction",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/slack/messages/search",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "route"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/slack/messages/status",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/slack/messages/threads",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "DELETE",
+      "path": "/api/slack/messages/wakes",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/slack/messages/wakes",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/slack/messages/wakes",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/slack/notifications",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/slack/notifications/channel-directory",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/slack/notifications/channels",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/slack/notifications/clear",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/slack/notifications/connect",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/slack/notifications/dismiss",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/slack/notifications/mode",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/slack/notifications/stream",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/slack/notifications/thread",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/slack/notifications/threads",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "featureStub": [
+        "desktopOpen"
+      ],
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/slack/open",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "handler"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/slack/search",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "route"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/slack/search/history",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "route"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/slack/search/history/clear",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "route"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/slack/search/history/open",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "route"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/slack/search/history/remove",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "route"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/slack/search/release",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "route"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/slack/search/status",
+      "plugin": "slack",
+      "served": true,
+      "stack": [
+        "route"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/storage",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "jsonOnly": true,
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/storage/apply",
+      "stack": [
+        "jsonOnly",
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/tasks",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/tasks/:command",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/tasks/_test/agent-state",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/tasks/_test/arm-agent",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/tasks/_test/drop-ptyhost-link",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/tasks/_test/fail-saves",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/tasks/_test/forget-signal-cursor",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/tasks/_test/hot-floor",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/tasks/_test/hot-gone",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/tasks/_test/hot-input",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/tasks/_test/hot-resume",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/tasks/_test/hot-signal",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/tasks/_test/invariants",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/tasks/_test/mirror-read",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/tasks/_test/mirror-stats",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/tasks/_test/missed-hot-activity",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/tasks/_test/review-ps",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/tasks/_test/review-screen-read",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/tasks/_test/stats",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/tasks/_test/sweep",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/terminals",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/terminals",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "DELETE",
+      "path": "/api/terminals/:id",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/terminals/:id/claude-accounts",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "jsonOnly": true,
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/terminals/:id/describe",
+      "stack": [
+        "jsonOnly",
+        "<anonymous>"
+      ]
+    },
+    {
+      "jsonOnly": true,
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/terminals/:id/fork",
+      "stack": [
+        "jsonOnly",
+        "<anonymous>"
+      ]
+    },
+    {
+      "jsonOnly": true,
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/terminals/:id/hibernate",
+      "stack": [
+        "jsonOnly",
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/terminals/:id/signal",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "jsonOnly": true,
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/terminals/:id/wake",
+      "stack": [
+        "jsonOnly",
+        "<anonymous>"
+      ]
+    },
+    {
+      "jsonOnly": true,
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/ticket-worktrees/repo",
+      "plugin": "ticket-worktrees",
+      "served": true,
+      "stack": [
+        "requireJson",
+        "mintUserAction",
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/ticket-worktrees/repos",
+      "plugin": "ticket-worktrees",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/usage",
+      "plugin": "usage",
+      "served": true,
+      "stack": [
+        "route"
+      ]
+    },
+    {
+      "jsonOnly": true,
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/wechat/open",
+      "plugin": "wechat",
+      "served": true,
+      "stack": [
+        "requireJson",
+        "mintUserAction",
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/wechat/unread",
+      "plugin": "wechat",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "jsonOnly": true,
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/whatsapp/open",
+      "plugin": "whatsapp",
+      "served": true,
+      "stack": [
+        "requireJson",
+        "mintUserAction",
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/whatsapp/unread",
+      "plugin": "whatsapp",
+      "served": true,
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/workspaces",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/workspaces/_test/reset",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "GET",
+      "path": "/api/workspaces/_test/stats",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/workspaces/_test/sweep",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/workspaces/add-item",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/workspaces/create",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/workspaces/delete",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/workspaces/duplicate",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/workspaces/home-dir",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/workspaces/remove-item",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/workspaces/rename-item",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/workspaces/reorder",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/workspaces/reorder-items",
+      "stack": [
+        "<anonymous>"
+      ]
+    },
+    {
+      "kind": "route",
+      "method": "POST",
+      "path": "/api/workspaces/update",
+      "stack": [
+        "<anonymous>"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "features": {},
+      "id": "cswap-accounts",
+      "state": "on"
+    },
+    {
+      "features": {
+        "gcal": "on",
+        "gmail": "on"
+      },
+      "id": "google",
+      "state": "on"
+    },
+    {
+      "features": {
+        "desktopOpen": "off"
+      },
+      "id": "linear",
+      "state": "on"
+    },
+    {
+      "features": {},
+      "id": "notion",
+      "state": "on"
+    },
+    {
+      "features": {},
+      "id": "pr-reviews",
+      "state": "on"
+    },
+    {
+      "features": {},
+      "id": "report-watcher",
+      "state": "on"
+    },
+    {
+      "features": {},
+      "id": "requests",
+      "state": "on"
+    },
+    {
+      "features": {
+        "askSlack": "on",
+        "desktopOpen": "off",
+        "messages": "on",
+        "notifications": "on",
+        "realtime": "on"
+      },
+      "id": "slack",
+      "state": "on"
+    },
+    {
+      "features": {},
+      "id": "ticket-worktrees",
+      "state": "on"
+    },
+    {
+      "features": {
+        "anthropicAdminCost": "on",
+        "claudeOauth": "off",
+        "codex": "on",
+        "codexLive": "off",
+        "cursor": "off"
+      },
+      "id": "usage",
+      "state": "on"
+    },
+    {
+      "features": {},
+      "id": "wechat",
+      "state": "on"
+    },
+    {
+      "features": {},
+      "id": "whatsapp",
+      "state": "on"
+    },
+    {
+      "features": {},
+      "id": "window-descriptions",
+      "state": "on"
+    }
+  ]
+}

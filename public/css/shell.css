@@ -1,0 +1,270 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  min-width: 960px;
+  height: 100%;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--blue) 8%, transparent), transparent 36%),
+    linear-gradient(315deg, color-mix(in srgb, var(--green) 6%, transparent), transparent 34%),
+    var(--base);
+  color: var(--text);
+  -webkit-font-smoothing: subpixel-antialiased;
+  text-rendering: geometricPrecision;
+}
+
+body.resizing-layout,
+body.resizing-layout * {
+  cursor: col-resize !important;
+  user-select: none;
+}
+
+body.resizing-terminal,
+body.resizing-terminal * {
+  cursor: row-resize !important;
+  user-select: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-rows: 56px minmax(0, 1fr);
+  position: fixed;
+  inset: 0;
+  /* vh doesn't rescale under CSS zoom — --ui-scale-inv corrects (here and
+     every vh/vw below). */
+  height: calc(100vh * var(--ui-scale-inv, 1));
+  overflow: hidden;
+}
+
+.top-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--surface-0);
+  background: var(--mantle);
+}
+
+/* The top bar establishes its own stacking context (sticky + z-index), which
+   would otherwise trap a chip's dropdown beneath the requests view (z-index
+   30). While the dropdown is open, lift the bar above those in-page overlays so
+   it always renders on top. */
+body.chip-popover-open .top-bar {
+  z-index: 45;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 7px 10px;
+  scrollbar-width: thin;
+}
+
+.tab {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 8px;
+  max-width: 250px;
+  min-width: 70px;
+  height: 38px;
+  padding: 5px 9px 4px;
+  border: 1px solid var(--surface-0);
+  border-radius: 6px;
+  background: var(--surface-0);
+  color: var(--subtext-1);
+  cursor: pointer;
+}
+
+.tab[draggable="true"] {
+  cursor: grab;
+}
+
+.tab.tab-dragging {
+  opacity: 0.48;
+  cursor: grabbing;
+}
+
+.tab.tab-drop-before {
+  box-shadow: -3px 0 0 var(--blue);
+}
+
+.tab.tab-drop-after {
+  box-shadow: 3px 0 0 var(--blue);
+}
+
+.tab.active {
+  border-color: var(--green);
+  background: color-mix(in srgb, var(--green) 30%, var(--surface-0));
+  color: var(--text);
+}
+
+.tab.pinned:not(.active) {
+  border-color: color-mix(in srgb, var(--peach) 58%, var(--surface-0));
+}
+
+.workspace-new-tab {
+  display: inline-grid;
+  justify-content: center;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  min-width: 38px;
+  max-width: 38px;
+  padding: 0 0 2px;
+  color: var(--green);
+  font-size: 16px;
+}
+
+.tab-close {
+  flex: 0 0 auto;
+  display: inline-grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border: 1px solid var(--surface-1);
+  border-radius: 4px;
+  color: var(--red);
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.tab-close:hover,
+.tab-close:focus-visible {
+  border-color: var(--red);
+  background: color-mix(in srgb, var(--red) 20%, var(--surface-0));
+}
+
+.tab-index {
+  flex: 0 0 auto;
+  display: inline-grid;
+  width: 21px;
+  height: 21px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--mauve) 70%, var(--surface-0));
+  border-radius: 5px;
+  background: var(--crust);
+  color: var(--mauve);
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.tab.active .tab-index {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--crust);
+}
+
+.tab-name {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.renamable-workspace-title {
+  cursor: text;
+}
+
+.renamable-workspace-title:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--overlay-0);
+  text-underline-offset: 3px;
+}
+
+.workspace-title-input {
+  width: 100%;
+  min-width: 0;
+  height: 22px;
+  border: 1px solid var(--blue);
+  border-radius: 4px;
+  background: var(--crust);
+  color: var(--text);
+  outline: none;
+  padding: 1px 5px;
+}
+
+/* Manual window rename: hover affordance on the terminal/file title + the
+   inline <input> it swaps to on double-click (see makeRenamableTitle). */
+.renamable-window-title {
+  cursor: text;
+}
+
+.renamable-window-title:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--overlay-0);
+  text-underline-offset: 3px;
+}
+
+.window-title-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 20px;
+  border: 1px solid var(--blue);
+  border-radius: 4px;
+  background: var(--crust);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+  padding: 1px 5px;
+}
+
+.tab.report-ai-running {
+  border-color: color-mix(in srgb, var(--green) 66%, var(--surface-0));
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--green) 72%, transparent);
+}
+
+.tab.report-ai-waiting {
+  border-color: var(--yellow);
+  background: color-mix(in srgb, var(--yellow) 24%, var(--surface-0));
+  color: var(--text);
+}
+
+.tab.report-ai-finished {
+  border-color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 24%, var(--surface-0));
+  color: var(--text);
+}
+
+.tab.report-ai-finished.report-ai-pulse {
+  animation: report-finished-pulse 5s ease-out forwards;
+}
+
+.tab.report-ai-waiting.report-ai-pulse {
+  animation: report-waiting-pulse 5s ease-out forwards;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: 0 14px;
+  color: var(--subtext-0);
+  font-size: 12px;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+

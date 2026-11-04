@@ -1,0 +1,15 @@
+{
+  "agent": "claude",
+  "version": "2.1.288",
+  "scenario": "custom-statusline",
+  "recorded": null,
+  "synthetic": true,
+  "source": "probe-agent-activity-waiting.mjs's 153x26 frames (status line with a context bar and folder, its running workflow's row ticking); probe-ai-activity.mjs's '·' spinner frame",
+  "timeline": [
+    {"event": 0, "state": "idle"},
+    {"event": 1, "state": "busy", "footer": "idle"},
+    {"event": 2, "state": "busy", "footer": "busy"},
+    {"event": 3, "state": "busy", "footer": "busy"},
+    {"event": 4, "state": "busy", "footer": "idle"}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "agent": "codex",
+  "version": "0.166.0",
+  "scenario": "idle-prompt",
+  "recorded": "2026-11-03",
+  "synthetic": false,
+  "source": "scripts/record-agent-fixture.mjs --steps steps/idle-prompt.json",
+  "castSha256": "7017a800a22b71f1a5a8c7f072f8a5e63a26740fcb6090f57d241241369deda4",
+  "timeline": [
+    {"event": 49, "state": "idle"}
+  ]
+}

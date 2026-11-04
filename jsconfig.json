@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "strict": false,
+    "noEmit": true,
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "target": "es2023",
+    "lib": ["es2023", "dom"],
+    "types": ["node"]
+  },
+  "include": [
+    "*.js",
+    "config/**/*.js",
+    "src/**/*.js",
+    "plugins/index.js",
+    "plugins/*/manifest.js",
+    "plugins/*/server/**/*.js",
+    "cloudflare/slack-relay/src/**/*.js",
+    "public/**/*.js",
+    "shared/**/*.js",
+    "plugins/*/client/**/*.js"
+  ]
+}

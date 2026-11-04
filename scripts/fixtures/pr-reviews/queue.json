@@ -1,0 +1,550 @@
+{
+  "user": {
+    "id": 1000001,
+    "login": "wren-acme"
+  },
+  "pulls": [
+    {
+      "id": 2900012794,
+      "number": 12794,
+      "html_url": "https://github.com/Acme/APP/pull/12794",
+      "title": "OPS-740 rotate the signing key",
+      "user": {
+        "login": "kit-acme",
+        "id": 1002,
+        "avatar_url": "https://avatars.githubusercontent.com/u/1002?v=4",
+        "type": "User"
+      },
+      "state": "open",
+      "draft": false,
+      "updated_at": "2026-10-01T18:40:00Z",
+      "closed_at": null,
+      "merged": false,
+      "merged_at": null,
+      "head": {
+        "sha": "a20123456789abcdef0123456789abcdef012345",
+        "ref": "kit/ops-740-rotate",
+        "repo": {
+          "full_name": "Acme/APP"
+        }
+      },
+      "base": {
+        "sha": "ba5e0123456789abcdef0123456789abcdef0123",
+        "ref": "main",
+        "repo": {
+          "full_name": "Acme/APP"
+        }
+      },
+      "additions": 40,
+      "deletions": 12,
+      "changed_files": 3,
+      "requested_reviewers": [
+        {
+          "login": "wren-acme",
+          "id": 1000001
+        }
+      ],
+      "requested_teams": [],
+      "body": "PR description that must never leave gh"
+    },
+    {
+      "id": 2900012795,
+      "number": 12795,
+      "html_url": "https://github.com/Acme/APP/pull/12795",
+      "title": "ENG-208 split the invoice template",
+      "user": {
+        "login": "dex-acme",
+        "id": 1001,
+        "avatar_url": "https://avatars.githubusercontent.com/u/1001?v=4",
+        "type": "User"
+      },
+      "state": "open",
+      "draft": false,
+      "updated_at": "2026-10-01T18:30:00Z",
+      "closed_at": null,
+      "merged": false,
+      "merged_at": null,
+      "head": {
+        "sha": "b10123456789abcdef0123456789abcdef012345",
+        "ref": "dex/eng-208-a",
+        "repo": {
+          "full_name": "Acme/APP"
+        }
+      },
+      "base": {
+        "sha": "ba5e0123456789abcdef0123456789abcdef0123",
+        "ref": "main",
+        "repo": {
+          "full_name": "Acme/APP"
+        }
+      },
+      "additions": 40,
+      "deletions": 12,
+      "changed_files": 3,
+      "requested_reviewers": [
+        {
+          "login": "wren-acme",
+          "id": 1000001
+        }
+      ],
+      "requested_teams": [],
+      "body": "PR description that must never leave gh"
+    },
+    {
+      "id": 2900012796,
+      "number": 12796,
+      "html_url": "https://github.com/Acme/APP/pull/12796",
+      "title": "ENG-208 cache the invoice context",
+      "user": {
+        "login": "dex-acme",
+        "id": 1001,
+        "avatar_url": "https://avatars.githubusercontent.com/u/1001?v=4",
+        "type": "User"
+      },
+      "state": "open",
+      "draft": false,
+      "updated_at": "2026-10-01T18:31:00Z",
+      "closed_at": null,
+      "merged": false,
+      "merged_at": null,
+      "head": {
+        "sha": "b20123456789abcdef0123456789abcdef012345",
+        "ref": "dex/eng-208-b",
+        "repo": {
+          "full_name": "Acme/APP"
+        }
+      },
+      "base": {
+        "sha": "ba5e0123456789abcdef0123456789abcdef0123",
+        "ref": "dex/eng-208-a",
+        "repo": {
+          "full_name": "Acme/APP"
+        }
+      },
+      "additions": 40,
+      "deletions": 12,
+      "changed_files": 3,
+      "requested_reviewers": [
+        {
+          "login": "wren-acme",
+          "id": 1000001
+        }
+      ],
+      "requested_teams": [],
+      "body": "PR description that must never leave gh"
+    },
+    {
+      "id": 2900012797,
+      "number": 12797,
+      "html_url": "https://github.com/Acme/APP/pull/12797",
+      "title": "ENG-208 make invoice PDF rendering cache-friendly",
+      "user": {
+        "login": "dex-acme",
+        "id": 1001,
+        "avatar_url": "https://avatars.githubusercontent.com/u/1001?v=4",
+        "type": "User"
+      },
+      "state": "open",
+      "draft": false,
+      "updated_at": "2026-10-01T18:32:00Z",
+      "closed_at": null,
+      "merged": false,
+      "merged_at": null,
+      "head": {
+        "sha": "b30123456789abcdef0123456789abcdef012345",
+        "ref": "dex/eng-208-c",
+        "repo": {
+          "full_name": "Acme/APP"
+        }
+      },
+      "base": {
+        "sha": "ba5e0123456789abcdef0123456789abcdef0123",
+        "ref": "dex/eng-208-b",
+        "repo": {
+          "full_name": "Acme/APP"
+        }
+      },
+      "additions": 40,
+      "deletions": 12,
+      "changed_files": 3,
+      "requested_reviewers": [
+        {
+          "login": "wren-acme",
+          "id": 1000001
+        }
+      ],
+      "requested_teams": [],
+      "body": "PR description that must never leave gh"
+    },
+    {
+      "id": 2900012798,
+      "number": 12798,
+      "html_url": "https://github.com/Acme/APP/pull/12798",
+      "title": "WIP weekly cohorts",
+      "user": {
+        "login": "ari-acme",
+        "id": 1003,
+        "avatar_url": "https://avatars.githubusercontent.com/u/1003?v=4",
+        "type": "User"
+      },
+      "state": "open",
+      "draft": true,
+      "updated_at": "2026-10-01T17:00:00Z",
+      "closed_at": null,
+      "merged": false,
+      "merged_at": null,
+      "head": {
+        "sha": "c10123456789abcdef0123456789abcdef012345",
+        "ref": "ari/weekly-cohorts",
+        "repo": {
+          "full_name": "Acme/APP"
+        }
+      },
+      "base": {
+        "sha": "ba5e0123456789abcdef0123456789abcdef0123",
+        "ref": "main",
+        "repo": {
+          "full_name": "Acme/APP"
+        }
+      },
+      "additions": 40,
+      "deletions": 12,
+      "changed_files": 3,
+      "requested_reviewers": [
+        {
+          "login": "wren-acme",
+          "id": 1000001
+        }
+      ],
+      "requested_teams": [],
+      "body": "PR description that must never leave gh"
+    },
+    {
+      "id": 2900012799,
+      "number": 12799,
+      "html_url": "https://github.com/Acme/APP/pull/12799",
+      "title": "Fix utf-8 decoding in the importer",
+      "user": {
+        "login": "ari-acme",
+        "id": 1003,
+        "avatar_url": "https://avatars.githubusercontent.com/u/1003?v=4",
+        "type": "User"
+      },
+      "state": "open",
+      "draft": false,
+      "updated_at": "2026-10-01T16:00:00Z",
+      "closed_at": null,
+      "merged": false,
+      "merged_at": null,
+      "head": {
+        "sha": "c20123456789abcdef0123456789abcdef012345",
+        "ref": "ari/fix-decoding",
+        "repo": {
+          "full_name": "Acme/APP"
+        }
+      },
+      "base": {
+        "sha": "ba5e0123456789abcdef0123456789abcdef0123",
+        "ref": "main",
+        "repo": {
+          "full_name": "Acme/APP"
+        }
+      },
+      "additions": 40,
+      "deletions": 12,
+      "changed_files": 3,
+      "requested_reviewers": [
+        {
+          "login": "wren-acme",
+          "id": 1000001
+        }
+      ],
+      "requested_teams": [],
+      "body": "PR description that must never leave gh"
+    },
+    {
+      "id": 2900012760,
+      "number": 12760,
+      "html_url": "https://github.com/Acme/APP/pull/12760",
+      "title": "Typo in README",
+      "user": {
+        "login": "outside-dev",
+        "id": 4242,
+        "avatar_url": "https://avatars.githubusercontent.com/u/4242?v=4",
+        "type": "User"
+      },
+      "state": "open",
+      "draft": false,
+      "updated_at": "2026-10-01T12:00:00Z",
+      "closed_at": null,
+      "merged": false,
+      "merged_at": null,
+      "head": {
+        "sha": "d10123456789abcdef0123456789abcdef012345",
+        "ref": "patch-1",
+        "repo": {
+          "full_name": "outside-dev/APP"
+        }
+      },
+      "base": {
+        "sha": "ba5e0123456789abcdef0123456789abcdef0123",
+        "ref": "main",
+        "repo": {
+          "full_name": "Acme/APP"
+        }
+      },
+      "additions": 40,
+      "deletions": 12,
+      "changed_files": 3,
+      "requested_reviewers": [
+        {
+          "login": "wren-acme",
+          "id": 1000001
+        }
+      ],
+      "requested_teams": [],
+      "body": "PR description that must never leave gh"
+    },
+    {
+      "id": 2900012780,
+      "number": 12780,
+      "html_url": "https://github.com/Acme/APP/pull/12780",
+      "title": "OPS-731 retry webhooks",
+      "user": {
+        "login": "kit-acme",
+        "id": 1002,
+        "avatar_url": "https://avatars.githubusercontent.com/u/1002?v=4",
+        "type": "User"
+      },
+      "state": "closed",
+      "draft": false,
+      "updated_at": "2026-10-01T15:10:00Z",
+      "closed_at": "2026-10-01T15:10:00Z",
+      "merged": true,
+      "merged_at": "2026-10-01T15:10:00Z",
+      "head": {
+        "sha": "e10123456789abcdef0123456789abcdef012345",
+        "ref": "kit/ops-731",
+        "repo": {
+          "full_name": "Acme/APP"
+        }
+      },
+      "base": {
+        "sha": "ba5e0123456789abcdef0123456789abcdef0123",
+        "ref": "main",
+        "repo": {
+          "full_name": "Acme/APP"
+        }
+      },
+      "additions": 40,
+      "deletions": 12,
+      "changed_files": 3,
+      "requested_reviewers": [],
+      "requested_teams": [],
+      "body": "PR description that must never leave gh"
+    },
+    {
+      "id": 2900012770,
+      "number": 12770,
+      "html_url": "https://github.com/Acme/APP/pull/12770",
+      "title": "ENG-190 drop the legacy exporter",
+      "user": {
+        "login": "dex-acme",
+        "id": 1001,
+        "avatar_url": "https://avatars.githubusercontent.com/u/1001?v=4",
+        "type": "User"
+      },
+      "state": "open",
+      "draft": false,
+      "updated_at": "2026-10-01T14:00:00Z",
+      "closed_at": null,
+      "merged": false,
+      "merged_at": null,
+      "head": {
+        "sha": "f10123456789abcdef0123456789abcdef012345",
+        "ref": "dex/eng-190",
+        "repo": {
+          "full_name": "Acme/APP"
+        }
+      },
+      "base": {
+        "sha": "ba5e0123456789abcdef0123456789abcdef0123",
+        "ref": "main",
+        "repo": {
+          "full_name": "Acme/APP"
+        }
+      },
+      "additions": 40,
+      "deletions": 12,
+      "changed_files": 3,
+      "requested_reviewers": [],
+      "requested_teams": [],
+      "body": "PR description that must never leave gh"
+    }
+  ],
+  "reviews": {
+    "acme/app#12794": [
+      {
+        "id": 3300000001,
+        "user": {
+          "login": "wren-acme",
+          "id": 1000001,
+          "type": "User"
+        },
+        "state": "COMMENTED",
+        "commit_id": "a10123456789abcdef0123456789abcdef012345",
+        "submitted_at": "2026-10-01T16:05:00Z",
+        "body": "Findings:\n- one",
+        "html_url": "https://github.com/x"
+      },
+      {
+        "id": 3300000002,
+        "user": {
+          "login": "wren-acme",
+          "id": 1000001,
+          "type": "User"
+        },
+        "state": "COMMENTED",
+        "commit_id": "a10123456789abcdef0123456789abcdef012345",
+        "submitted_at": "2026-10-01T16:20:00Z",
+        "body": "",
+        "html_url": "https://github.com/x"
+      }
+    ],
+    "acme/app#12799": [
+      {
+        "id": 3300000003,
+        "user": {
+          "id": 41000001,
+          "login": "review-bot[bot]",
+          "type": "Bot"
+        },
+        "state": "APPROVED",
+        "commit_id": "c20123456789abcdef0123456789abcdef012345",
+        "submitted_at": "2026-10-01T16:30:00Z",
+        "body": "",
+        "html_url": "https://github.com/x"
+      },
+      {
+        "id": 3300000004,
+        "user": {
+          "login": "wren-acme",
+          "id": 1000001,
+          "type": "User"
+        },
+        "state": "PENDING",
+        "commit_id": "c20123456789abcdef0123456789abcdef012345",
+        "submitted_at": null,
+        "body": "draft notes",
+        "html_url": "https://github.com/x"
+      }
+    ],
+    "acme/app#12780": [
+      {
+        "id": 3300000005,
+        "user": {
+          "login": "wren-acme",
+          "id": 1000001,
+          "type": "User"
+        },
+        "state": "APPROVED",
+        "commit_id": "e10123456789abcdef0123456789abcdef012345",
+        "submitted_at": "2026-10-01T14:50:00Z",
+        "body": "",
+        "html_url": "https://github.com/x"
+      }
+    ],
+    "acme/app#12770": [
+      {
+        "id": 3300000006,
+        "user": {
+          "login": "wren-acme",
+          "id": 1000001,
+          "type": "User"
+        },
+        "state": "APPROVED",
+        "commit_id": "f10123456789abcdef0123456789abcdef012345",
+        "submitted_at": "2026-10-01T13:30:00Z",
+        "body": "",
+        "html_url": "https://github.com/x"
+      }
+    ]
+  },
+  "timeline": {
+    "acme/app#12794": [
+      {
+        "event": "review_requested",
+        "actor": {
+          "login": "kit-acme",
+          "id": 1002
+        },
+        "requested_reviewer": {
+          "login": "wren-acme",
+          "id": 1000001
+        },
+        "created_at": "2026-10-01T15:00:00Z"
+      },
+      {
+        "event": "reviewed",
+        "actor": {
+          "login": "wren-acme",
+          "id": 1000001
+        },
+        "state": "commented",
+        "submitted_at": "2026-10-01T16:05:00Z"
+      },
+      {
+        "event": "committed",
+        "sha": "a20123456789abcdef0123456789abcdef012345"
+      },
+      {
+        "event": "review_requested",
+        "actor": {
+          "login": "dex-acme",
+          "id": 1001
+        },
+        "requested_reviewer": {
+          "login": "wren-acme",
+          "id": 1000001
+        },
+        "created_at": "2026-10-01T18:41:00Z"
+      },
+      {
+        "event": "review_requested",
+        "actor": {
+          "login": "kit-acme",
+          "id": 1002
+        },
+        "requested_team": {
+          "slug": "platform"
+        },
+        "created_at": "2026-10-01T18:42:00Z"
+      }
+    ],
+    "acme/app#12795": [
+      {
+        "event": "review_requested",
+        "actor": {
+          "login": "dex-acme",
+          "id": 1001
+        },
+        "requested_reviewer": {
+          "login": "wren-acme",
+          "id": 1000001
+        },
+        "created_at": "2026-10-01T18:30:00Z"
+      }
+    ]
+  },
+  "compare": {
+    "acme/app@a10123456789abcdef0123456789abcdef012345...a20123456789abcdef0123456789abcdef012345": {
+      "ahead_by": 2,
+      "status": "ahead"
+    },
+    "acme/app@b00123456789abcdef0123456789abcdef012345...b10123456789abcdef0123456789abcdef012345": {
+      "ahead_by": 0,
+      "status": "diverged"
+    }
+  },
+  "faults": []
+}

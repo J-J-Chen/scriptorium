@@ -1,0 +1,15 @@
+{
+  "agent": "codex",
+  "version": "0.164.0",
+  "scenario": "mcp-startup",
+  "recorded": null,
+  "synthetic": true,
+  "source": "probe-ai-activity.mjs's MCP startup screens (launch, slash popup, a review turn's start, an idle restart after a turn) and Working row; the turn's start has no point: Codex is mid-turn there, and the reader reads it as a launch (idle), a blind spot it accepts",
+  "timeline": [
+    {"event": 0, "state": "idle"},
+    {"event": 1, "state": "unknown"},
+    {"event": 3, "state": "busy"},
+    {"event": 4, "state": "finished"},
+    {"event": 5, "state": "finished"}
+  ]
+}

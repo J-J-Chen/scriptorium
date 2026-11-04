@@ -1,0 +1,1825 @@
+{
+  "agent-activity-lib.js": {
+    "complexity": {
+      "count": 3
+    }
+  },
+  "agent-activity.js": {
+    "complexity": {
+      "count": 12
+    },
+    "max-lines-per-function": {
+      "count": 3
+    },
+    "no-useless-assignment": {
+      "count": 2
+    },
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "agent-adapter-state.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "agent-adapters.js": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "agent-continue.js": {
+    "complexity": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 2
+    }
+  },
+  "agent-done-confirmation.js": {
+    "complexity": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "agent-fork.js": {
+    "complexity": {
+      "count": 3
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "agent-input-tracker.js": {
+    "complexity": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "agent-launch.js": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "agent-recovery.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "agent-resume.js": {
+    "complexity": {
+      "count": 6
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "agent-signal.js": {
+    "complexity": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "api-token.js": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "capabilities.js": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "claude-session-runner.js": {
+    "complexity": {
+      "count": 4
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "codex-runner.js": {
+    "complexity": {
+      "count": 1
+    },
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "config/child-env.js": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "config/file-lock.js": {
+    "no-useless-assignment": {
+      "count": 2
+    }
+  },
+  "config/load.js": {
+    "complexity": {
+      "count": 3
+    }
+  },
+  "config/paths.js": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "config/secrets.js": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "config/settings.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "http-resilient.js": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "instance-lock.js": {
+    "complexity": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 2
+    }
+  },
+  "leak-monitor.js": {
+    "complexity": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "mirror-seed-budget.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "notification-dnd-config.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "notification-store.js": {
+    "complexity": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "plugin-core.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "plugin-host.js": {
+    "complexity": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "plugins/cswap-accounts/server/claude-account-credentials.js": {
+    "complexity": {
+      "count": 1
+    },
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "plugins/cswap-accounts/server/claude-accounts.js": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "plugins/cswap-accounts/server/claude-inference-gateway.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "plugins/cswap-accounts/server/claude-session-service.js": {
+    "complexity": {
+      "count": 7
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "plugins/google/client/legacy/widgets/gcal.js": {
+    "complexity": {
+      "count": 1
+    },
+    "no-restricted-globals": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "plugins/google/client/legacy/widgets/gmail.js": {
+    "no-restricted-globals": {
+      "count": 8
+    },
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "plugins/google/server/index.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "plugins/linear/client/legacy/linear-client.js": {
+    "complexity": {
+      "count": 1
+    },
+    "no-restricted-globals": {
+      "count": 2
+    }
+  },
+  "plugins/linear/client/legacy/linear-inbox.js": {
+    "complexity": {
+      "count": 2
+    },
+    "no-restricted-globals": {
+      "count": 3
+    },
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "plugins/linear/client/legacy/linear-issue-compose.js": {
+    "no-restricted-globals": {
+      "count": 1
+    }
+  },
+  "plugins/linear/client/legacy/linear-issue-reactions.js": {
+    "no-restricted-globals": {
+      "count": 2
+    }
+  },
+  "plugins/linear/client/legacy/linear-issue-view.js": {
+    "complexity": {
+      "count": 2
+    }
+  },
+  "plugins/linear/client/legacy/linear-plan.js": {
+    "complexity": {
+      "count": 3
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-restricted-globals": {
+      "count": 2
+    },
+    "no-restricted-syntax": {
+      "count": 15
+    }
+  },
+  "plugins/linear/client/legacy/widgets/linear.js": {
+    "no-restricted-globals": {
+      "count": 5
+    },
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "plugins/linear/client/legacy/workspace-config-fields.js": {
+    "no-restricted-globals": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "plugins/linear/probes/probe-linear-reactions.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "plugins/linear/server/index.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "plugins/linear/server/linear-reactions.js": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "plugins/notion/client/notion-app-open.js": {
+    "no-restricted-globals": {
+      "count": 1
+    }
+  },
+  "plugins/notion/server/notion-desktop-link.js": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "plugins/pr-reviews/client/legacy/pr-review-terminal.js": {
+    "no-restricted-globals": {
+      "count": 1
+    }
+  },
+  "plugins/pr-reviews/client/legacy/reviews-page.js": {
+    "complexity": {
+      "count": 3
+    }
+  },
+  "plugins/pr-reviews/client/legacy/reviews-pool.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "plugins/pr-reviews/client/legacy/reviews-settings.js": {
+    "complexity": {
+      "count": 2
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "plugins/pr-reviews/client/legacy/widgets/pr-reviews.js": {
+    "complexity": {
+      "count": 4
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "plugins/pr-reviews/probes/probe-pr-review-queue.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "plugins/pr-reviews/probes/probe-pr-review-service.mjs": {
+    "complexity": {
+      "count": 6
+    },
+    "prefer-const": {
+      "count": 2
+    }
+  },
+  "plugins/pr-reviews/server/pr-review-checkout.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "plugins/pr-reviews/server/pr-review-github.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "plugins/pr-reviews/server/pr-review-queue.js": {
+    "complexity": {
+      "count": 5
+    }
+  },
+  "plugins/pr-reviews/server/pr-review-routes.js": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "plugins/pr-reviews/server/pr-review-service.js": {
+    "complexity": {
+      "count": 7
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 4
+    }
+  },
+  "plugins/pr-reviews/server/pr-review-store.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "plugins/requests/client/requests.js": {
+    "complexity": {
+      "count": 1
+    },
+    "no-empty": {
+      "count": 8
+    },
+    "no-restricted-globals": {
+      "count": 9
+    },
+    "no-restricted-syntax": {
+      "count": 9
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "plugins/requests/probes/probe-requests-clean-main.mjs": {
+    "no-empty": {
+      "count": 2
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "plugins/requests/probes/probe-requests-reap-orphans.mjs": {
+    "no-empty": {
+      "count": 3
+    }
+  },
+  "plugins/requests/server/requests.js": {
+    "complexity": {
+      "count": 3
+    },
+    "max-lines-per-function": {
+      "count": 2
+    },
+    "no-useless-assignment": {
+      "count": 2
+    }
+  },
+  "plugins/slack/client/legacy/slack-app-open.js": {
+    "no-restricted-globals": {
+      "count": 1
+    }
+  },
+  "plugins/slack/client/legacy/slack-composer.js": {
+    "complexity": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 1
+    },
+    "prefer-const": {
+      "count": 2
+    }
+  },
+  "plugins/slack/client/legacy/slack-directory.js": {
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "plugins/slack/client/legacy/slack-message-attachments.js": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "plugins/slack/client/legacy/slack-message-render.js": {
+    "complexity": {
+      "count": 3
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "plugins/slack/client/legacy/slack-messages-api.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "plugins/slack/client/legacy/slack-messages-keys.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "plugins/slack/client/legacy/slack-messages-metadata.js": {
+    "complexity": {
+      "count": 1
+    },
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "plugins/slack/client/legacy/slack-messages-nav.js": {
+    "complexity": {
+      "count": 2
+    }
+  },
+  "plugins/slack/client/legacy/slack-messages-search.js": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "plugins/slack/client/legacy/slack-messages-state.js": {
+    "no-empty": {
+      "count": 1
+    }
+  },
+  "plugins/slack/client/legacy/slack-messages-timeline.js": {
+    "complexity": {
+      "count": 4
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "plugins/slack/client/legacy/slack-messages-wake.js": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "plugins/slack/client/legacy/slack-messages-window.js": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "plugins/slack/client/legacy/slack-read-sync.js": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "plugins/slack/client/legacy/slack-search-view.js": {
+    "complexity": {
+      "count": 2
+    }
+  },
+  "plugins/slack/client/legacy/slack-search.js": {
+    "complexity": {
+      "count": 2
+    },
+    "no-restricted-globals": {
+      "count": 2
+    }
+  },
+  "plugins/slack/client/legacy/widgets/slack.js": {
+    "complexity": {
+      "count": 1
+    },
+    "no-restricted-globals": {
+      "count": 4
+    },
+    "no-restricted-syntax": {
+      "count": 9
+    }
+  },
+  "plugins/slack/probes/probe-slack-events-relay.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "plugins/slack/probes/probe-slack-message-service.mjs": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "plugins/slack/probes/probe-slack-messages-frontend.mjs": {
+    "no-empty": {
+      "count": 2
+    }
+  },
+  "plugins/slack/probes/probe-slack-rate-pacer.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "plugins/slack/probes/probe-slack-thread-selection.mjs": {
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "plugins/slack/server/index.js": {
+    "complexity": {
+      "count": 9
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "plugins/slack/server/slack-api.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "plugins/slack/server/slack-desktop-link.js": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "plugins/slack/server/slack-directory.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "plugins/slack/server/slack-display.js": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "plugins/slack/server/slack-event-delivery.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "plugins/slack/server/slack-message-normalize.js": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "plugins/slack/server/slack-message-service.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "plugins/slack/server/slack-notif-state.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "plugins/slack/server/slack-notifications.js": {
+    "complexity": {
+      "count": 18
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "plugins/slack/server/slack-rate-pacer.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "plugins/slack/server/slack-search-evidence.js": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "plugins/slack/server/slack-search-history.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "plugins/slack/server/slack-search-research.js": {
+    "complexity": {
+      "count": 3
+    }
+  },
+  "plugins/slack/server/slack-search-service.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "plugins/slack/server/slack-socket-supervisor.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "plugins/slack/server/slack-transport.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "plugins/slack/server/slack-user-names.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "plugins/slack/server/slack-wake-manager.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "plugins/ticket-worktrees/client/index.js": {
+    "no-restricted-globals": {
+      "count": 2
+    }
+  },
+  "plugins/usage/client/bar.js": {
+    "no-restricted-globals": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "plugins/usage/server/usage-credits.js": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "plugins/usage/server/usage.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "plugins/wechat/client/chip.js": {
+    "no-restricted-globals": {
+      "count": 2
+    }
+  },
+  "plugins/wechat/client/index.js": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "plugins/whatsapp/client/chip.js": {
+    "no-restricted-globals": {
+      "count": 2
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "plugins/whatsapp/client/index.js": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "plugins/whatsapp/server/reader.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "plugins/window-descriptions/client/window-description.js": {
+    "no-restricted-globals": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "plugins/window-descriptions/probes/probe-window-description-digest.mjs": {
+    "complexity": {
+      "count": 4
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "plugins/window-descriptions/server/window-description-claude.js": {
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "plugins/window-descriptions/server/window-description-digest.js": {
+    "complexity": {
+      "count": 6
+    }
+  },
+  "plugins/window-descriptions/server/window-description.js": {
+    "complexity": {
+      "count": 4
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "ptyhost-client.js": {
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "ptyhost.js": {
+    "no-console": {
+      "count": 3
+    }
+  },
+  "public/app.js": {
+    "no-restricted-globals": {
+      "count": 1
+    },
+    "preserve-caught-error": {
+      "count": 1
+    }
+  },
+  "public/js/channel.js": {
+    "no-restricted-globals": {
+      "count": 1
+    }
+  },
+  "public/js/core/errors.js": {
+    "no-restricted-globals": {
+      "count": 1
+    }
+  },
+  "public/js/core/integrations.js": {
+    "no-restricted-globals": {
+      "count": 1
+    }
+  },
+  "public/js/core/plugin-host.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "public/js/core/restart-reload.js": {
+    "complexity": {
+      "count": 1
+    },
+    "no-restricted-globals": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 2
+    }
+  },
+  "public/js/core/server-restart.js": {
+    "no-restricted-globals": {
+      "count": 1
+    }
+  },
+  "public/js/filewindow.js": {
+    "no-restricted-globals": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "public/js/layout.js": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "public/js/notifications/toasts.js": {
+    "complexity": {
+      "count": 1
+    },
+    "no-empty": {
+      "count": 4
+    }
+  },
+  "public/js/notifications/transport.js": {
+    "complexity": {
+      "count": 3
+    },
+    "no-restricted-globals": {
+      "count": 3
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "public/js/picker.js": {
+    "complexity": {
+      "count": 1
+    },
+    "no-restricted-globals": {
+      "count": 2
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "public/js/search.js": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "public/js/settings-page.js": {
+    "no-restricted-globals": {
+      "count": 2
+    },
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "public/js/slack-emoji-picker-model.js": {
+    "no-restricted-globals": {
+      "count": 2
+    }
+  },
+  "public/js/slack-emoji-picker.js": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "public/js/slack-message-text.js": {
+    "complexity": {
+      "count": 4
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "public/js/terminals.js": {
+    "complexity": {
+      "count": 3
+    },
+    "no-restricted-globals": {
+      "count": 5
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "public/js/toolframe.js": {
+    "no-restricted-syntax": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "public/js/widgets/agent-stops.js": {
+    "complexity": {
+      "count": 1
+    },
+    "no-restricted-globals": {
+      "count": 1
+    }
+  },
+  "public/js/widgets/chip.js": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "public/js/widgets/frame.js": {
+    "no-restricted-globals": {
+      "count": 2
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "public/js/workspaceconfig.js": {
+    "no-restricted-globals": {
+      "count": 1
+    }
+  },
+  "restart-preflight.js": {
+    "complexity": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 2
+    }
+  },
+  "scripts/check-lock-additions.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "scripts/config-gen.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "scripts/doctor.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "scripts/eval-node-pty.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "scripts/fixtures/fake-gh-pr-reviews.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "scripts/fixtures/pr-reviews-contract.mjs": {
+    "complexity": {
+      "count": 3
+    },
+    "preserve-caught-error": {
+      "count": 1
+    }
+  },
+  "scripts/plugin-new.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 2
+    },
+    "preserve-caught-error": {
+      "count": 1
+    }
+  },
+  "scripts/plugin-paths.mjs": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "scripts/plugin-state-dryrun.mjs": {
+    "preserve-caught-error": {
+      "count": 4
+    }
+  },
+  "scripts/plugins-index.mjs": {
+    "preserve-caught-error": {
+      "count": 1
+    }
+  },
+  "scripts/probe-agent-docs.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "no-empty": {
+      "count": 1
+    }
+  },
+  "scripts/probe-agent-done-confirmation.mjs": {
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "scripts/probe-agent-fork-browser.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "scripts/probe-agent-launch.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-empty": {
+      "count": 2
+    }
+  },
+  "scripts/probe-agent-resume.mjs": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "scripts/probe-agent-state-perf.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "scripts/probe-agent-state-shadow.mjs": {
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "scripts/probe-atomic-json.mjs": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "scripts/probe-child-env.mjs": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "scripts/probe-config-env.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/probe-config-schema.mjs": {
+    "no-empty": {
+      "count": 1
+    }
+  },
+  "scripts/probe-doctor.mjs": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "scripts/probe-dtach-migrate.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/probe-fe-layering.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "scripts/probe-fe-smoke.mjs": {
+    "complexity": {
+      "count": 9
+    },
+    "max-lines-per-function": {
+      "count": 5
+    },
+    "no-empty": {
+      "count": 2
+    },
+    "no-useless-assignment": {
+      "count": 14
+    },
+    "prefer-const": {
+      "count": 3
+    }
+  },
+  "scripts/probe-filewindow-fe.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/probe-harness-lifecycle.mjs": {
+    "complexity": {
+      "count": 3
+    },
+    "no-useless-assignment": {
+      "count": 4
+    }
+  },
+  "scripts/probe-lazy-seed.mjs": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "scripts/probe-leak-monitor.mjs": {
+    "no-empty": {
+      "count": 1
+    },
+    "prefer-const": {
+      "count": 2
+    }
+  },
+  "scripts/probe-lib.mjs": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "preserve-caught-error": {
+      "count": 1
+    }
+  },
+  "scripts/probe-manifest.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "scripts/probe-mirror-seed-budget.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/probe-notif-disconnect.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "scripts/probe-notif-dnd-config.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/probe-notif-dnd.mjs": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "scripts/probe-notif-secrets-connect.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "scripts/probe-notif-slack-events-silent.mjs": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "scripts/probe-notif-slack-follow-subscribe.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "scripts/probe-notif-slack-identity-recovery.mjs": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/probe-notif-slack-known-names.mjs": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/probe-notif-slack-realtime.mjs": {
+    "complexity": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "scripts/probe-notif-slack-recovery.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "scripts/probe-notif-slack-relay.mjs": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/probe-notif-slack-thread-backup.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/probe-notif-slack-window-retention.mjs": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/probe-notif-store-persist.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/probe-plugin-host.mjs": {
+    "no-useless-assignment": {
+      "count": 2
+    }
+  },
+  "scripts/probe-plugin-layering.mjs": {
+    "complexity": {
+      "count": 3
+    }
+  },
+  "scripts/probe-plugin-registry.mjs": {
+    "no-useless-assignment": {
+      "count": 2
+    }
+  },
+  "scripts/probe-plugins-off.mjs": {
+    "complexity": {
+      "count": 2
+    }
+  },
+  "scripts/probe-pr-reviews-browser.mjs": {
+    "complexity": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 3
+    },
+    "no-useless-assignment": {
+      "count": 2
+    }
+  },
+  "scripts/probe-process-errors.mjs": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "scripts/probe-registry-atomic.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/probe-restart-button-browser.mjs": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "scripts/probe-restart-preflight.mjs": {
+    "complexity": {
+      "count": 3
+    },
+    "max-lines-per-function": {
+      "count": 3
+    }
+  },
+  "scripts/probe-restart-seamless-browser.mjs": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "scripts/probe-reviews-page-browser.mjs": {
+    "complexity": {
+      "count": 3
+    },
+    "max-lines-per-function": {
+      "count": 2
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "scripts/probe-run.mjs": {
+    "complexity": {
+      "count": 4
+    },
+    "no-useless-assignment": {
+      "count": 3
+    }
+  },
+  "scripts/probe-runaway-kill.mjs": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "scripts/probe-screen-tracker.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "scripts/probe-secret-store.mjs": {
+    "complexity": {
+      "count": 7
+    },
+    "no-useless-assignment": {
+      "count": 2
+    }
+  },
+  "scripts/probe-server-layering.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "scripts/probe-service-install.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "scripts/probe-service-plist.mjs": {
+    "complexity": {
+      "count": 3
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/probe-settings-browser.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "scripts/probe-settings-store.mjs": {
+    "complexity": {
+      "count": 8
+    }
+  },
+  "scripts/probe-shutdown-fast.mjs": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "scripts/probe-slack-features.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "scripts/probe-slack-messages-browser.mjs": {
+    "complexity": {
+      "count": 16
+    },
+    "max-lines-per-function": {
+      "count": 14
+    },
+    "no-empty": {
+      "count": 6
+    },
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "scripts/probe-slack-messages.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "scripts/probe-slack-relay-script.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "scripts/probe-slack-relay-worker.mjs": {
+    "complexity": {
+      "count": 2
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "scripts/probe-slack-relay-workerd.mjs": {
+    "complexity": {
+      "count": 3
+    }
+  },
+  "scripts/probe-slack-relay-wrangler.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "scripts/probe-slack-search-browser.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "no-empty": {
+      "count": 1
+    }
+  },
+  "scripts/probe-slack-search-transport.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "scripts/probe-slack-socket-supervisor.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/probe-slack-upstream-read-sync.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "scripts/probe-slack-wake-manager.mjs": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "scripts/probe-slack-wake-routes.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "scripts/probe-state-cli.mjs": {
+    "complexity": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 2
+    },
+    "no-useless-assignment": {
+      "count": 2
+    }
+  },
+  "scripts/probe-state-dir.mjs": {
+    "complexity": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/probe-state-files.mjs": {
+    "complexity": {
+      "count": 3
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/probe-state-newer.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/probe-sweep.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "scripts/probe-task-adapters.mjs": {
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "scripts/probe-task-store.mjs": {
+    "prefer-const": {
+      "count": 3
+    }
+  },
+  "scripts/probe-terminal-input-focus.mjs": {
+    "no-empty": {
+      "count": 2
+    }
+  },
+  "scripts/probe-terminal-output-browser.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "scripts/probe-terminal-output-flow.mjs": {
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "scripts/probe-terminal-registry.mjs": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "scripts/probe-terminal-render-focus.mjs": {
+    "no-empty": {
+      "count": 2
+    }
+  },
+  "scripts/probe-viewer-bin.mjs": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "scripts/probe-window-description-claude.mjs": {
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "scripts/probe-xterm-pins.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "scripts/secrets.mjs": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "scripts/service-env.mjs": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "scripts/settings.mjs": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "scripts/state.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 2
+    }
+  },
+  "scripts/verify-appjs-faithful.mjs": {
+    "preserve-caught-error": {
+      "count": 1
+    }
+  },
+  "server.js": {
+    "complexity": {
+      "count": 7
+    },
+    "max-lines-per-function": {
+      "count": 2
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "shared/linear-plan-model.js": {
+    "complexity": {
+      "count": 5
+    }
+  },
+  "shared/window-description-model.js": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/server/core/retention.js": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "src/server/http/events-socket.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/server/terminals/retention.js": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "state-files.js": {
+    "complexity": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 2
+    }
+  },
+  "task-store.js": {
+    "complexity": {
+      "count": 6
+    },
+    "max-lines-per-function": {
+      "count": 2
+    },
+    "no-useless-assignment": {
+      "count": 1
+    },
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "terminal-host.js": {
+    "complexity": {
+      "count": 5
+    },
+    "max-lines-per-function": {
+      "count": 3
+    },
+    "no-useless-assignment": {
+      "count": 3
+    }
+  },
+  "terminal-registry.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "terminal-screen.js": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "viewer-bin.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "workspace-store.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  }
+}

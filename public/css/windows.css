@@ -1,0 +1,222 @@
+/* ============================================================================
+   File picker + generalized windows (master/stack). Picked-file windows and
+   terminals are peers: one master fills #masterRegion (left), the rest stack in
+   #terminalWindows (right). The picker is a centered float that mirrors the
+   user's neo-tree float + toggleterm.
+   ========================================================================== */
+
+/* The master region is the left grid column (sized by --master-window-width);
+   its single child — whichever window is master — fills it. */
+.master-region {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--crust);
+}
+.master-region > * {
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Generic window chrome (file windows). Mirrors .terminal-controls. */
+.window-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.window-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+.window-control {
+  display: inline-grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: var(--surface-0);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 900;
+}
+.window-control:disabled {
+  cursor: default;
+  opacity: 0.38;
+}
+.window-control:not(:disabled):hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.window-control.window-close:not(:disabled):hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+.window-control:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+/* Document windows (file windows) demoted into the stack share the terminal
+   stack's flex sizing + focus ring. */
+.terminal-windows > .document-window {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 140px;
+  border-bottom: 1px solid var(--surface-0);
+}
+.terminal-windows > .document-window:last-child {
+  border-bottom: 0;
+}
+/* Focus ring hugs only the CONTENT area (below the header bar), exactly like a
+   terminal's .terminal-body::after — NOT the whole window including the title
+   bar. The wrapper is position:relative + overflow:hidden with the header as a
+   fixed first grid row, so insetting past --window-header-height pins the ring
+   to the body regardless of the content's own scroll. */
+.document-window.window-focused {
+  --window-focus-color: var(--blue);
+}
+body.vim-edit-mode .document-window.window-focused {
+  --window-focus-color: var(--pink);
+}
+.document-window.window-focused::after {
+  content: "";
+  position: absolute;
+  inset: var(--window-header-height, 0) 0 0 0;
+  z-index: 2;
+  border: 2px solid var(--window-focus-color);
+  pointer-events: none;
+}
+
+/* File windows. */
+.file-window {
+  --window-header-height: 34px;
+  display: grid;
+  grid-template-rows: var(--window-header-height) minmax(0, 1fr);
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--base);
+}
+/* `.file-window` is declared after the generic `.window-popped` rule, so its
+   normal-flow positioning would otherwise win the cascade and leave a modal-
+   sized file clipped inside its original layout column. */
+.file-window.window-popped {
+  position: fixed;
+}
+.file-window-header {
+  padding: 4px 6px 4px 12px;
+  border-bottom: 1px solid var(--surface-0);
+  background: color-mix(in srgb, var(--surface-0) 72%, var(--crust));
+}
+.file-window-title {
+  overflow: hidden;
+  min-width: 0;
+  color: var(--subtext-1);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.file-window-body {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  background: var(--base);
+}
+.file-window-body.markdown-body {
+  padding: 28px 40px 64px;
+}
+.file-window-loading,
+.file-window-error {
+  padding: 24px;
+  color: var(--subtext-0);
+}
+.file-window-error .error {
+  color: var(--red);
+}
+.file-pre {
+  margin: 0;
+  padding: 16px 18px;
+  font-family: "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text);
+  white-space: pre;
+  tab-size: 2;
+}
+.file-window-image {
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: var(--crust);
+}
+.file-window-image img {
+  max-width: 100%;
+  max-height: 100%;
+  cursor: zoom-in;
+}
+.file-window-pdf {
+  overflow: hidden;
+  padding: 0;
+}
+.file-pdf {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--crust);
+}
+.file-window-binary {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.file-binary-card {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  text-align: center;
+  color: var(--subtext-1);
+}
+.file-binary-sub {
+  color: var(--subtext-0);
+  font-size: 12px;
+}
+.file-binary-download {
+  padding: 6px 14px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: var(--surface-0);
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 700;
+}
+.file-binary-download:hover {
+  border-color: var(--blue);
+}
+
+/* Vendored, subset Symbols Nerd Font — renders the nvim-web-devicons glyphs
+   (the user has no Nerd Font available to the browser). Only the icon spans use
+   it; text stays in the UI font. */
+@font-face {
+  font-family: "SymbolsNerdFont";
+  src: url("/fonts/symbols-nerd.woff2") format("woff2");
+  font-display: swap;
+  font-weight: normal;
+  font-style: normal;
+}
+.nf {
+  font-family: "SymbolsNerdFont", monospace;
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+}
+

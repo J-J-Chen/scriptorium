@@ -1,0 +1,7 @@
+CLAUDE.local.md export-ignore
+AGENTS.override.md export-ignore
+plugins/cswap-accounts export-ignore
+claude-session-runner.js export-ignore
+claude-session-hook.js export-ignore
+scripts/claude-account-credentials.py export-ignore
+scripts/claude-login-profile.py export-ignore

@@ -1,0 +1,16 @@
+{
+  "agent": "claude",
+  "version": "2.1.288",
+  "scenario": "narrow-60col",
+  "recorded": null,
+  "synthetic": true,
+  "source": "probe-ai-activity.mjs's 60-column box and parked rows (numbered draft, the agent list's select hint)",
+  "timeline": [
+    {"event": 0, "state": "idle"},
+    {"event": 1, "state": "busy"},
+    {"event": 2, "state": "busy", "footer": "background"},
+    {"event": 3, "state": "busy", "footer": "background"},
+    {"event": 4, "state": "busy"},
+    {"event": 5, "state": "finished"}
+  ]
+}

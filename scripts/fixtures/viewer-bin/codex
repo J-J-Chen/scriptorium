@@ -1,0 +1,42 @@
+#!/usr/bin/env sh
+set -eu
+# The server's resolved codex, else the first $PATH hit outside a generated bin
+# dir (any rendered .viewer-bin, this one or another instance's, holds an
+# executable rv-signal-post).
+REAL_CODEX="${REPORT_VIEWER_REAL_CODEX:-}"
+# Only as an absolute path: -x and -ef test a bare name against the cwd, while
+# exec looks it up on $PATH, which leads back here (an endless self-exec).
+case "$REAL_CODEX" in /*) ;; *) REAL_CODEX="" ;; esac
+if [ -z "$REAL_CODEX" ] || [ ! -x "$REAL_CODEX" ]; then
+  REAL_CODEX=""
+  rv_ifs=$IFS
+  set -f
+  IFS=:
+  for rv_dir in $PATH; do
+    case "$rv_dir" in /*) ;; *) continue ;; esac
+    if [ -f "$rv_dir/codex" ] && [ -x "$rv_dir/codex" ] && [ ! -x "$rv_dir/rv-signal-post" ]; then
+      REAL_CODEX="$rv_dir/codex"
+      break
+    fi
+  done
+  IFS=$rv_ifs
+  set +f
+fi
+if [ -z "$REAL_CODEX" ]; then
+  echo "report-viewer: codex: not found on PATH" >&2
+  exit 127
+fi
+# Self-exec guard: never exec a generated shim (this one included), which would
+# loop back here.
+if [ -x "${REAL_CODEX%/*}/rv-signal-post" ] || [ "$REAL_CODEX" -ef "$0" ]; then
+  echo "report-viewer: refusing to run $REAL_CODEX: it is a report-viewer shim, not codex" >&2
+  exit 127
+fi
+sub=""
+nested=""
+case "${1:-}" in resume|fork|review|exec|e) sub="$1"; shift ;; esac
+case "$sub" in exec|e) case "${1:-}" in resume|fork|review) nested="$1"; shift ;; esac ;; esac
+set -- -c 'model_reasoning_effort="ultra"' -c 'tui.status_line=["model-with-reasoning","context-remaining"]' -c 'tui.terminal_title=[]' -c 'notify=[]' -c 'hooks.SessionStart=[{hooks=[{type="command",command="'\''/private/tmp/rv-viewer-bin-fixture/bin/agent-session'\'' codex-session-start",timeout=5}]}]' -c 'hooks.Stop=[{hooks=[{type="command",command="'\''/private/tmp/rv-viewer-bin-fixture/bin/codex-stop'\''",timeout=5}]}]' -c 'hooks.state={"/<session-flags>/config.toml:session_start:0:0"={trusted_hash="sha256:474a5136978dfc0a8b98ccaea339056487fdc501957bf2c111d3f70fcb839e5e"},"/<session-flags>/config.toml:stop:0:0"={trusted_hash="sha256:ce5a11f4a9414fa1652ada1ac65efe364c9888f5c1650f41dbd3cdd7c22bfdb6"}}' "$@"
+[ -z "$nested" ] || set -- "$nested" "$@"
+[ -z "$sub" ] || set -- "$sub" "$@"
+exec "$REAL_CODEX" "$@"

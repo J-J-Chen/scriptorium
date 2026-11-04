@@ -1,0 +1,73 @@
+# gitleaks over this tree (phase 1 increment 1.12): the default rules, minus the
+# deliberate fixtures below, each with its reason. CI's `secrets` job runs
+# `gitleaks dir --config .gitleaks.toml --redact .` with a pinned, checksum-verified
+# release (.github/workflows/ci.yml). scripts/probe-publish-hygiene.mjs is the
+# in-tree guard (private names, the user's home dir, Slack IDs, binaries); its own
+# secret-shape list keeps a separate fixture-path allowlist. A new fixture that trips
+# a rule gets a fictional value that does not, or an entry here with its reason.
+#
+# Only the two files of fixtures exempt whole; every other entry names its line, so a
+# real token added elsewhere in the same file is still reported. A line-scoped entry
+# carries no `paths`: under `condition = "AND"` gitleaks 8.30.1 exempted the whole file
+# (a key planted on another line went unreported), and an anchored `^` never matches
+# the "line" target.
+title = "scriptorium"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Whole files of fixtures: the window-description digest's redaction cases (it must scrub these token shapes before a model reads a pane) and probe-slack-common's made-up app tokens (fictional app IDs such as A0SOCKETAPP)"
+paths = [
+  '''(^|/)plugins/window-descriptions/probes/probe-window-description-digest\.mjs$''',
+  '''(^|/)plugins/slack/probes/probe-slack-common\.mjs$''',
+]
+
+[[allowlists]]
+description = "Made-up Slack app tokens, each saying it is not a secret, for the Socket Mode probes"
+regexTarget = "line"
+regexes = [
+  '''const SOCKET_APP_TOKEN = "xapp-1-A0PROBEAPP-1-slackmessageprobenotasecret";''',
+  '''const APP_TOKEN = "xapp-1-ATHREADBACKUP-1-thread-backup-probe-not-a-secret";''',
+]
+
+[[allowlists]]
+description = "The events-relay probes' shared secret: a repeated hex pattern handed to a local Worker"
+regexTarget = "line"
+regexes = [
+  '''const TOKEN = "0123456789abcdef"\.repeat\(4\);''',
+  '''const RELAY_TOKEN = "0a1b2c3d4e5f6a7b"\.repeat\(4\);''',
+  '''const TOKEN = "fedcba9876543210"\.repeat\(4\);''',
+]
+
+[[allowlists]]
+description = "A made-up Linear key the Connect-flow probe stores, quotes and redacts on an isolated server"
+regexTarget = "line"
+regexes = ['''TOKEN: "lin_api_fixture0123456789",''']
+
+[[allowlists]]
+description = "Cursor's public OAuth client id: a desktop client, so the refresh grant sends no client secret"
+regexTarget = "line"
+regexes = ['''const CURSOR_OAUTH_CLIENT_ID = "[A-Za-z0-9]{32}";''']
+
+[[allowlists]]
+description = "Not credentials: a fixture rate-limit tier name and a fixture semantic cache key"
+regexTarget = "line"
+regexes = [
+  '''rateLimitTier, "default_claude_[a-z0-9_]+"\)''',
+  '''semanticKey: "0123456789abcdef"''',
+]
+
+[[allowlists]]
+description = "Fixtures CI's first secrets run found (2026-10-31): probe-notif-disconnect's made-up Slack app token (its own `fake` marker), logger.test's made-up JWT ({\"sub\":\"fake\"}, signature FAKEFAKEFAKE) that redactLog must scrub, and RFC 6455's sample Sec-WebSocket-Key nonce in probe-plugin-host's raw upgrades"
+regexTarget = "line"
+regexes = [
+  '''const SLACK_APP = `xapp-1-A0FAKE0001-1-fake\$\{MARKER\}`;''',
+  '''const jwt = "eyJhbGciOiJIUzI1NiJ9\.eyJzdWIiOiJmYWtlIn0\.RkFLRUZBS0VGQUtF";''',
+  '''Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==''',
+]
+
+[[allowlists]]
+description = "Not a credential: the fixture recorder probe's made-up denylist word, planted so the scrub must refuse it (5.7c)"
+regexTarget = "line"
+regexes = ['''const DENY_TOKEN = "quuxforbidden81";''']

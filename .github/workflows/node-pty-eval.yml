@@ -1,0 +1,87 @@
+# The native pty module evaluation (phase 5 increment 5.25a): each candidate on
+# Node 22/24/26 across darwin-arm64, darwin-x64 and linux-x64, through
+# scripts/eval-node-pty.mjs. Dispatch only. The verdict lives in
+# docs/agents/terminal-backend.md ("Native pty module").
+name: node-pty-eval
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    name: ${{ matrix.candidate.slug }} node ${{ matrix.node }} ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel, ubuntu-24.04]
+        node: [22, 24, 26]
+        candidate:
+          - { spec: "node-pty@1.1.0", slug: "upstream-1.1.0" }
+          - { spec: "@homebridge/node-pty-prebuilt-multiarch@0.14.1", slug: "fork-0.14.1" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - name: Evaluate
+        shell: bash
+        env:
+          CANDIDATE: ${{ matrix.candidate.spec }}
+        # --ci: this throwaway checkout is the main one; the script refuses that
+        # anywhere but a GitHub Actions run.
+        run: |
+          set +e
+          node scripts/eval-node-pty.mjs "$CANDIDATE" --ci --json > result.json
+          code=$?
+          cat result.json
+          exit $code
+      # A cell whose setup or npm ci failed still gets a row in the summary.
+      - if: always()
+        shell: bash
+        env:
+          CANDIDATE: ${{ matrix.candidate.spec }}
+          NODE_MAJOR: ${{ matrix.node }}
+          RUNNER_LABEL: ${{ matrix.os }}
+        run: |
+          [ -s result.json ] || node -e 'process.stdout.write(JSON.stringify({ candidate: process.env.CANDIDATE, node: "v" + process.env.NODE_MAJOR, platform: process.env.RUNNER_LABEL, passed: false, results: [{ check: "eval-not-run", ok: false, detail: "setup or npm ci failed (see the job log)" }] }))' > result.json || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: node-pty-eval-${{ matrix.candidate.slug }}-node${{ matrix.node }}-${{ matrix.os }}
+          path: result.json
+          if-no-files-found: ignore
+
+  summary:
+    needs: eval
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: node-pty-eval-*
+          path: results
+      - name: Summarize
+        shell: bash
+        run: |
+          node --input-type=module >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          import fs from "node:fs";
+          import path from "node:path";
+          const rows = [];
+          for (const dir of fs.existsSync("results") ? fs.readdirSync("results") : []) {
+            const file = path.join("results", dir, "result.json");
+            if (!fs.existsSync(file)) { rows.push(`| ${dir} | - | - | no result |`); continue; }
+            let r;
+            try { r = JSON.parse(fs.readFileSync(file, "utf8")); } catch { rows.push(`| ${dir} | - | - | unreadable |`); continue; }
+            const failed = r.results.filter((c) => c.ok === false).map((c) => `${c.check} (${c.detail})`);
+            const built = r.results.find((c) => c.check === "prebuilt")?.detail ?? "-";
+            rows.push(`| ${r.candidate} | ${r.node} ${r.platform} | ${built} | ${failed.length ? failed.join("; ") : "all passed"} |`);
+          }
+          console.log("## node-pty evaluation\n\n| candidate | node, platform | binary | result |\n|---|---|---|---|");
+          console.log(rows.sort().join("\n"));
+          EOF

@@ -1,0 +1,135 @@
+{
+  "scenario": "turn-finished",
+  "description": "A one-word reply (banana, which the typed prompt never spells) runs to its end and the CLI settles idle.",
+  "agents": {
+    "claude": {
+      "steps": [
+        {
+          "until": "Quick safety check|Yes, I trust this folder|Do you trust the files",
+          "send": [
+            "\u001b[B",
+            "\r"
+          ],
+          "optional": true,
+          "timeoutMs": 30000,
+          "note": "the folder-trust dialog of a new folder: its cursor starts on No, exit, so Down then Enter takes Yes, I trust this folder"
+        },
+        {
+          "until": "\\? for shortcuts",
+          "unless": "esc to interrupt|Quick safety check|Yes, I trust this folder",
+          "expect": "idle",
+          "quietMs": 1500,
+          "quietMaxMs": 8000,
+          "timeoutMs": 120000,
+          "send": [
+            "Reply with the word you get by joining ban and ana, and nothing else.",
+            "\r"
+          ],
+          "sendGapMs": 400,
+          "note": "the empty prompt; then the prompt is typed and submitted"
+        },
+        {
+          "until": "esc to interrupt",
+          "expect": "busy",
+          "timeoutMs": 60000,
+          "quietMaxMs": 1500,
+          "note": "the spinner"
+        },
+        {
+          "until": "banana[\\s\\S]*\\? for shortcuts",
+          "unless": "esc to interrupt",
+          "expect": "finished",
+          "flags": "i",
+          "quietMs": 1500,
+          "quietMaxMs": 8000,
+          "timeoutMs": 180000,
+          "note": "the reply and the idle footer"
+        }
+      ]
+    },
+    "codex": {
+      "steps": [
+        {
+          "until": "Trust this folder\\?|Do you trust|allow Codex to work in this folder",
+          "send": "\r",
+          "optional": true,
+          "timeoutMs": 30000,
+          "note": "the folder-trust screen of a new folder: Enter takes its default, Trust and continue"
+        },
+        {
+          "until": "\\? for shortcuts|\\d+% context left",
+          "unless": "esc to interrupt|\\bWorking \\(|Starting MCP servers|Trust this folder\\?|[⠁-⣿]",
+          "expect": "idle",
+          "quietMs": 1500,
+          "quietMaxMs": 8000,
+          "timeoutMs": 120000,
+          "send": [
+            "Reply with the word you get by joining ban and ana, and nothing else.",
+            "\r"
+          ],
+          "sendGapMs": 800,
+          "note": "the empty prompt; then the prompt is typed and submitted"
+        },
+        {
+          "until": "esc to interrupt|\\bWorking \\(",
+          "expect": "busy",
+          "timeoutMs": 60000,
+          "quietMaxMs": 1500,
+          "note": "the Working row"
+        },
+        {
+          "until": "banana[\\s\\S]*(?:\\? for shortcuts|\\d+% context left)",
+          "unless": "esc to interrupt|\\bWorking \\(",
+          "expect": "finished",
+          "flags": "i",
+          "quietMs": 1500,
+          "quietMaxMs": 8000,
+          "timeoutMs": 180000,
+          "note": "the reply and the idle footer"
+        }
+      ]
+    },
+    "cursor": {
+      "steps": [
+        {
+          "until": "Workspace Trust Required|Trust this workspace",
+          "send": "a",
+          "optional": true,
+          "timeoutMs": 30000,
+          "note": "the workspace-trust dialog of a new folder: a is Trust this workspace"
+        },
+        {
+          "until": "Plan, search, build anything|Add a follow-up",
+          "unless": "ctrl\\+c to stop|Workspace Trust Required(?![\\s\\S]*(?:Plan, search, build anything|Add a follow-up))",
+          "expect": "idle",
+          "quietMs": 1500,
+          "quietMaxMs": 8000,
+          "timeoutMs": 120000,
+          "send": [
+            "Reply with the word you get by joining ban and ana, and nothing else.",
+            "\r"
+          ],
+          "sendGapMs": 400,
+          "note": "the empty prompt; then the prompt is typed and submitted; a trust box left drawn above the composer (a slow trust) does not block it"
+        },
+        {
+          "until": "ctrl\\+c to stop",
+          "expect": "busy",
+          "timeoutMs": 60000,
+          "quietMaxMs": 1500,
+          "note": "the running turn"
+        },
+        {
+          "until": "banana[\\s\\S]*Add a follow-up",
+          "unless": "ctrl\\+c to stop",
+          "expect": "finished",
+          "flags": "i",
+          "quietMs": 1500,
+          "quietMaxMs": 8000,
+          "timeoutMs": 180000,
+          "note": "the reply and the follow-up composer"
+        }
+      ]
+    }
+  }
+}

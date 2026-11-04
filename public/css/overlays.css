@@ -1,0 +1,347 @@
+.error {
+  color: var(--red);
+}
+
+.search-overlay,
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+
+.search-overlay {
+  display: grid;
+  align-items: start;
+  justify-items: center;
+  padding-top: calc(9vh * var(--ui-scale-inv, 1));
+  background: color-mix(in srgb, var(--crust) 72%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.search-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  width: min(900px, calc(100vw * var(--ui-scale-inv, 1) - 48px));
+  max-height: min(720px, calc(100vh * var(--ui-scale-inv, 1) - 96px));
+  border: 1px solid var(--surface-1);
+  border-radius: 8px;
+  background: var(--mantle);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+}
+
+.search-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 14px;
+  border-bottom: 1px solid var(--surface-0);
+}
+
+.search-fields label {
+  display: grid;
+  gap: 6px;
+  color: var(--subtext-0);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.search-fields input {
+  width: 100%;
+  height: 36px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: var(--crust);
+  color: var(--text);
+  outline: none;
+  padding: 0 10px;
+}
+
+.search-fields input:focus {
+  border-color: var(--blue);
+}
+
+.search-results {
+  overflow: auto;
+  padding: 8px;
+  scroll-behavior: smooth;
+}
+
+.search-result {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  min-height: 76px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--subtext-1);
+  cursor: pointer;
+  padding: 10px;
+  text-align: left;
+}
+
+.search-result:hover,
+.search-result.selected {
+  background: color-mix(in srgb, var(--blue) 18%, var(--surface-0));
+  color: var(--text);
+}
+
+.search-result.workspace-result {
+  min-height: 0;
+  box-shadow: inset 2px 0 0 var(--mauve);
+}
+
+.search-result-badge {
+  justify-self: start;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--mauve) 26%, var(--surface-0));
+  color: var(--mauve);
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.search-result-title {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 850;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-result-path {
+  overflow: hidden;
+  color: var(--mauve);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-result-excerpt {
+  color: var(--subtext-0);
+  font-size: 12px;
+}
+
+.search-empty {
+  padding: 34px;
+  color: var(--subtext-0);
+  text-align: center;
+}
+
+/* The workspace search ("/"): a single-field variant that must sit above a
+   popped-out window (backdrop 38 / window 39). */
+.workspace-search-overlay {
+  z-index: 40;
+}
+
+.workspace-search-fields {
+  grid-template-columns: 1fr;
+}
+
+.image-lightbox {
+  /* Keep the preview above every current modal (WAKE is 62) and a popped
+     window (39); its old value of 20 was left behind when the reader vanished. */
+  z-index: 63;
+  display: grid;
+  place-items: center;
+  padding: calc(38px * var(--ui-scale-inv, 1));
+  background: color-mix(in srgb, var(--crust) 88%, transparent);
+  cursor: zoom-out;
+}
+
+.image-lightbox img {
+  max-width: min(100%, calc(1400px * var(--ui-scale-inv, 1)));
+  max-height: 100%;
+  border: 1px solid var(--surface-1);
+  border-radius: 8px;
+  background: var(--crust);
+  box-shadow: 0 24px 90px rgba(0, 0, 0, 0.54);
+}
+
+.window-pop-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 38;
+  background: color-mix(in srgb, var(--crust) 72%, transparent);
+  backdrop-filter: blur(5px);
+}
+
+/* A focused window "popped out" of the layout: lifted into a centered,
+   overlaid modal (over the backdrop) while keeping its place in the DOM. */
+.window-popped {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  margin: auto;
+  width: min(1720px, calc(100vw * var(--ui-scale-inv, 1) - 44px));
+  height: min(980px, calc(100vh * var(--ui-scale-inv, 1) - 44px));
+  overflow: hidden;
+  border: 1px solid var(--surface-1);
+  border-radius: 8px;
+  box-shadow: 0 24px 96px rgba(0, 0, 0, 0.56);
+}
+
+/* Neutralize the master-window divider for the popped window. */
+.master-window.window-popped {
+  border-right: 0;
+}
+
+/* Reordering arrows are meaningless while a window is maximized. */
+.terminal-window.window-popped .terminal-move-up,
+.terminal-window.window-popped .terminal-move-down {
+  display: none;
+}
+
+.tool-frame-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: color-mix(in srgb, var(--crust) 76%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.tool-frame-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  width: min(1720px, calc(100vw * var(--ui-scale-inv, 1) - 44px));
+  height: min(980px, calc(100vh * var(--ui-scale-inv, 1) - 44px));
+  overflow: hidden;
+  border: 1px solid var(--surface-1);
+  border-radius: 8px;
+  background: var(--crust);
+  box-shadow: 0 24px 96px rgba(0, 0, 0, 0.56);
+}
+
+.tool-frame-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--surface-0);
+  background: var(--mantle);
+}
+
+.tool-frame-tabrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30px;
+  align-items: center;
+  gap: 8px;
+}
+
+.tool-frame-navrow {
+  display: grid;
+  grid-template-columns: 30px 30px 30px minmax(0, 1fr) 30px;
+  align-items: center;
+  gap: 8px;
+}
+
+.tool-frame-address {
+  min-width: 0;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--surface-1);
+  border-radius: 15px;
+  background: var(--surface-0);
+  color: var(--text);
+  font-size: 13px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+.tool-frame-address::placeholder {
+  color: var(--subtext-0);
+}
+
+.tool-frame-address:focus {
+  outline: none;
+  border-color: var(--blue);
+  background: var(--base);
+}
+
+.tool-frame-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  min-width: 0;
+  scrollbar-width: thin;
+}
+
+.tool-frame-tab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 6px;
+  flex: 0 1 230px;
+  min-width: 110px;
+  max-width: 260px;
+  height: 30px;
+  border: 1px solid var(--surface-0);
+  border-radius: 6px;
+  background: var(--surface-0);
+  color: var(--subtext-1);
+  cursor: pointer;
+  padding: 0 5px 0 9px;
+}
+
+.tool-frame-tab.active {
+  border-color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 24%, var(--surface-0));
+  color: var(--text);
+}
+
+.tool-frame-tab-label {
+  overflow: hidden;
+  min-width: 0;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tool-frame-tab-close {
+  display: inline-grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border-radius: 4px;
+  color: var(--subtext-0);
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.tool-frame-tab-close:hover {
+  background: color-mix(in srgb, var(--red) 22%, var(--surface-0));
+  color: var(--red);
+}
+
+.tool-frame-nav,
+.tool-frame-new-tab,
+.tool-frame-refresh,
+.tool-frame-close {
+  width: 30px;
+  height: 30px;
+}
+
+.tool-frame-host {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background: var(--iframe-bg);
+}
+
+.tool-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--iframe-bg);
+}
+

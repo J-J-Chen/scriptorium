@@ -1,0 +1,14 @@
+{
+  "agent": "codex",
+  "version": "0.166.0",
+  "scenario": "permission-dialog",
+  "recorded": "2026-11-03",
+  "synthetic": false,
+  "source": "scripts/record-agent-fixture.mjs --steps steps/permission-dialog.json",
+  "castSha256": "1131a4e07d4345ab2fd94eefe8144217f71035f5eab17a68729adac02fc7d211",
+  "timeline": [
+    {"event": 41, "state": "idle"},
+    {"event": 75, "state": "busy"},
+    {"event": 274, "state": "waiting"}
+  ]
+}

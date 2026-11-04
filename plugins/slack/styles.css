@@ -1,0 +1,2928 @@
+/* plugins/slack/styles.css — Slack's own rules: the chip's accent, cards,
+   levels, Connect form and channel picker, the message Wake dialog, Messages
+   and Ask Slack (phase 4 increment 4.32; public/styles.css until then). The
+   loader links it only while the plugin is on, after the shell's
+   public/css/*.css. What its UI shares stays there: .slack-message-text and
+   the reaction picker (Linear's comments use them too), .slack-direct and the
+   connection actions (the WhatsApp chip's too), the Disconnect items
+   (widgets/frame.js) and .visually-hidden. */
+
+.slack-message-wake-dialog {
+  padding-top: calc(18vh * var(--ui-scale-inv, 1));
+}
+
+.slack-message-wake-panel {
+  display: grid;
+  gap: 14px;
+  width: min(460px, calc(100vw * var(--ui-scale-inv, 1) - 48px));
+  padding: 16px;
+  border: 1px solid var(--surface-1);
+  border-radius: 8px;
+  background: var(--mantle);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+}
+
+.slack-message-wake-heading {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.slack-message-wake-field {
+  display: grid;
+  gap: 6px;
+  color: var(--subtext-0);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.slack-message-wake-field input {
+  width: 100%;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  outline: none;
+  background: var(--crust);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  text-transform: none;
+}
+
+.slack-message-wake-field input:focus {
+  border-color: var(--mauve);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--mauve) 35%, transparent);
+}
+
+.slack-message-wake-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.slack-message-wake-actions button {
+  min-width: 72px;
+  height: 30px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: var(--surface-0);
+  color: var(--subtext-1);
+  cursor: pointer;
+}
+
+.slack-message-wake-actions button.is-primary {
+  border-color: color-mix(in srgb, var(--mauve) 68%, var(--surface-1));
+  color: var(--mauve);
+}
+
+.slack-message-wake-actions button:focus-visible {
+  border-color: var(--blue);
+  outline: none;
+}
+
+/* --- Slack notifications widget --------------------------------------------- */
+/* The Slack widget reuses the shared chip markup and styles; these rules give
+   it its own accent (green) and add the "@<direct>" badge that flags unread DMs
+   and @-mentions. */
+.slack-widget {
+  border-color: color-mix(in srgb, var(--green) 50%, var(--surface-1));
+}
+
+.slack-toggle {
+  color: var(--green);
+}
+
+.slack-toggle:hover,
+.slack-widget.open .slack-toggle {
+  background: color-mix(in srgb, var(--green) 18%, transparent);
+}
+
+.slack-widget .notif-dnd-toggle:hover,
+.slack-widget.is-dnd .notif-dnd-toggle {
+  background: color-mix(in srgb, var(--green) 18%, transparent);
+  color: var(--green);
+}
+
+.slack-widget .chip-count {
+  background: var(--green);
+}
+
+.slack-widget .chip-dropdown-count {
+  background: var(--green);
+}
+
+.slack-dropdown .chip-notif-label {
+  color: var(--green);
+}
+
+.slack-dropdown .chip-notif-latest {
+  background: color-mix(in srgb, var(--green) 26%, transparent);
+  color: var(--green);
+}
+
+.slack-dropdown .chip-notif.is-featured {
+  border-color: color-mix(in srgb, var(--green) 32%, transparent);
+  background: color-mix(in srgb, var(--green) 12%, transparent);
+}
+
+.slack-dropdown .chip-notif.is-featured:hover {
+  background: color-mix(in srgb, var(--green) 18%, transparent);
+}
+
+/* Direct (DM / @-mention) cards echo the peach badge accent so mentions stand
+   out within the list as well. */
+.slack-dropdown .chip-notif.is-direct .chip-notif-label {
+  color: var(--peach);
+}
+
+.slack-dropdown .chip-notif.is-direct .chip-notif-latest {
+  background: color-mix(in srgb, var(--peach) 26%, transparent);
+  color: var(--peach);
+}
+
+/* The per-channel notification-level control on channel cards, beside the ✕. It
+   opens a four-level menu (all / mentions+@channel / mentions / muted) and is lit
+   whenever the channel is off the every-message default. */
+.slack-dropdown .slack-notif-mode {
+  position: absolute;
+  top: 7px;
+  right: 27px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--subtext-0);
+  cursor: pointer;
+  font-size: 11px;
+  line-height: 1;
+  opacity: 0;
+}
+
+.slack-dropdown .chip-notif:hover .slack-notif-mode {
+  opacity: 1;
+}
+
+.slack-dropdown .slack-notif-mode:hover {
+  background: color-mix(in srgb, var(--peach) 24%, transparent);
+  color: var(--peach);
+}
+
+/* A changed level is state, not a hover affordance: keep it visible. */
+.slack-dropdown .slack-notif-mode.is-demoted,
+.slack-dropdown .slack-notif-mode.is-muted,
+.slack-dropdown .slack-notif-mode.is-open {
+  opacity: 1;
+}
+
+.slack-dropdown .slack-notif-mode.is-demoted {
+  color: var(--peach);
+}
+
+.slack-dropdown .slack-notif-mode.is-muted {
+  color: var(--overlay-1);
+}
+
+.slack-dropdown .slack-notif-mode.is-open {
+  background: color-mix(in srgb, var(--peach) 24%, transparent);
+  color: var(--peach);
+}
+
+/* The four-level menu: ONE fixed-position portal on <body>, shared by the widget
+   cards, the widget's demoted roster and channel picker, and the Messages
+   navigation rows. It cannot be a child of any of them — this dropdown scrolls
+   and the Messages navigation list clips on both axes, so an in-place popover is
+   cut off. */
+.slack-level-menu {
+  position: fixed;
+  z-index: 60;
+  display: grid;
+  min-width: 172px;
+  padding: 4px;
+  border: 1px solid var(--surface-1);
+  border-radius: 8px;
+  background: var(--surface-0);
+  box-shadow: 0 8px 22px rgb(0 0 0 / 45%);
+  gap: 1px;
+}
+
+.slack-level-option {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 14px minmax(0, 1fr);
+  padding: 5px 7px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--subtext-1);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  gap: 5px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.slack-level-option:hover,
+.slack-level-option:focus-visible {
+  background: var(--surface-1);
+  color: var(--text);
+  outline: none;
+}
+
+.slack-level-option.is-current {
+  color: var(--peach);
+  font-weight: 650;
+}
+
+.slack-level-option-mark {
+  color: inherit;
+  font-size: 9px;
+  text-align: center;
+}
+
+/* Channels currently off the every-message default, listed under the cards with
+   an undo. Load-bearing for a muted channel: it produces no card at all, so this
+   roster (or the "Mute channels…" picker) is the way back. */
+.slack-mentions-only {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  padding: 8px 8px 4px;
+  border-top: 1px solid var(--surface-1);
+  font-size: 11px;
+  color: var(--subtext-0);
+}
+
+.slack-mentions-only-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.slack-mentions-only-chip {
+  position: relative; /* anchors this chip's level menu */
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 3px 1px 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--peach) 16%, transparent);
+  color: var(--peach);
+  font-weight: 600;
+}
+
+/* A muted channel is silent, not urgent — drop it out of the peach accent. */
+.slack-mentions-only-chip.is-muted {
+  background: color-mix(in srgb, var(--overlay-1) 22%, transparent);
+  color: var(--subtext-0);
+}
+
+.slack-mentions-only-chip-level {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 3px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  gap: 4px;
+}
+
+.slack-mentions-only-chip-level:hover,
+.slack-mentions-only-chip-level:focus-visible {
+  text-decoration: underline;
+  outline: none;
+}
+
+.slack-mentions-only-chip .slack-level-glyph {
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+/* Light: on the chip's tint at 0.8 the peach glyph is 4.1 to 4.3:1 over --mantle
+   and --base (3.5 over --surface-0); at 1, 5.8 to 6.3 (4.7). */
+:root[data-theme="light"] .slack-mentions-only-chip .slack-level-glyph {
+  opacity: 1;
+}
+
+.slack-mentions-only-chip > button:not(.slack-mentions-only-chip-level) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 9px;
+  line-height: 1;
+}
+
+.slack-mentions-only-chip > button:not(.slack-mentions-only-chip-level):hover {
+  background: color-mix(in srgb, currentcolor 30%, transparent);
+}
+
+.slack-widget .chip-connect-label {
+  color: var(--green);
+}
+
+.slack-dropdown .chip-connect-steps a {
+  color: var(--green);
+}
+
+.slack-dropdown .chip-connect-input:focus {
+  border-color: var(--green);
+}
+
+.slack-dropdown .chip-connect-submit {
+  background: var(--green);
+}
+
+/* The Slack connect form carries an optional second field (the app-level token
+   for real-time), so stack it as a column instead of the Linear single row. */
+.slack-dropdown .chip-connect-form {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.slack-app-token-input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 9px;
+  border: 1px solid var(--surface-1);
+  border-radius: 7px;
+  background: var(--surface-0);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.slack-app-token-input:focus {
+  outline: none;
+  border-color: var(--green);
+}
+
+.slack-realtime-help {
+  margin: 2px 0 0;
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.slack-realtime-badge {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--green);
+  white-space: nowrap;
+}
+
+.slack-connection-action.is-realtime {
+  color: var(--green);
+}
+
+/* "Mute channels…": a dropdown mode listing every joined channel. The list owns
+   its scroll so the filter stays in view; each row opens the shared level menu. */
+.slack-channel-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.slack-channel-picker-back {
+  padding: 0 5px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--subtext-0);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.slack-channel-picker-back:hover,
+.slack-channel-picker-back:focus-visible {
+  background: var(--surface-0);
+  color: var(--green);
+  outline: none;
+}
+
+.slack-channel-picker-filter {
+  margin: 0 4px;
+  padding: 6px 9px;
+  border: 1px solid var(--surface-1);
+  border-radius: 7px;
+  background: var(--surface-0);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  user-select: text;
+}
+
+.slack-channel-picker-filter:focus {
+  outline: none;
+  border-color: var(--green);
+}
+
+.slack-channel-picker-status {
+  padding: 0 8px;
+  color: var(--subtext-0);
+  font-size: 11px;
+}
+
+.slack-channel-picker-status:empty {
+  display: none;
+}
+
+.slack-channel-picker-retry {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--green);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.slack-channel-picker-list {
+  display: grid;
+  /* One shrinkable column: a long channel name ellipsizes instead of widening
+     every row and pushing the level labels out of view. */
+  grid-template-columns: minmax(0, 1fr);
+  max-height: min(calc(50vh * var(--ui-scale-inv, 1)), 320px);
+  overflow-y: auto;
+  gap: 1px;
+}
+
+.slack-channel-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 5px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--subtext-1);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+}
+
+.slack-channel-picker-row:hover,
+.slack-channel-picker-row:focus-visible,
+.slack-channel-picker-row[aria-expanded="true"] {
+  background: var(--surface-0);
+  color: var(--text);
+  outline: none;
+}
+
+.slack-channel-picker-glyph {
+  flex: none;
+  width: 14px;
+  color: var(--overlay-1);
+  font-size: 11px;
+  text-align: center;
+  filter: grayscale(1);
+}
+
+.slack-channel-picker-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slack-channel-picker-level {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+/* A changed level is state, so it stays lit; the default stays quiet. */
+.slack-channel-picker-row.is-demoted .slack-channel-picker-level {
+  color: var(--peach);
+  font-weight: 600;
+}
+
+.slack-channel-picker-row.is-muted .slack-channel-picker-name {
+  color: var(--overlay-1);
+}
+
+.slack-channel-picker-row.is-muted .slack-channel-picker-level {
+  color: var(--subtext-0);
+  font-weight: 600;
+}
+
+/* Lift the top bar above in-page overlays while the Slack dropdown is open, the
+   same way chip-popover-open does for the other chips. */
+body.slack-popover-open .top-bar {
+  z-index: 45;
+}
+
+.slack-messages-view {
+  position: fixed;
+  inset: 56px 0 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: minmax(276px, 28%) 8px minmax(0, 1fr);
+  min-width: 960px;
+  min-height: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--blue) 5%, transparent), transparent 38%),
+    color-mix(in srgb, var(--base) 94%, var(--crust));
+}
+
+.slack-messages-view[hidden] {
+  display: none;
+}
+
+.slack-message-image-lightbox {
+  z-index: 90;
+  padding: 38px 54px 28px;
+  backdrop-filter: blur(10px);
+}
+
+.slack-message-lightbox-figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 10px;
+  width: min(1400px, 100%);
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  place-items: center;
+  cursor: default;
+}
+
+.slack-message-image-lightbox img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 116px);
+  object-fit: contain;
+}
+
+.slack-message-lightbox-figure figcaption {
+  max-width: min(900px, 100%);
+  overflow: hidden;
+  color: var(--subtext-0);
+  font-size: 11px;
+  line-height: 1.35;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slack-message-lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--surface-1);
+  border-radius: 7px;
+  outline: none;
+  background: color-mix(in srgb, var(--mantle) 86%, transparent);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.slack-message-lightbox-close:hover,
+.slack-message-lightbox-close:focus-visible {
+  border-color: var(--blue);
+  color: var(--blue);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--blue) 24%, transparent);
+}
+
+.slack-messages-view.is-verifying::after {
+  content: "Verifying Slack connection…";
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: var(--base);
+  color: var(--subtext-0);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+.slack-messages-navigation {
+  display: grid;
+  grid-template-rows: minmax(102px, 0.85fr) minmax(92px, 0.58fr) minmax(180px, 2fr);
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+  padding: 14px 7px 14px 14px;
+  overflow: hidden;
+  outline: none;
+}
+
+.slack-messages-column-divider,
+.slack-messages-window-divider {
+  display: grid;
+  z-index: 1;
+  place-items: center;
+  color: var(--overlay-0);
+  font-family: monospace;
+  user-select: none;
+}
+
+.slack-messages-column-divider {
+  background: color-mix(in srgb, var(--surface-0) 62%, transparent);
+}
+
+.slack-messages-column-divider span,
+.slack-messages-window-divider span {
+  display: grid;
+  width: 6px;
+  height: 28px;
+  place-items: center;
+  border-radius: 5px;
+  background: var(--surface-0);
+  line-height: 1;
+}
+
+.slack-messages-nav-box {
+  display: grid;
+  grid-template-rows: 36px minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--surface-1);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--mantle) 78%, transparent);
+  transition: border-color 100ms ease, box-shadow 100ms ease;
+}
+
+.slack-messages-nav-box.is-active-focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--blue) 42%, transparent);
+}
+
+.slack-messages-nav-box.is-remembered-focus {
+  border-color: var(--overlay-1);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--overlay-1) 26%, transparent);
+}
+
+.slack-messages-nav-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--surface-0);
+  color: var(--subtext-0);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.slack-messages-nav-box.is-pinned .slack-messages-nav-header,
+.slack-messages-nav-box.is-pinned .slack-messages-nav-glyph {
+  color: var(--peach);
+}
+
+.slack-messages-nav-box.is-wake .slack-messages-nav-header,
+.slack-messages-nav-box.is-wake .slack-messages-nav-glyph {
+  color: var(--mauve);
+}
+
+.slack-messages-nav-glyph {
+  width: 14px;
+  color: var(--subtext-0);
+  font-size: 14px;
+  text-align: center;
+}
+
+.slack-messages-nav-count {
+  margin-left: auto;
+  color: var(--overlay-1);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.slack-messages-nav-refresh {
+  display: inline-grid;
+  width: 23px;
+  height: 23px;
+  margin-left: 1px;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--subtext-0);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.slack-messages-nav-refresh:hover,
+.slack-messages-nav-refresh:focus-visible {
+  border-color: var(--blue);
+  color: var(--blue);
+  outline: none;
+}
+
+.slack-messages-nav-refresh:disabled,
+.slack-messages-load-more:disabled,
+.slack-message-load-older:disabled,
+.slack-message-state-button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.slack-messages-nav-list {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 5px;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+
+.slack-messages-nav-row {
+  --slack-message-state-highlight: none;
+
+  display: grid;
+  /* copy | notification level | wake | pin. Rows without a level (threads, DMs)
+     render an empty slot so the wake/pin columns stay aligned down the list. */
+  grid-template-columns: minmax(0, 1fr) 22px 22px 24px;
+  align-items: stretch;
+  min-width: 0;
+  border-radius: 5px;
+  background-image: var(--slack-message-state-highlight);
+}
+
+.slack-messages-nav-box.is-all .slack-messages-nav-row.is-pinned {
+  --slack-message-state-highlight: linear-gradient(
+    color-mix(in srgb, var(--peach) 12%, transparent),
+    color-mix(in srgb, var(--peach) 12%, transparent)
+  );
+}
+
+.slack-messages-nav-box.is-all .slack-messages-nav-row.is-wake {
+  --slack-message-state-highlight: linear-gradient(
+    color-mix(in srgb, var(--mauve) 12%, transparent),
+    color-mix(in srgb, var(--mauve) 12%, transparent)
+  );
+}
+
+.slack-messages-nav-box.is-all .slack-messages-nav-row.is-pinned.is-wake {
+  --slack-message-state-highlight: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--peach) 12%, transparent),
+    color-mix(in srgb, var(--mauve) 12%, transparent)
+  );
+}
+
+.slack-messages-nav-row + .slack-messages-nav-row {
+  margin-top: 2px;
+}
+
+.slack-messages-nav-row:hover {
+  background-color: color-mix(in srgb, var(--surface-0) 72%, transparent);
+}
+
+.slack-messages-nav-row.is-selected {
+  background-color: color-mix(in srgb, var(--overlay-1) 17%, transparent);
+  box-shadow: inset 2px 0 0 var(--overlay-1);
+}
+
+.slack-messages-view[data-focus-group="navigation"]
+  .slack-messages-nav-box.is-current-box
+  .slack-messages-nav-row.is-selected {
+  background-color: color-mix(in srgb, var(--blue) 22%, transparent);
+  box-shadow: inset 2px 0 0 var(--blue);
+}
+
+.slack-messages-destination {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 42px;
+  padding: 5px 3px 5px 5px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+}
+
+.slack-messages-destination:focus-visible {
+  border-radius: 5px;
+  outline: 1px solid var(--blue);
+  outline-offset: -1px;
+}
+
+.slack-messages-destination-glyph {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border-radius: 5px;
+  background: var(--surface-1);
+  color: var(--text);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.is-pinned .slack-messages-destination-glyph {
+  background: color-mix(in srgb, var(--peach) 66%, var(--surface-0));
+  color: var(--crust);
+}
+
+.is-wake .slack-messages-destination-glyph {
+  background: color-mix(in srgb, var(--mauve) 58%, var(--surface-0));
+  color: var(--crust);
+}
+
+/* All is a flat time-ordered list, so a thread row no longer sits under its
+   channel and has to read as a thread on its own. A filled glyph means an
+   attached state (pinned/wake), so thread-ness is a tint instead — it composes
+   with either of those rather than fighting them. */
+.is-thread:not(.is-pinned):not(.is-wake) .slack-messages-destination-glyph {
+  color: var(--sapphire);
+}
+
+/* A DM row shows the peer's Slack pfp instead of the @ glyph. The image fills
+   the glyph box; the pinned/wake tint (which normally recolors the background)
+   becomes a ring so the attached state still reads on top of a photo. */
+.slack-messages-destination-glyph.has-avatar {
+  background: none;
+  overflow: hidden;
+}
+
+.slack-messages-destination-glyph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.is-pinned .slack-messages-destination-glyph.has-avatar {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--peach) 66%, var(--surface-0));
+}
+
+.is-wake .slack-messages-destination-glyph.has-avatar {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--mauve) 58%, var(--surface-0));
+}
+
+/* Light: the light theme's 66% or 58% accent tint is a mid-tone that neither
+   --crust nor --text reads on at AA, so the glyph fills with the accent
+   itself (--crust on it is 7:1). An avatar keeps no fill. */
+:root[data-theme="light"] .is-pinned .slack-messages-destination-glyph {
+  background: var(--peach);
+}
+
+:root[data-theme="light"] .is-wake .slack-messages-destination-glyph {
+  background: var(--mauve);
+}
+
+:root[data-theme="light"] .slack-messages-destination-glyph.has-avatar {
+  background: none;
+}
+
+.slack-messages-destination-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.slack-messages-destination-title,
+.slack-messages-destination-context {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slack-messages-destination-title {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 680;
+}
+
+.slack-messages-destination-context {
+  color: var(--subtext-0);
+  font-size: 10px;
+}
+
+.slack-messages-destination-trailing {
+  display: grid;
+  justify-items: end;
+  gap: 3px;
+  max-width: 60px;
+  overflow: hidden;
+  color: var(--overlay-2);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Light: --overlay-2 is 4.2 to 4.4:1 on the All box's pinned or wake tint,
+   --text-muted 4.6 to 4.8. */
+:root[data-theme="light"] .slack-messages-nav-box.is-all .slack-messages-nav-row.is-pinned .slack-messages-destination-trailing,
+:root[data-theme="light"] .slack-messages-nav-box.is-all .slack-messages-nav-row.is-wake .slack-messages-destination-trailing {
+  color: var(--text-muted);
+}
+
+.slack-messages-destination-unread {
+  min-width: 17px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: var(--crust);
+  font-size: 9px;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* Per-channel notification level. Only channel rows get the control; every other
+   row gets the inert slot so the pin column does not jump. */
+.slack-messages-row-level {
+  align-self: center;
+  width: 20px;
+  height: 28px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--overlay-0);
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.slack-messages-row-level:hover,
+.slack-messages-row-level:focus-visible {
+  color: var(--blue);
+  outline: none;
+}
+
+/* A changed level is state, so it stays lit; the default stays quiet. */
+.slack-messages-row-level.is-demoted {
+  color: var(--peach);
+}
+
+.slack-messages-row-level.is-muted {
+  color: var(--overlay-1);
+}
+
+.slack-messages-nav-row.is-muted .slack-messages-destination-glyph {
+  color: var(--overlay-1);
+}
+
+/* A muted channel is still a live row: its title and author · context read at
+   --text-muted (AA), dimmer than an unmuted row's, one colour so neither
+   outranks the other. */
+.slack-messages-nav-row.is-muted .slack-messages-destination-title,
+.slack-messages-nav-row.is-muted .slack-messages-destination-context {
+  color: var(--text-muted);
+}
+
+/* Reveals the muted channels so their level can be changed. Without it a muted
+   channel would be unreachable from this list. */
+.slack-messages-muted-toggle {
+  width: 100%;
+  margin-top: 4px;
+  padding: 5px 8px;
+  border: 1px dashed var(--surface-1);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--overlay-2);
+  cursor: pointer;
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.slack-messages-muted-toggle:hover,
+.slack-messages-muted-toggle:focus-visible {
+  border-color: var(--overlay-0);
+  color: var(--subtext-0);
+  outline: none;
+}
+
+.slack-messages-row-pin {
+  align-self: center;
+  width: 22px;
+  height: 28px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--overlay-0);
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.slack-messages-row-pin:hover,
+.slack-messages-row-pin:focus-visible,
+.slack-messages-row-pin.is-pinned {
+  color: var(--peach);
+  outline: none;
+}
+
+/* Wake toggle, mirrors pin but in mauve (the is-wake row highlight colour). */
+.slack-messages-row-wake {
+  align-self: center;
+  width: 20px;
+  height: 28px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--overlay-0);
+  cursor: pointer;
+  font-size: 10px;
+}
+
+.slack-messages-row-wake:hover,
+.slack-messages-row-wake:focus-visible,
+.slack-messages-row-wake.is-wake {
+  color: var(--mauve);
+  outline: none;
+}
+
+.slack-messages-row-wake:disabled {
+  color: var(--overlay-0);
+  cursor: default;
+  opacity: 0.4;
+}
+
+/* Follow toggle: shares the level column on thread rows (channels get a level
+   menu there instead). Sky, to read apart from wake (mauve) and pin (peach). */
+.slack-messages-row-follow {
+  align-self: center;
+  width: 20px;
+  height: 28px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--overlay-0);
+  cursor: pointer;
+  font-size: 10px;
+}
+
+.slack-messages-row-follow:hover,
+.slack-messages-row-follow:focus-visible,
+.slack-messages-row-follow.is-followed {
+  color: var(--sky);
+  outline: none;
+}
+
+.slack-messages-row-follow:disabled {
+  color: var(--overlay-0);
+  cursor: default;
+  opacity: 0.4;
+}
+
+.slack-messages-nav-empty {
+  display: grid;
+  min-height: 54px;
+  place-items: center;
+  padding: 10px 12px;
+  color: var(--overlay-2);
+  font-size: 10.5px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.slack-messages-nav-inline-error {
+  margin: 6px 3px;
+  padding: 7px 8px;
+  border: 1px solid color-mix(in srgb, var(--red) 45%, var(--surface-0));
+  border-radius: 5px;
+  color: var(--red);
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.slack-messages-identity-state {
+  margin: 3px 3px 7px;
+  padding: 7px 8px;
+  border: 1px solid color-mix(in srgb, var(--yellow) 48%, var(--surface-0));
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--yellow) 9%, transparent);
+  color: var(--yellow);
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.slack-messages-load-more {
+  width: calc(100% - 6px);
+  margin: 6px 3px 3px;
+  padding: 7px 8px;
+  border: 1px solid var(--surface-1);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--surface-0) 70%, transparent);
+  color: var(--subtext-1);
+  cursor: pointer;
+  font-size: 10px;
+}
+
+.slack-messages-load-more:hover:not(:disabled) {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.slack-messages-window-layout {
+  display: grid;
+  grid-template-columns: minmax(410px, 2fr) 8px minmax(270px, 1fr);
+  min-width: 0;
+  min-height: 0;
+  padding: 14px 14px 14px 7px;
+  overflow: hidden;
+}
+
+.slack-messages-master,
+.slack-messages-peers {
+  min-width: 0;
+  min-height: 0;
+}
+
+.slack-messages-master {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.slack-messages-peers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+
+.slack-messages-peers > .slack-message-window {
+  flex: 1 0 245px;
+}
+
+.slack-message-window {
+  display: grid;
+  /* Reserve the composer track explicitly. Chromium may otherwise collapse an
+     `auto` final track below the form's content when the timeline is dense,
+     leaving the composer clipped just outside compact peer bounds. */
+  grid-template-rows: 38px minmax(0, 1fr) max-content minmax(54px, max-content);
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--surface-1);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--mantle) 56%, var(--base));
+  outline: none;
+  transition: border-color 100ms ease, box-shadow 100ms ease;
+}
+
+.slack-message-window.is-remembered-focus {
+  border-color: var(--overlay-1);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--overlay-1) 26%, transparent);
+}
+
+.slack-message-window.is-active-focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--blue) 45%, transparent);
+}
+
+.slack-message-window.is-insert {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--pink) 48%, transparent);
+}
+
+.slack-message-window-header {
+  grid-row: 1;
+  padding: 4px 5px 4px 11px;
+  border-bottom: 1px solid var(--surface-0);
+  background: color-mix(in srgb, var(--surface-0) 48%, var(--crust));
+}
+
+.slack-message-window-identity {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  overflow: hidden;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 11.5px;
+}
+
+.slack-message-window-glyph {
+  flex: 0 0 auto;
+  color: var(--overlay-2);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* A DM window header shows the peer's Slack pfp in place of the @ glyph. */
+.slack-message-window-glyph.has-avatar {
+  width: 22px;
+  height: 22px;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.slack-message-window-glyph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.slack-message-window-title,
+.slack-message-window-context {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slack-message-window-title {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.slack-message-window-separator,
+.slack-message-window-context {
+  color: var(--subtext-0);
+}
+
+.slack-message-window-context {
+  font-size: 10px;
+}
+
+.slack-message-window-pin.is-pinned {
+  color: var(--peach);
+}
+
+.slack-message-window-wake {
+  width: auto;
+  padding-inline: 6px;
+  color: var(--mauve);
+  font-size: 9px;
+}
+
+.slack-message-window-wake.is-wake {
+  border-color: var(--mauve);
+  background: color-mix(in srgb, var(--mauve) 12%, transparent);
+}
+
+.slack-message-window-follow {
+  width: auto;
+  padding-inline: 6px;
+  color: var(--sky);
+  font-size: 9px;
+}
+
+.slack-message-window-follow.is-followed {
+  border-color: var(--sky);
+  background: color-mix(in srgb, var(--sky) 12%, transparent);
+}
+
+.slack-message-window-follow[hidden] {
+  display: none;
+}
+
+.slack-messages-peers .slack-message-window-follow {
+  width: auto;
+  padding-inline: 4px;
+  font-size: 8.5px;
+}
+
+.slack-message-window-open-slack {
+  width: auto;
+  padding: 0 7px;
+  color: var(--mauve);
+  font-size: 9px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.slack-message-window-open-slack[hidden] {
+  display: none;
+}
+
+.slack-messages-peers .window-control {
+  width: 22px;
+  height: 24px;
+  border-color: transparent;
+  background: transparent;
+  font-size: 11px;
+}
+
+.slack-messages-peers .slack-message-window-open-slack {
+  width: auto;
+  padding-inline: 5px;
+  font-size: 8.5px;
+}
+
+.slack-messages-peers .slack-message-window-wake {
+  width: auto;
+  padding-inline: 4px;
+  font-size: 8.5px;
+}
+
+.slack-messages-peers .slack-message-window {
+  grid-template-rows: 38px minmax(0, 1fr) max-content minmax(46px, max-content);
+}
+
+.slack-message-timeline {
+  grid-row: 2;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 12px 16px;
+  outline: none;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+}
+
+.slack-messages-peers .slack-message-timeline {
+  padding: 8px 9px 12px;
+}
+
+.slack-message-row {
+  --slack-message-state-highlight: none;
+
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 9px;
+  padding: 7px 3px;
+  background-image: var(--slack-message-state-highlight);
+  color: var(--text);
+}
+
+.slack-message-row.is-pinned {
+  --slack-message-state-highlight: linear-gradient(
+    color-mix(in srgb, var(--peach) 12%, transparent),
+    color-mix(in srgb, var(--peach) 12%, transparent)
+  );
+
+  border-radius: 6px;
+}
+
+.slack-message-row.is-wake {
+  --slack-message-state-highlight: linear-gradient(
+    color-mix(in srgb, var(--mauve) 12%, transparent),
+    color-mix(in srgb, var(--mauve) 12%, transparent)
+  );
+
+  border-radius: 6px;
+}
+
+.slack-message-row.is-pinned.is-wake {
+  --slack-message-state-highlight: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--peach) 12%, transparent),
+    color-mix(in srgb, var(--mauve) 12%, transparent)
+  );
+}
+
+.slack-message-window.is-active-focus .slack-message-row.is-selected,
+.slack-message-window.is-remembered-focus .slack-message-row.is-selected {
+  border-radius: 6px;
+  outline: 2px solid color-mix(in srgb, var(--blue) 62%, transparent);
+  outline-offset: -2px;
+  background-color: color-mix(in srgb, var(--blue) 8%, transparent);
+}
+
+.slack-message-row + .slack-message-row {
+  border-top: 1px solid color-mix(in srgb, var(--surface-0) 45%, transparent);
+}
+
+.slack-messages-peers .slack-message-row {
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 7px;
+  padding: 6px 1px;
+}
+
+.slack-message-avatar {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--surface-1);
+  color: var(--crust);
+  font-size: 9px;
+  font-weight: 850;
+}
+
+.slack-messages-peers .slack-message-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  font-size: 8px;
+}
+
+.slack-message-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slack-message-avatar.is-tone-0 { background: var(--green); }
+.slack-message-avatar.is-tone-1 { background: var(--blue); }
+.slack-message-avatar.is-tone-2 { background: var(--mauve); }
+.slack-message-avatar.is-tone-3 { background: var(--peach); }
+.slack-message-avatar.is-tone-4 { background: var(--teal); }
+.slack-message-avatar.is-tone-5 { background: var(--flamingo); }
+
+.slack-message-body {
+  min-width: 0;
+}
+
+.slack-message-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+  color: var(--overlay-2);
+  font-size: 9.5px;
+}
+
+.slack-message-author {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slack-message-edited {
+  color: var(--overlay-1);
+  font-style: italic;
+}
+
+.slack-message-app-badge {
+  flex: none;
+  align-self: center;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: var(--surface-1);
+  color: var(--subtext-0);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 13px;
+  white-space: nowrap;
+}
+
+/* Slack's "Sent using <app>": a quiet label at the foot of the message, in the
+   UI font (the body is monospace) so it never reads as message text. */
+.slack-message-sent-via {
+  margin-top: 3px;
+  overflow: hidden;
+  color: var(--overlay-1);
+  font-size: 9px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slack-message-sent-via-app {
+  color: var(--subtext-0);
+  font-weight: 650;
+}
+
+.slack-message-thread-reply-context {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 17px;
+  overflow: hidden;
+  margin-top: 1px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--mauve);
+  cursor: pointer;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 8.5px;
+  line-height: 1;
+  text-align: left;
+}
+
+.slack-message-thread-reply-context::before {
+  flex: 0 0 auto;
+  margin-right: 4px;
+  content: "↳";
+}
+
+.slack-message-thread-reply-copy {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slack-message-thread-reply-context:hover,
+.slack-message-thread-reply-context:focus-visible {
+  outline: none;
+  background: color-mix(in srgb, var(--mauve) 10%, transparent);
+  color: color-mix(in srgb, var(--mauve) 82%, var(--text));
+}
+
+.slack-message-mention {
+  padding: 0 0.2em;
+  border-radius: 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background: color-mix(in srgb, var(--blue) 16%, transparent);
+  color: color-mix(in srgb, var(--blue) 86%, var(--text));
+  font-weight: 650;
+}
+
+/* A personal mention carries the warmer, stronger accent used by Slack's
+   attention treatment and by this app's direct-mention notification cards. */
+.slack-message-mention.is-mine {
+  background: color-mix(in srgb, var(--peach) 27%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--peach) 38%, transparent);
+  color: color-mix(in srgb, var(--peach) 90%, var(--text));
+  font-weight: 800;
+}
+
+.slack-message-link {
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  text-underline-offset: 2px;
+}
+
+.slack-message-link:hover,
+.slack-message-link:focus-visible {
+  color: var(--sky);
+  text-decoration-color: currentColor;
+}
+
+.slack-message-reaction .slack-inline-emoji {
+  width: 1.45em;
+  height: 1.45em;
+  margin: 0 0.1em 0 0;
+  vertical-align: -0.32em;
+}
+
+.slack-messages-peers .slack-message-text {
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.slack-message-code {
+  padding: 0.04em 0.34em;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--surface-1) 68%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--overlay-0) 42%, transparent);
+  color: color-mix(in srgb, var(--peach) 42%, var(--text));
+  font-size: 0.94em;
+}
+
+.slack-message-quote {
+  margin: 2px 0;
+  padding: 1px 0 1px 9px;
+  border-left: 3px solid color-mix(in srgb, var(--overlay-1) 55%, transparent);
+  color: color-mix(in srgb, var(--subtext-1) 85%, var(--overlay-1));
+}
+
+.slack-message-pre {
+  margin: 4px 0;
+  padding: 6px 9px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--surface-1) 82%, var(--overlay-0));
+  background: color-mix(in srgb, var(--surface-0) 78%, transparent);
+  color: color-mix(in srgb, var(--subtext-1) 94%, var(--text));
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.slack-message-pre code {
+  font: inherit;
+  color: inherit;
+}
+
+.slack-message-shared-list {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  max-width: 560px;
+  margin-top: 6px;
+}
+
+.slack-message-shared {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  margin: 0;
+  padding: 7px 8px;
+  border: 1px solid color-mix(in srgb, var(--surface-1) 82%, var(--overlay-0));
+  border-left: 3px solid color-mix(in srgb, var(--blue) 72%, var(--surface-1));
+  border-radius: 0 7px 7px 0;
+  background: color-mix(in srgb, var(--surface-0) 72%, transparent);
+}
+
+.slack-message-shared.is-private {
+  border-left-color: color-mix(in srgb, var(--mauve) 72%, var(--surface-1));
+}
+
+.slack-message-shared-header {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 7px;
+  align-items: center;
+  min-width: 0;
+}
+
+.slack-message-shared-avatar {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--surface-1);
+  color: var(--crust);
+  font-size: 8px;
+  font-weight: 850;
+}
+
+.slack-message-shared-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slack-message-shared-avatar.is-tone-0 { background: var(--green); }
+.slack-message-shared-avatar.is-tone-1 { background: var(--blue); }
+.slack-message-shared-avatar.is-tone-2 { background: var(--mauve); }
+.slack-message-shared-avatar.is-tone-3 { background: var(--peach); }
+.slack-message-shared-avatar.is-tone-4 { background: var(--teal); }
+.slack-message-shared-avatar.is-tone-5 { background: var(--flamingo); }
+
+.slack-message-shared-meta {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.slack-message-shared-identity {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.slack-message-shared-author {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slack-message-shared-time {
+  flex: 0 0 auto;
+  color: var(--overlay-2);
+  font-size: 8px;
+}
+
+.slack-message-shared-source {
+  width: fit-content;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--mauve);
+  font-size: 8px;
+  line-height: 1.2;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+a.slack-message-shared-source:hover,
+a.slack-message-shared-source:focus-visible {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.slack-message-shared-text {
+  min-width: 0;
+  margin-left: 31px;
+  color: var(--subtext-1);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 10.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.slack-message-shared-truncated,
+.slack-message-shared-list-truncated {
+  color: var(--yellow);
+  font-size: 8px;
+}
+
+.slack-message-shared-truncated {
+  margin-left: 31px;
+}
+
+.slack-message-shared-list-truncated {
+  padding: 1px 2px;
+}
+
+.slack-messages-peers .slack-message-shared-list {
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.slack-messages-peers .slack-message-shared {
+  gap: 4px;
+  padding: 6px;
+}
+
+.slack-messages-peers .slack-message-shared-header {
+  grid-template-columns: 21px minmax(0, 1fr);
+  gap: 6px;
+}
+
+.slack-messages-peers .slack-message-shared-avatar {
+  width: 21px;
+  height: 21px;
+  font-size: 7px;
+}
+
+.slack-messages-peers .slack-message-shared-author {
+  font-size: 9px;
+}
+
+.slack-messages-peers .slack-message-shared-time,
+.slack-messages-peers .slack-message-shared-source,
+.slack-messages-peers .slack-message-shared-truncated,
+.slack-messages-peers .slack-message-shared-list-truncated {
+  font-size: 7.5px;
+}
+
+.slack-messages-peers .slack-message-shared-text {
+  margin-left: 27px;
+  font-size: 9.5px;
+  line-height: 1.4;
+}
+
+.slack-messages-peers .slack-message-shared-truncated {
+  margin-left: 27px;
+}
+
+.slack-message-truncated {
+  margin-top: 4px;
+  color: var(--yellow);
+  font-size: 9px;
+}
+
+.slack-message-files {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  gap: 7px;
+  width: 100%;
+  max-width: 560px;
+  margin-top: 7px;
+}
+
+.slack-message-file {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--surface-1) 82%, var(--overlay-0));
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--surface-0) 72%, transparent);
+}
+
+.slack-message-file-preview {
+  display: grid;
+  width: 100%;
+  min-height: 72px;
+  max-height: 280px;
+  aspect-ratio: var(--slack-file-aspect-ratio, 16 / 10);
+  place-items: center;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--surface-1) 76%, transparent);
+  outline: none;
+  appearance: none;
+  background: color-mix(in srgb, var(--crust) 80%, var(--surface-0));
+  color: inherit;
+  cursor: zoom-in;
+  font: inherit;
+  text-decoration: none;
+}
+
+.slack-message-file-preview[hidden],
+.slack-message-file-preview-fallback[hidden] {
+  display: none;
+}
+
+.slack-message-file-preview:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+
+.slack-message-file-preview img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 280px;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.slack-message-file-preview-fallback {
+  display: grid;
+  width: 100%;
+  max-height: 280px;
+  aspect-ratio: var(--slack-file-aspect-ratio, 16 / 10);
+  min-height: 72px;
+  place-items: center;
+  border-bottom: 1px solid color-mix(in srgb, var(--surface-1) 76%, transparent);
+  background: color-mix(in srgb, var(--surface-0) 86%, var(--crust));
+  color: var(--overlay-2);
+  font-size: 9px;
+  text-align: center;
+}
+
+/* Light: --overlay-2 is 4.3:1 on this fill (dark: 4.8), --text-muted 4.6. */
+:root[data-theme="light"] .slack-message-file-preview-fallback {
+  color: var(--text-muted);
+}
+
+.slack-message-file.is-preview-unavailable {
+  border-color: color-mix(in srgb, var(--yellow) 34%, var(--surface-1));
+}
+
+.slack-message-file-card {
+  display: grid;
+  grid-template-columns: 31px minmax(0, 1fr) auto;
+  gap: 7px;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 7px;
+  outline: none;
+  color: var(--subtext-1);
+  text-decoration: none;
+}
+
+a.slack-message-file-card:hover,
+a.slack-message-file-card:focus-visible {
+  background: color-mix(in srgb, var(--blue) 9%, transparent);
+  color: var(--text);
+}
+
+a.slack-message-file-card:focus-visible {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 68%, transparent);
+}
+
+.slack-message-file-badge {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--blue) 35%, var(--surface-1));
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--blue) 9%, var(--surface-0));
+  color: var(--blue);
+  font-size: 7px;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+}
+
+.slack-message-file-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.slack-message-file-name {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 9.5px;
+  font-weight: 720;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slack-message-file-details {
+  overflow: hidden;
+  color: var(--overlay-2);
+  font-size: 8px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slack-message-file-outbound {
+  color: var(--overlay-1);
+  font-size: 10px;
+}
+
+.slack-message-file-snippet {
+  border-top: 1px solid color-mix(in srgb, var(--surface-1) 70%, transparent);
+  background: color-mix(in srgb, var(--crust) 76%, transparent);
+}
+
+.slack-message-file-snippet pre {
+  max-height: 112px;
+  margin: 0;
+  padding: 7px 8px;
+  overflow: auto;
+  color: var(--subtext-0);
+  font: 8.5px/1.45 "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.slack-message-file-snippet-truncated,
+.slack-message-files-truncated {
+  color: var(--yellow);
+  font-size: 8px;
+}
+
+.slack-message-file-snippet-truncated {
+  display: block;
+  padding: 0 8px 6px;
+}
+
+.slack-message-files-truncated {
+  grid-column: 1 / -1;
+  padding: 1px 2px;
+}
+
+.slack-messages-peers .slack-message-files {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.slack-messages-peers .slack-message-file-preview {
+  max-height: 170px;
+}
+
+.slack-messages-peers .slack-message-file-preview img {
+  max-height: 170px;
+}
+
+.slack-messages-peers .slack-message-file-preview-fallback {
+  max-height: 170px;
+}
+
+.slack-messages-peers .slack-message-file-card {
+  grid-template-columns: 27px minmax(0, 1fr) auto;
+  gap: 6px;
+  min-height: 38px;
+  padding: 5px 6px;
+}
+
+.slack-messages-peers .slack-message-file-badge {
+  width: 27px;
+  height: 27px;
+  font-size: 6.5px;
+}
+
+.slack-messages-peers .slack-message-file-name {
+  font-size: 8.5px;
+}
+
+.slack-messages-peers .slack-message-file-details,
+.slack-messages-peers .slack-message-file-snippet pre,
+.slack-messages-peers .slack-message-file-snippet-truncated {
+  font-size: 7.5px;
+}
+
+.slack-messages-peers .slack-message-file-snippet pre {
+  max-height: 78px;
+  padding: 6px;
+}
+
+.slack-message-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.slack-message-primary-actions {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 5px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.slack-message-reaction,
+.slack-message-reaction-add,
+.slack-message-reply,
+.slack-message-edit,
+.slack-message-edit-save,
+.slack-message-edit-cancel,
+.slack-message-pin,
+.slack-message-wake,
+.slack-message-open-slack {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 21px;
+  padding: 2px 7px;
+  border: 1px solid var(--surface-1);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--surface-0) 52%, transparent);
+  color: var(--subtext-0);
+  cursor: pointer;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 9px;
+}
+
+.slack-message-reaction:hover,
+.slack-message-reaction:focus-visible,
+.slack-message-reaction-add:hover,
+.slack-message-reply:hover,
+.slack-message-edit:hover,
+.slack-message-edit:focus-visible,
+.slack-message-edit-save:hover,
+.slack-message-edit-cancel:hover,
+.slack-message-pin:hover,
+.slack-message-pin:focus-visible,
+.slack-message-wake:hover,
+.slack-message-wake:focus-visible,
+.slack-message-open-slack:hover,
+.slack-message-open-slack:focus-visible,
+.slack-message-reaction.is-mine {
+  border-color: color-mix(in srgb, var(--blue) 62%, var(--surface-1));
+  color: var(--blue);
+}
+
+.slack-message-reaction-tooltip {
+  position: fixed;
+  z-index: 100;
+  max-width: min(360px, calc(100vw * var(--ui-scale-inv, 1) - 16px));
+  max-height: calc(100vh * var(--ui-scale-inv, 1) - 16px);
+  padding: 7px 9px;
+  border: 1px solid color-mix(in srgb, var(--surface-2) 72%, var(--surface-1));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--crust) 96%, var(--surface-0));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+}
+
+.slack-message-reaction-tooltip[hidden] {
+  display: none;
+}
+
+.slack-message-reaction-tooltip::before {
+  position: absolute;
+  right: 0;
+  bottom: -8px;
+  left: 0;
+  height: 8px;
+  content: "";
+}
+
+.slack-message-reaction-tooltip.is-below::before {
+  top: -8px;
+  bottom: auto;
+}
+
+.slack-message-reaction:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--blue) 82%, white);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px var(--crust);
+}
+
+.slack-message-reaction:disabled,
+.slack-message-reaction-add:disabled,
+.slack-message-reply:disabled,
+.slack-message-edit:disabled,
+.slack-message-edit-save:disabled,
+.slack-message-edit-cancel:disabled,
+.slack-message-wake:disabled,
+.slack-message-reaction.is-pending {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.slack-message-reply {
+  border-color: color-mix(in srgb, var(--blue) 48%, var(--surface-1));
+  color: var(--blue);
+}
+
+.slack-message-edit-form {
+  margin-top: 5px;
+}
+
+.slack-message-edit-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.slack-message-edit-controls span {
+  flex: 1 1 160px;
+  color: var(--overlay-2);
+  font-size: 9px;
+}
+
+.slack-message-edit-save {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.slack-message-edit-error {
+  margin-top: 5px;
+  color: var(--red);
+  font-size: 10px;
+}
+
+.slack-message-pin.is-pinned {
+  border-color: color-mix(in srgb, var(--peach) 62%, var(--surface-1));
+  color: var(--peach);
+}
+
+.slack-message-wake.is-wake {
+  border-color: color-mix(in srgb, var(--mauve) 62%, var(--surface-1));
+  color: var(--mauve);
+}
+
+.slack-message-open-slack {
+  border-color: color-mix(in srgb, var(--mauve) 48%, var(--surface-1));
+  color: var(--mauve);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.slack-message-thread-summary {
+  display: flex;
+  align-items: center;
+  min-height: 18px;
+  margin-top: 3px;
+}
+
+.slack-message-thread-open {
+  min-height: 17px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--mauve);
+  cursor: pointer;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 8.5px;
+  line-height: 1;
+}
+
+.slack-message-thread-open::before {
+  margin-right: 4px;
+  content: "↳";
+}
+
+.slack-message-thread-open:hover,
+.slack-message-thread-open:focus-visible {
+  outline: none;
+  background: color-mix(in srgb, var(--mauve) 10%, transparent);
+  color: color-mix(in srgb, var(--mauve) 82%, var(--text));
+}
+
+/* Follow toggle beside the "N replies" summary in channel history. */
+.slack-message-thread-follow {
+  min-height: 17px;
+  margin-left: 4px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--overlay-1);
+  cursor: pointer;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 8.5px;
+  line-height: 1;
+}
+
+.slack-message-thread-follow:hover,
+.slack-message-thread-follow:focus-visible,
+.slack-message-thread-follow.is-followed {
+  outline: none;
+  background: color-mix(in srgb, var(--sky) 12%, transparent);
+  color: var(--sky);
+}
+
+.slack-message-timeline-state,
+.slack-message-window-empty {
+  display: grid;
+  gap: 10px;
+  place-items: center;
+  min-height: 100%;
+  padding: 24px;
+  color: var(--overlay-2);
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.slack-message-timeline-state.is-error,
+.slack-message-timeline-state.is-error-inline {
+  color: var(--red);
+}
+
+.slack-message-timeline-state.is-error-inline {
+  min-height: 0;
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid color-mix(in srgb, var(--red) 35%, var(--surface-0));
+  border-radius: 5px;
+}
+
+.slack-message-state-button,
+.slack-message-load-older {
+  padding: 5px 10px;
+  border: 1px solid var(--surface-1);
+  border-radius: 5px;
+  background: var(--surface-0);
+  color: var(--blue);
+  cursor: pointer;
+  font-size: 9.5px;
+}
+
+.slack-message-load-older {
+  display: block;
+  margin: 0 auto 8px;
+}
+
+.slack-message-mutation {
+  grid-row: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 5px 9px;
+  border-bottom: 1px solid var(--surface-0);
+  background: color-mix(in srgb, var(--surface-0) 42%, var(--crust));
+  color: var(--subtext-1);
+  font-size: 9.5px;
+  line-height: 1.35;
+}
+
+.slack-message-mutation[hidden] {
+  display: none;
+}
+
+.slack-message-mutation > span:first-child {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.slack-message-mutation.is-pending { color: var(--blue); }
+.slack-message-mutation.is-success { color: var(--green); }
+.slack-message-mutation.is-failed { color: var(--red); }
+.slack-message-mutation.is-unknown { color: var(--yellow); }
+
+.slack-message-mutation-action {
+  flex: 0 0 auto;
+  padding: 3px 7px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: transparent;
+  color: currentColor;
+  cursor: pointer;
+  font-size: 9px;
+}
+
+.slack-message-mutation-dismiss {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: currentColor;
+  cursor: pointer;
+}
+
+.slack-message-composer {
+  grid-row: 4;
+  display: grid;
+  position: relative;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 7px;
+  padding: 8px;
+  min-height: 0;
+  border-top: 1px solid var(--surface-0);
+  background: color-mix(in srgb, var(--crust) 72%, var(--mantle));
+}
+
+.slack-message-composer-attachment {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 25px;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 36px;
+  padding: 3px 4px;
+  border: 1px solid color-mix(in srgb, var(--blue) 34%, var(--surface-1));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--blue) 7%, var(--surface-0));
+}
+
+.slack-message-composer-attachment[hidden] {
+  display: none;
+}
+
+.slack-message-attachment-visual {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--crust);
+}
+
+.slack-message-attachment-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slack-message-attachment-badge {
+  color: var(--blue);
+  font-size: 6.5px;
+  font-weight: 850;
+}
+
+.slack-message-attachment-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.slack-message-attachment-name,
+.slack-message-attachment-details {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slack-message-attachment-name {
+  color: var(--text);
+  font-size: 9.5px;
+  font-weight: 720;
+}
+
+.slack-message-attachment-details {
+  color: var(--overlay-2);
+  font-size: 8px;
+}
+
+.slack-message-attach,
+.slack-message-attachment-remove {
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--blue) 38%, var(--surface-1));
+  border-radius: 6px;
+  outline: none;
+  background: color-mix(in srgb, var(--blue) 8%, var(--surface-0));
+  color: var(--blue);
+  cursor: pointer;
+}
+
+.slack-message-attach {
+  width: 34px;
+  height: 34px;
+  font-size: 15px;
+}
+
+.slack-message-attachment-remove {
+  width: 25px;
+  height: 25px;
+  font-size: 13px;
+}
+
+.slack-message-attach:hover:not(:disabled),
+.slack-message-attach:focus-visible,
+.slack-message-attachment-remove:hover:not(:disabled),
+.slack-message-attachment-remove:focus-visible {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--blue) 35%, transparent);
+}
+
+.slack-message-attach[aria-disabled="true"] {
+  border-color: color-mix(in srgb, var(--yellow) 42%, var(--surface-1));
+  color: var(--yellow);
+}
+
+.slack-message-attach:disabled,
+.slack-message-attachment-remove:disabled {
+  cursor: wait;
+  opacity: 0.4;
+}
+
+.slack-mention-popup {
+  position: absolute;
+  z-index: 8;
+  right: 46px;
+  bottom: calc(100% + 5px);
+  left: 8px;
+  max-height: min(260px, 55vh);
+  overflow-y: auto;
+  padding: 4px;
+  border: 1px solid color-mix(in srgb, var(--pink) 56%, var(--surface-1));
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--mantle) 96%, var(--base));
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.48);
+  scrollbar-width: thin;
+}
+
+.slack-mention-popup[hidden] {
+  display: none;
+}
+
+.slack-mention-option {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  padding: 4px 7px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+}
+
+.slack-mention-option:hover,
+.slack-mention-option.is-selected {
+  background: color-mix(in srgb, var(--pink) 18%, var(--surface-0));
+}
+
+.slack-mention-option:focus-visible {
+  outline: 1px solid var(--pink);
+}
+
+.slack-mention-option-glyph {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--surface-1);
+  color: var(--crust);
+  font-size: 8px;
+  font-weight: 850;
+}
+
+.slack-mention-option-glyph.is-group { background: var(--mauve); }
+.slack-mention-option-glyph.is-builtin { background: var(--peach); }
+
+.slack-mention-option-glyph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slack-mention-option-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.slack-mention-option-label,
+.slack-mention-option-detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slack-mention-option-label {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 10.5px;
+  font-weight: 750;
+}
+
+.slack-mention-option-detail {
+  color: var(--subtext-0);
+  font-size: 8.5px;
+}
+
+.slack-message-composer-input {
+  position: relative;
+  min-width: 0;
+}
+
+.slack-message-composer textarea,
+.slack-message-edit-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 38px;
+  /* autosizeComposer() grows the box with the draft; this is the ceiling —
+     10 rows (10.5px x 1.45 line-height) plus the 9px padding and 1px border. */
+  max-height: 173px;
+  resize: none;
+  padding: 9px 10px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  outline: none;
+  background: color-mix(in srgb, var(--base) 82%, var(--crust));
+  /* Keep draft and edit text at the message body's tone, including when the
+     composer leaves insert mode. Focus is shown by the border, not brighter text. */
+  color: var(--subtext-1);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 10.5px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.slack-message-composer textarea {
+  padding-right: 46px;
+}
+
+.slack-message-composer textarea[readonly] {
+  cursor: text;
+}
+
+.slack-message-composer.is-active textarea,
+.slack-message-edit-form textarea:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--pink) 34%, transparent);
+}
+
+.slack-message-emoji {
+  position: absolute;
+  right: 12px;
+  bottom: 6px;
+  z-index: 1;
+  display: grid;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  outline: none;
+  background: color-mix(in srgb, var(--base) 88%, transparent);
+  color: var(--overlay-2);
+  cursor: pointer;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.slack-message-emoji:hover:not(:disabled),
+.slack-message-emoji:focus-visible,
+.slack-message-emoji[aria-expanded="true"] {
+  border-color: color-mix(in srgb, var(--pink) 52%, var(--surface-1));
+  background: color-mix(in srgb, var(--pink) 13%, var(--surface-0));
+  color: var(--pink);
+}
+
+.slack-message-emoji:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.slack-message-send {
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid color-mix(in srgb, var(--pink) 55%, var(--surface-1));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--pink) 16%, var(--surface-0));
+  color: var(--pink);
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.slack-message-send:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.slack-message-send[aria-disabled="true"]:not(:disabled) {
+  border-color: color-mix(in srgb, var(--yellow) 42%, var(--surface-1));
+  color: var(--yellow);
+}
+
+.slack-messages-peers .slack-message-composer {
+  gap: 5px;
+  padding: 6px;
+}
+
+.slack-messages-peers .slack-message-composer-attachment {
+  grid-template-columns: 26px minmax(0, 1fr) 23px;
+  gap: 5px;
+  min-height: 32px;
+  padding: 2px 3px;
+}
+
+.slack-messages-peers .slack-message-attachment-visual {
+  width: 26px;
+  height: 26px;
+}
+
+.slack-messages-peers .slack-message-attachment-name {
+  font-size: 8.5px;
+}
+
+.slack-messages-peers .slack-message-attachment-details {
+  font-size: 7.5px;
+}
+
+.slack-messages-peers .slack-message-attachment-remove {
+  width: 23px;
+  height: 23px;
+}
+
+.slack-messages-peers .slack-message-attach {
+  width: 30px;
+  height: 30px;
+}
+
+.slack-messages-peers .slack-message-composer textarea,
+.slack-messages-peers .slack-message-edit-form textarea {
+  min-height: 32px;
+  /* A stacked peer is at least 245px tall, so it stops at 8 rows (9.5px x 1.45
+     plus 7px padding and 1px border) and keeps a readable timeline above. */
+  max-height: 127px;
+  padding: 7px 8px;
+  font-size: 9.5px;
+}
+
+.slack-messages-peers .slack-message-composer textarea {
+  padding-right: 40px;
+}
+
+.slack-messages-peers .slack-message-emoji {
+  right: 10px;
+  bottom: 5px;
+  width: 22px;
+  height: 22px;
+  font-size: 13px;
+}
+
+.slack-messages-peers .slack-message-send {
+  width: 28px;
+  height: 30px;
+  overflow: hidden;
+  padding: 0;
+  color: transparent;
+  font-size: 0;
+}
+
+.slack-messages-peers .slack-message-send::after {
+  content: "↵";
+  color: var(--pink);
+  font-size: 13px;
+}
+
+.slack-messages-search-fields {
+  grid-template-columns: 1fr;
+}
+
+.slack-messages-search-result {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Message hits and the section headers that split them from destinations. */
+.slack-messages-search-section {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 12px 10px 6px;
+  color: var(--subtext-0);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.slack-messages-search-section:first-child {
+  padding-top: 4px;
+}
+
+.slack-messages-search-status {
+  overflow: hidden;
+  color: var(--overlay-1);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.slack-messages-search-retry {
+  border: 1px solid var(--surface-1);
+  border-radius: 4px;
+  background: var(--surface-0);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 11px;
+  padding: 1px 8px;
+}
+
+.slack-messages-search-hidden {
+  padding: 2px 10px 6px;
+  color: var(--overlay-1);
+  font-size: 12px;
+}
+
+.slack-messages-search-message,
+.slack-messages-search-more-messages {
+  min-height: 0;
+}
+
+.slack-messages-search-more-messages {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.slack-messages-search-excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--subtext-1);
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.slack-messages-search-excerpt mark {
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--yellow) 30%, transparent);
+  color: var(--text);
+}
+
+@media (max-width: 1180px) {
+  .slack-messages-view {
+    grid-template-columns: 276px 8px minmax(0, 1fr);
+  }
+
+  .slack-messages-window-layout {
+    grid-template-columns: minmax(380px, 1.65fr) 8px minmax(250px, 1fr);
+  }
+}
+.slack-search-view { position: fixed; inset: 56px 0 0; z-index: 65; display: flex; flex-direction: column; min-height: 0; padding: 25px 30px 0; background: var(--base); }
+.slack-search-view[hidden], .slack-search-view [hidden] { display: none !important; }
+.slack-search-view.is-verifying > :not(.slack-search-heading):not(#slackSearchNotice) { visibility: hidden; }
+.slack-search-view button, .slack-search-view input, .slack-search-view select { font: inherit; }
+.slack-search-view button { cursor: pointer; }
+.slack-search-view button:disabled { opacity: .5; cursor: default; }
+.slack-search-view :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.slack-search-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; gap: 20px; }
+.slack-search-heading h1 { font-size: 23px; font-weight: 600; letter-spacing: -.03em; margin: 0 0 7px; }
+.slack-search-heading p { margin: 0; font-size: 12px; color: var(--subtext-0); }
+.slack-search-heading-actions { display: flex; align-items: center; gap: 10px; }
+.slack-search-heading-actions span { font-size: 10px; color: var(--subtext-0); }
+.slack-search-heading-actions button, .slack-search-action { border: 1px solid var(--surface-0); border-radius: 5px; padding: 8px 11px; background: var(--mantle); color: var(--subtext-0); font-size: 11px !important; text-decoration: none; }
+.slack-search-action.is-primary { background: color-mix(in srgb,var(--blue) 10%,var(--mantle)); color: var(--blue); border-color: color-mix(in srgb,var(--blue) 40%,var(--surface-0)); }
+.slack-search-query { display: flex; align-items: center; border: 1px solid var(--surface-2); border-radius: 8px; padding: 7px; gap: 8px; background: color-mix(in srgb,var(--blue) 3%,var(--base)); }
+.slack-search-query input { flex: 1; min-width: 0; padding: 9px 10px; background: none; border: 0; color: var(--text); font-size: 14px; }
+.slack-search-query button { background: var(--blue); color: var(--crust); border: 0; padding: 11px 18px; border-radius: 5px; font-size: 12px; font-weight: 600; }
+.slack-search-query #slackSearchCancel { background: var(--surface-0); color: var(--text); }
+.slack-search-filters { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0 18px; }
+.slack-search-filter-fields, .slack-search-custom-dates { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.slack-search-filters label { display: flex; align-items: center; gap: 6px; border: 1px solid var(--surface-0); background: var(--mantle); color: var(--overlay-1); border-radius: 5px; padding: 6px 8px; font-size: 10px; }
+.slack-search-filters input, .slack-search-filters select { border: 0; background: none; color: var(--text); font-size: 11px; width: 130px; min-width: 0; }
+.slack-search-filters select { width: 110px; }
+.slack-search-filters input[type=date] { width: 115px; }
+.slack-search-filters button { background: none; border: 0; color: var(--blue); font-size: 10px; padding: 5px; }
+#slackSearchCoverage { font-size: 10px; color: var(--subtext-0); line-height: 1.5; }
+.slack-search-setup { flex: 0 0 auto; margin: -6px 0 14px; color: var(--subtext-0); font-size: 11px; line-height: 1.6; }
+.slack-search-setup summary { cursor: pointer; color: var(--blue); }
+.slack-search-setup p { margin: 7px 0 0; max-width: 900px; overflow-wrap: anywhere; }
+.slack-search-notice { border: 1px solid color-mix(in srgb,var(--peach) 40%,var(--surface-0)); color: var(--peach); background: color-mix(in srgb,var(--peach) 5%,var(--base)); padding: 10px 13px; border-radius: 6px; font-size: 12px; line-height: 1.6; margin-bottom: 14px; }
+.slack-search-content { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0,60%) minmax(0,40%); border: 1px solid var(--surface-0); border-radius: 8px; overflow: hidden; }
+.slack-search-main { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--surface-0); background: var(--mantle); }
+.slack-search-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; padding: 0 22px; border-bottom: 1px solid var(--surface-0); }
+.slack-search-tabs { display: flex; align-items: stretch; height: 50px; gap: 23px; }
+.slack-search-tabs button { color: var(--overlay-1); font-size: 12px; background: none; border: 0; border-bottom: 2px solid transparent; padding: 0; }
+.slack-search-tabs button[aria-selected=true] { color: var(--blue); border-bottom-color: var(--blue); }
+#slackSearchCount { font-size: 10px; background: var(--surface-0); padding: 1px 5px; border-radius: 3px; margin-left: 5px; }
+#slackSearchProgress { font-size: 10px; color: var(--subtext-0); }
+.slack-search-answer { flex: 1; min-height: 0; overflow: auto; padding: 25px 27px; color: var(--subtext-0); font-size: 13px; line-height: 1.8; }
+.slack-search-answer h2 { color: var(--text); font-size: 19px; line-height: 1.5; font-weight: 550; margin: 0 0 15px; }
+.slack-search-answer-label { color: var(--teal); font-size: 11px; margin-bottom: 20px; }
+.slack-search-answer-paragraph { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 17px; }
+.slack-search-source-button { border: 1px solid var(--surface-0); border-radius: 4px; background: var(--mantle); padding: 5px 8px; color: var(--subtext-0); font-size: 11px !important; }
+.slack-search-source-button[aria-pressed=true] { color: var(--blue); border-color: var(--blue); background: color-mix(in srgb,var(--blue) 8%,var(--base)); }
+.slack-search-citation { padding: 1px 4px; color: var(--blue); font-size: 10px !important; }
+.slack-search-followup { border-top: 1px solid var(--surface-0); padding: 15px 22px 12px; }
+.slack-search-followup > label { display: block; color: var(--subtext-0); font-size: 10px; margin-bottom: 9px; }
+.slack-search-followup > div { display: flex; gap: 8px; border: 1px solid var(--surface-1); border-radius: 6px; padding: 6px; background: var(--base); }
+.slack-search-followup input { flex: 1; min-width: 0; border: 0; background: none; color: var(--text); font-size: 12px; padding: 5px; }
+.slack-search-followup button { border: 0; background: color-mix(in srgb,var(--blue) 15%,var(--base)); border-radius: 4px; color: var(--blue); width: 30px; font-size: 18px; }
+.slack-search-followup small { display: block; margin-top: 7px; font-size: 9px; color: var(--overlay-1); }
+.slack-search-message-panel { flex: 1; min-height: 0; overflow: auto; padding-bottom: 13px; }
+.slack-search-message-panel > header { display: flex; justify-content: space-between; padding: 15px 20px; font-size: 11px; color: var(--subtext-0); }
+#slackSearchResults { padding: 0 12px; }
+.slack-search-result { display: block; text-align: left; width: 100%; background: none; border: 1px solid transparent; border-radius: 6px; padding: 14px; margin-bottom: 5px; color: var(--subtext-0); font-size: 12px !important; }
+.slack-search-result[aria-pressed=true] { background: color-mix(in srgb,var(--blue) 7%,var(--mantle)); border-color: color-mix(in srgb,var(--blue) 40%,var(--surface-0)); }
+.slack-search-result-meta { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 11px; color: var(--blue); font-size: 11px; }
+.slack-search-result-meta time { color: var(--overlay-1); font-size: 10px; }
+.slack-search-result p { margin: 7px 0 0; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+#slackSearchMore { margin-left: 25px; }
+.slack-search-context { display: flex; flex-direction: column; min-height: 0; background: var(--base); }
+.slack-search-source-nav { padding: 16px 18px 13px; background: var(--mantle); border-bottom: 1px solid var(--surface-0); font-size: 11px; color: var(--subtext-0); }
+.slack-search-source-buttons { display: flex; gap: 6px; margin-top: 11px; overflow: auto; }
+.slack-search-context-header { padding: 16px 18px; border-bottom: 1px solid var(--surface-0); }
+.slack-search-context-header h3 { margin: 0 0 7px; font-size: 12px; font-weight: 550; }
+.slack-search-subtle { color: var(--overlay-1); font-size: 10px; }
+.slack-search-context-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
+.slack-search-context-scroll { flex: 1; min-height: 0; overflow: auto; padding: 15px 13px; }
+.slack-search-context-message { padding: 12px; border: 1px solid transparent; border-radius: 6px; margin-bottom: 9px; }
+.slack-search-context-message.is-match { border-color: color-mix(in srgb,var(--blue) 45%,var(--surface-0)); background: color-mix(in srgb,var(--blue) 5%,var(--base)); }
+.slack-search-match-label { color: var(--blue); font-size: 9px; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 8px; }
+.slack-search-message-meta { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; font-size: 11px; }
+.slack-search-message-meta time { color: var(--overlay-1); font-size: 9px; }
+.slack-search-message-text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.8; font-size: 12px; color: var(--subtext-0); margin: 7px 0 0; }
+.slack-search-context-footer { border-top: 1px solid var(--surface-0); padding: 12px 17px; font-size: 9px; color: var(--overlay-1); }
+.slack-search-placeholder { color: var(--overlay-1); font-size: 12px; line-height: 1.8; padding: 45px 24px; text-align: center; }
+.slack-search-footer { display: flex; justify-content: space-between; gap: 15px; font-size: 9px; color: var(--overlay-1); padding: 12px 0 14px; }
+.slack-search-history { position: absolute; right: 30px; top: 69px; z-index: 2; width: 390px; max-height: calc(100% - 95px); overflow: auto; border: 1px solid var(--surface-2); border-radius: 8px; background: var(--base); box-shadow: 0 12px 40px #0006; }
+.slack-search-history-header { display: flex; align-items: center; justify-content: space-between; padding: 15px; font-size: 12px; }
+.slack-search-history-clear { border: 0; background: none; color: var(--subtext-0); font-size: 10px !important; }
+.slack-search-history-group { text-transform: uppercase; letter-spacing: .08em; color: var(--overlay-1); padding: 8px 15px; font-size: 9px; }
+.slack-search-history-row { display: flex; align-items: center; margin: 0 7px 5px; border-radius: 5px; }
+.slack-search-history-row:hover { background: var(--surface-0); }
+.slack-search-history-question { flex: 1; border: 0; background: none; color: var(--text); font-size: 12px !important; line-height: 1.6; padding: 11px 9px; text-align: left; overflow-wrap: anywhere; }
+.slack-search-history-question small { display: block; font-size: 9px; color: var(--overlay-1); margin-top: 5px; }
+.slack-search-history-delete { border: 0; background: none; color: var(--overlay-1); padding: 8px 12px; font-size: 18px !important; }
+.slack-search-history-note, .slack-search-history-empty { padding: 13px 15px; color: var(--overlay-1); line-height: 1.7; font-size: 10px; }
+.slack-search-history-note { border-top: 1px solid var(--surface-0); }
+@media(max-width:1100px) { .slack-search-view { padding: 20px 20px 0; } .slack-search-heading-actions > span { display: none; } .slack-search-filters { flex-wrap: wrap; } .slack-search-filter-fields { gap: 5px; } .slack-search-filters input { width: 110px; } .slack-search-heading p { max-width: 430px; line-height: 1.6; } .slack-search-answer { padding: 22px; } }
+
+.slack-search-prior { margin-bottom: 12px; padding: 10px 13px; background: var(--mantle); border: 1px solid var(--surface-0); border-radius: 5px; color: var(--subtext-0); font-size: 11px; max-height: 125px; overflow: auto; }
+.slack-search-prior strong { font-weight: 500; color: var(--text); }
+.slack-search-prior ol { padding-left: 19px; margin: 7px 0 0; }
+.slack-search-prior li { line-height: 1.6; overflow-wrap: anywhere; }
+@media(max-width:900px) {
+  body.slack-search-open { min-width: 0; }
+  .slack-search-view { overflow-y: auto; }
+  .slack-search-heading { flex-wrap: wrap; gap: 12px; }
+  .slack-search-content { flex: 0 0 auto; display: flex; flex-direction: column; min-height: 750px; }
+  .slack-search-main { flex: none; height: 400px; border-right: 0; border-bottom: 1px solid var(--surface-0); }
+  .slack-search-context { flex: none; height: 360px; }
+  .slack-search-history { max-width: calc(100% - 40px); position: fixed; top: 120px; max-height: calc(100vh - 145px); right: 20px; }
+  .slack-search-filters { align-items: flex-start; }
+  .slack-search-footer { flex-shrink: 0; }
+}

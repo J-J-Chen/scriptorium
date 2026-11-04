@@ -1,0 +1,78 @@
+{
+  "agent": {
+    "sha256": "2c5f679f4a20b7c467a5e6c15ac07d731f498f7a248cb85274d403e2bf4811fd",
+    "mode": 493
+  },
+  "agent-session": {
+    "sha256": "94480b92c5885d34ca9fe8925ccebfbb1dd344c4b4754e92856ea5d50d3e6e4b",
+    "mode": 493
+  },
+  "agent-signal": {
+    "sha256": "5db3ac32d3075a18a91ea076ff811413b8d07e52f72d9bf27fd7a3ab8e9b97c3",
+    "mode": 493
+  },
+  "agent-stop": {
+    "sha256": "c9ff42e0551ad4293fec1724d234b39b2fd816f4302aae38ff596ea0eb3697bb",
+    "mode": 493
+  },
+  "claude": {
+    "sha256": "e33ec0e22343ef953bda3c28b31c0eeea14c035d6711e7683c36bda54a67b86b",
+    "mode": 493
+  },
+  "claude-hooks.json": {
+    "sha256": "2276ab0e28bdd38ca714f87750b66f7c99bd571c31f3bec7dff4fc1fa280bed8",
+    "mode": 420
+  },
+  "claude-notification": {
+    "sha256": "f56d8ab89e3df7361cbd53d339f964ce0925c34d7f50417841cb66c89054aaa0",
+    "mode": 493
+  },
+  "claude-session-event": {
+    "sha256": "e47d4b2664b03465bfe14b43ee218ea1b37250750c8ebfeac07997fac89fe0ce",
+    "mode": 493
+  },
+  "claude-stop-fence.cjs": {
+    "sha256": "179c989aaa3bfb818326d1d74fabe3d185120762229c32543bb2442b8e4a3a11",
+    "mode": 493
+  },
+  "codex": {
+    "sha256": "9807ec1bc5d8a4c79e3fbfe06185fc975b1a0a2f4361bcd62454c1b69836fd9a",
+    "mode": 493
+  },
+  "codex-stop": {
+    "sha256": "fa50c7aa4f712e34399d1abf21a5199f41af873e79e15766d9b598340295d1f3",
+    "mode": 493
+  },
+  "cursor-agent": {
+    "sha256": "2c5f679f4a20b7c467a5e6c15ac07d731f498f7a248cb85274d403e2bf4811fd",
+    "mode": 493
+  },
+  "cursor-plugin/.cursor-plugin/plugin.json": {
+    "sha256": "d723a48aa367b00360971defd38023aab0430013211f1e9ed1d15425d83360cd",
+    "mode": 420
+  },
+  "cursor-plugin/hooks/hooks.json": {
+    "sha256": "1e7221fe9482762522745b2fb704b5521e91059a9c23d75bb6a24eca7579ce4c",
+    "mode": 420
+  },
+  "rv-cursor-stop": {
+    "sha256": "e849a33beae99b736cb02eb9486c57520d9b34b315907225675f877c2ede2e83",
+    "mode": 493
+  },
+  "rv-cursor-submit": {
+    "sha256": "34dfaee6f052367d0fc31f8985c89c61ea39d311e1f9df6625f973ab41f5414a",
+    "mode": 493
+  },
+  "rv-signal-post": {
+    "sha256": "cccb6854831f6aa010a45f7e62a1405468a6843608d5e9e8234c9eae5c5efa82",
+    "mode": 493
+  },
+  "zdotdir/.zshenv": {
+    "sha256": "7dfcde9fcef502f156df83d25fdc03ad9cd394b56501a35a9202c3dcfb971c4e",
+    "mode": 420
+  },
+  "zdotdir/.zshrc": {
+    "sha256": "a70438752ce92a347a900b4517c36fa828e61306d47fea8b7f5a418cafa441bc",
+    "mode": 420
+  }
+}

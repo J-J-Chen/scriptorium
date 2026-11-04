@@ -1,0 +1,48 @@
+/* plugins/wechat/styles.css — the WeChat unread chip's styles (phase 3
+   increment 3.7; public/styles.css until then). The loader links it only while
+   the plugin is on. The chip frame (.chip, the count pill) stays
+   in core. */
+
+/* Same frame, lavender (Slack owns green, WhatsApp is teal). Count only, no
+   dropdown: a click opens WeChat. Hidden at 0 and while WeChat is closed; its
+   one "!" state (red, can't read) is the is-error rules below, which the
+   WhatsApp chip's copy in plugins/whatsapp/styles.css matches (that chip also
+   hides while WhatsApp is closed). */
+.wechat-widget {
+  border-color: color-mix(in srgb, var(--lavender) 50%, var(--surface-1));
+}
+
+.wechat-toggle {
+  color: var(--lavender);
+}
+
+.wechat-toggle:hover {
+  background: color-mix(in srgb, var(--lavender) 18%, transparent);
+}
+
+.wechat-widget .chip-count {
+  background: var(--lavender);
+}
+
+.wechat-status {
+  display: none;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.wechat-widget.is-error {
+  border-color: color-mix(in srgb, var(--red) 50%, var(--surface-1));
+}
+
+.wechat-widget.is-error :is(.chip-count, .wechat-status) {
+  display: inline-block;
+}
+
+.wechat-widget.is-error .chip-count {
+  background: var(--red);
+}
+
+.wechat-widget.is-error .wechat-status {
+  color: var(--red);
+}

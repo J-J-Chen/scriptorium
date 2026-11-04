@@ -1,0 +1,15 @@
+{
+  "agent": "claude",
+  "version": "2.1.288",
+  "scenario": "background-task",
+  "recorded": null,
+  "synthetic": true,
+  "source": "probe-ai-activity.mjs: the 2026-10-13 ci tall pane (parked workflow row 50 rows above the box, its workflow row), the background-agents row",
+  "timeline": [
+    {"event": 0, "state": "busy", "footer": "busy"},
+    {"event": 1, "state": "busy"},
+    {"event": 2, "state": "busy", "footer": "background"},
+    {"event": 3, "state": "busy"},
+    {"event": 4, "state": "finished"}
+  ]
+}

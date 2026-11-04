@@ -1,0 +1,30 @@
+{
+  "why": "The shell modules a plugin's client (plugins/<id>/client/**) still imports by absolute URL beyond rule (j)'s own allowance (its dir, /js/core/**, /js/widgets/{frame,chip}.js, shared/**): the coupling the legacy trees kept when 4.28b moved them out of public/js, and what the manifests' client.legacyModules allowed before 4.28b deleted the field. probe-fe-layering rule (j) and probe-plugin-layering (b) allow exactly these, each must still be imported, and a plugin's list may only shrink against the merge-base: a later increment routes each through the FE plugin host.",
+  "plugins": {
+    "google": [
+      "/js/notifications/dnd.js",
+      "/js/notifications/toasts.js"
+    ],
+    "linear": [
+      "/js/notifications/dnd.js",
+      "/js/slack-emoji-picker.js",
+      "/js/wake.js",
+      "/js/workspace.js"
+    ],
+    "pr-reviews": [
+      "/js/notifications/dnd.js",
+      "/js/notifications/toasts.js",
+      "/js/notifications/transport.js",
+      "/js/uiscale.js"
+    ],
+    "requests": [
+      "/js/notifications/toasts.js",
+      "/js/uiscale.js"
+    ],
+    "slack": [
+      "/js/notifications/dnd.js",
+      "/js/slack-emoji-picker.js",
+      "/js/slack-message-text.js"
+    ]
+  }
+}

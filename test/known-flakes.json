@@ -1,0 +1,100 @@
+[
+  {
+    "probe": "fe-smoke",
+    "check": "Linear and Slack DND keep only counts proactive while deliberate cards and unrelated toasts survive",
+    "since": "2026-10-06",
+    "issue": "pending",
+    "note": "Seen only under parallel load (a 6x stress run, 2026-10-06). Its toast checks read state after a fixed in-page sleep(250) racing toasts.js's 180 ms removal timer; 5.3 added a condition wait after each sleep. Delist after a green parallel stress run."
+  },
+  {
+    "probe": "fe-smoke",
+    "check": "Gmail and Calendar DND keep count-only widgets and silence reminders without replay",
+    "since": "2026-10-06",
+    "issue": "pending",
+    "note": "Same 6x stress run and the same fixed sleep(250) before its toast check; 5.3 added the same condition wait. Delist after a green parallel stress run."
+  },
+  {
+    "probe": "fe-smoke",
+    "check": "Linear inbox history surface",
+    "since": "2026-10-06",
+    "issue": "pending",
+    "note": "A catch-all name: a throw in any of the inbox-history block's steps records it, so a new intermittent failure there would also read as this flake (a steady one still fails its retry). Seen only under parallel load (2026-10-06 stress run)."
+  },
+  {
+    "probe": "fe-smoke",
+    "check": "Plan '/' opens Plan search, not workspace search",
+    "since": "2026-10-06",
+    "issue": "pending",
+    "note": "A catch-all name: a throw in any step of the Plan block (ticket popups through search and 'z') records it, so a new intermittent failure there would also read as this flake (a steady one still fails its retry). Seen only under parallel load (2026-10-06 stress run)."
+  },
+  {
+    "probe": "signal-spool",
+    "check": "failed pending finalization keeps its durable confirmation marker",
+    "since": "2026-10-30",
+    "issue": "pending",
+    "note": "A fixture race, not a short sleep: the pending marker is read right after the Stop and fail-saves is armed only after it, so a completion that lands first leaves nothing pending. The two checks after it fail with it."
+  },
+  {
+    "probe": "signal-spool",
+    "check": "pending confirmation retries task persistence and completes exactly once",
+    "since": "2026-10-30",
+    "issue": "pending",
+    "note": "Fails with the check above (it compares against the same pending marker)."
+  },
+  {
+    "probe": "signal-spool",
+    "check": "retried pending completion remains durable after restart",
+    "since": "2026-10-30",
+    "issue": "pending",
+    "note": "Fails with the two checks above (the same pending marker, after a restart)."
+  },
+  {
+    "probe": "signal-spool",
+    "check": "live waiting then running WALs preserve order and clear the prompt",
+    "since": "2026-10-27",
+    "issue": "pending",
+    "note": "Load-flaky on main since 2026-10-27 (a different 4-9 of the probe's WAL and restart checks each run under parallel load; the program's known-red list); passes alone."
+  },
+  {
+    "probe": "signal-spool",
+    "check": "a later direct running hook supersedes an older retryable waiting WAL",
+    "since": "2026-10-27",
+    "issue": "pending",
+    "note": "Load-flaky on main since 2026-10-27 (a different 4-9 of the probe's WAL and restart checks each run under parallel load; the program's known-red list); passes alone."
+  },
+  {
+    "probe": "signal-spool",
+    "check": "running retry durably archives its full WAL identity before ACK",
+    "since": "2026-10-27",
+    "issue": "pending",
+    "note": "Load-flaky on main since 2026-10-27 (a different 4-9 of the probe's WAL and restart checks each run under parallel load; the program's known-red list); passes alone."
+  },
+  {
+    "probe": "signal-spool",
+    "check": "bounded live WAL retry prunes overflow instead of starving the newest record",
+    "since": "2026-10-27",
+    "issue": "pending",
+    "note": "Load-flaky on main since 2026-10-27 (a different 4-9 of the probe's WAL and restart checks each run under parallel load; the program's known-red list); passes alone."
+  },
+  {
+    "probe": "signal-spool",
+    "check": "exactly four loops recovered",
+    "since": "2026-10-27",
+    "issue": "pending",
+    "note": "Load-flaky on main since 2026-10-27 (a different 4-9 of the probe's WAL and restart checks each run under parallel load; the program's known-red list); passes alone."
+  },
+  {
+    "probe": "signal-spool",
+    "check": "second restart keeps exactly four loops (no resurrection)",
+    "since": "2026-10-27",
+    "issue": "pending",
+    "note": "Load-flaky on main since 2026-10-27 (a different 4-9 of the probe's WAL and restart checks each run under parallel load; the program's known-red list); passes alone."
+  },
+  {
+    "probe": "notif-slack-window-retention",
+    "check": "a recoverable exact-target history failure does not retract its existing card",
+    "since": "2026-10-27",
+    "issue": "pending",
+    "note": "A timing flake under load (an A/B on 2026-10-27: main 9/10 at load 4): the mock's Socket ACK can land while the server's socket recycles."
+  }
+]

@@ -1,0 +1,112 @@
+# Slack app manifest for the Scriptorium notifications and message features.
+#
+# Import it at https://api.slack.com/apps -> "Create New App" -> "From a manifest"
+# (pick your workspace, paste this file). Then:
+#
+#   1. OAuth & Permissions -> "Install to Workspace", copy the "User OAuth Token"
+#      (starts with xoxp-). Paste it into the Slack widget's Connect field.
+#      If this app was already installed, reinstall it after importing this
+#      manifest so Slack grants the message, reaction, custom emoji, new-DM and
+#      search scopes below, including `files:read` for private image previews
+#      and `files:write` for file uploads.
+#
+#   2. (Optional, for REAL-TIME notifications instead of ~1-2 min polling)
+#      Basic Information -> "App-Level Tokens" -> "Generate Token and Scopes":
+#      add the `connections:write` scope, generate it, and copy the token
+#      (starts with xapp-). Paste it into the widget's second Connect field.
+#      This manifest already enables Socket Mode + the user message events, so
+#      the server opens an outbound WebSocket to Slack (no public URL needed) and
+#      hears about your DMs/mentions the instant they arrive.
+#
+# These are USER-token scopes — the widget reads your own unread state, so it
+# authenticates as you, not as a bot. The message.* events below are likewise
+# delivered from YOUR perspective (only conversations you can see).
+#
+# Scope -> what the widget uses it for:
+#   chat:write        chat.postMessage      (send messages and thread replies)
+#   users:read        users.info          (resolve DM sender names)
+#   usergroups:read   usergroups.list      (resolve @team/user-group mentions)
+#   emoji:read        emoji.list            (resolve workspace custom emoji)
+#   files:read        files.info + authenticated private thumbnails
+#   files:write       files.getUploadURLExternal + files.completeUploadExternal
+#   channels:read     users.conversations + conversations.info  (public channels)
+#   channels:write    conversations.mark                         (public-channel reads)
+#   groups:read       users.conversations + conversations.info  (private channels)
+#   groups:write      conversations.mark                         (private-channel reads)
+#   im:read           users.conversations + conversations.info  (direct messages)
+#   im:write          conversations.open    (start or resume direct messages)
+#   mpim:read         users.conversations + conversations.info  (group DMs)
+#   mpim:write        conversations.open    (start or resume group DMs)
+#   channels:history  conversations.history  (count @-mentions, public channels)
+#   groups:history    conversations.history  (private channels)
+#   im:history        conversations.history  (direct messages)
+#   mpim:history      conversations.history  (group DMs)
+#   reactions:read    reaction information returned with messages
+#   reactions:write   reactions.add + reactions.remove
+#   search:read.public   assistant.search.context  (Ask Slack and the Messages
+#                        "/" message search; required for any search)
+#   search:read.private  assistant.search.context  (private channels)
+#   search:read.im       assistant.search.context  (DMs)
+#   search:read.mpim     assistant.search.context  (group DMs)
+#
+# Ask Slack's "Get answer" also reads through Slack's MCP server
+# (mcp.slack.com) with the same user token. This manifest does not turn it on:
+# in the app's settings, enable Agents -> Slack Model Context Protocol (MCP)
+# Server. Search works without it; Get answer does not. DM and private-channel
+# search also need Slack's in-client consent.
+#
+# The widget reconstructs unread state from these modern methods: it lists your
+# conversations, reads each one's last_read vs. latest message to find unreads,
+# and scans the unread slice to count @-mentions. (Slack's old one-shot digest,
+# users.counts, needs the legacy "client" scope that modern apps can't request,
+# so it is not used.) Socket Mode just provides the "something changed" signal
+# that triggers a refresh; the reconstruction still runs over the scopes above.
+
+display_information:
+  name: Scriptorium Notifications
+  description: Unread channel and DM counts for the local Scriptorium.
+  background_color: "#2c2d30"
+
+oauth_config:
+  scopes:
+    user:
+      - chat:write
+      - users:read
+      - usergroups:read
+      - emoji:read
+      - files:read
+      - files:write
+      - channels:read
+      - channels:write
+      - groups:read
+      - groups:write
+      - im:read
+      - im:write
+      - mpim:read
+      - mpim:write
+      - channels:history
+      - groups:history
+      - im:history
+      - mpim:history
+      - reactions:read
+      - reactions:write
+      - search:read.public
+      - search:read.private
+      - search:read.im
+      - search:read.mpim
+
+settings:
+  # Real-time delivery. These are USER events — Slack delivers them from the
+  # installing user's perspective, gated by the *:history scopes above. No bot
+  # events and no request URL are needed because Socket Mode is on.
+  event_subscriptions:
+    user_events:
+      - message.channels
+      - message.groups
+      - message.im
+      - message.mpim
+      - reaction_added
+      - reaction_removed
+  org_deploy_enabled: false
+  socket_mode_enabled: true
+  token_rotation_enabled: false

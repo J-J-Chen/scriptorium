@@ -1,0 +1,86 @@
+/* plugins/usage/styles.css — the usage bar's providers, rows and accents
+   (phase 4 increment 4.32; public/styles.css until then). The loader links it
+   only while the plugin is on, after the shell's public/css/*.css; #usageBar
+   is index.html's, hidden until this plugin's client fills it. */
+
+.usage-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.usage-prov {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 3px 7px;
+  border: 1px solid var(--surface-1);
+  border-radius: 7px;
+  background: var(--surface-0);
+  line-height: 1.2;
+}
+
+.usage-lines {
+  display: flex;
+  flex-direction: column;
+}
+
+.usage-line {
+  display: grid;
+  grid-template-columns: 16px 30px minmax(20px, 1fr);
+  align-items: baseline;
+  column-gap: 6px;
+  width: 100%;
+  font-size: 10px;
+}
+
+.usage-win {
+  color: var(--subtext-0);
+}
+
+.usage-pct {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.usage-reset {
+  min-width: 20px;
+  color: var(--subtext-0);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.usage-cols {
+  display: flex;
+  gap: 10px;
+}
+
+.usage-cost .usage-line {
+  grid-template-columns: 18px minmax(28px, 1fr);
+  min-width: 52px;
+}
+
+.usage-codex {
+  border-color: color-mix(in srgb, var(--green) 50%, var(--surface-1));
+}
+
+.usage-codex .usage-pct {
+  color: var(--green);
+}
+
+.usage-claude {
+  border-color: color-mix(in srgb, var(--peach) 50%, var(--surface-1));
+}
+
+.usage-claude .usage-pct {
+  color: var(--peach);
+}
+
+.usage-cursor {
+  border-color: color-mix(in srgb, var(--blue) 50%, var(--surface-1));
+}
+
+.usage-cursor .usage-pct {
+  color: var(--blue);
+}

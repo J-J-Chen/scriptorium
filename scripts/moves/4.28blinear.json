@@ -1,0 +1,41 @@
+{
+  "increment": "4.28blinear",
+  "moves": [
+    {
+      "from": "public/js/linear-client.js",
+      "to": "plugins/linear/client/legacy/linear-client.js"
+    },
+    {
+      "from": "public/js/linear-inbox.js",
+      "to": "plugins/linear/client/legacy/linear-inbox.js"
+    },
+    {
+      "from": "public/js/linear-issue-compose.js",
+      "to": "plugins/linear/client/legacy/linear-issue-compose.js"
+    },
+    {
+      "from": "public/js/linear-issue-reactions.js",
+      "to": "plugins/linear/client/legacy/linear-issue-reactions.js"
+    },
+    {
+      "from": "public/js/linear-issue-view.js",
+      "to": "plugins/linear/client/legacy/linear-issue-view.js"
+    },
+    {
+      "from": "public/js/linear-plan.js",
+      "to": "plugins/linear/client/legacy/linear-plan.js"
+    },
+    {
+      "from": "public/js/widgets/linear.js",
+      "to": "plugins/linear/client/legacy/widgets/linear.js"
+    },
+    {
+      "from": "public/js/workspace-config-fields.js",
+      "to": "plugins/linear/client/legacy/workspace-config-fields.js"
+    },
+    {
+      "from": "scripts/probe-linear-inbox.mjs",
+      "to": "plugins/linear/probes/probe-linear-inbox.mjs"
+    }
+  ]
+}

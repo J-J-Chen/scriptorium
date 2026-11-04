@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "command": "\"/private/tmp/rv-viewer-bin-fixture/bin/agent-session\" cursor-session-start",
+        "timeout": 5
+      }
+    ],
+    "stop": [
+      {
+        "command": "\"/private/tmp/rv-viewer-bin-fixture/bin/rv-cursor-stop\"",
+        "timeout": 5
+      }
+    ],
+    "beforeSubmitPrompt": [
+      {
+        "command": "\"/private/tmp/rv-viewer-bin-fixture/bin/rv-cursor-submit\"",
+        "timeout": 5
+      }
+    ]
+  }
+}

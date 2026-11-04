@@ -1,0 +1,237 @@
+/* ---- Feature / bug requests ------------------------------------------- */
+
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 16px;
+  gap: 10px;
+}
+
+/* The plugins' chip slot (#topBarChips, plugin-loader.js): no box of its own,
+   so its chips are flex items of .top-bar-right like the hand-written ones and
+   an empty slot adds no gap. A `.top-bar-right > …` selector does not reach
+   into it. */
+.top-bar-chips {
+  display: contents;
+}
+
+/* The dev-instance pill (#instanceBadge, core/instance-badge.js): the chips'
+   box (border, radius, surface, height) in yellow, so a dev or isolated server
+   never passes for the primary. Text only; the title says why. */
+.instance-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid color-mix(in srgb, var(--yellow) 50%, var(--surface-1));
+  border-radius: 9px;
+  background: var(--surface-0);
+  color: var(--yellow);
+  cursor: default;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* --- UI scale (per-display zoom) widget ------------------------------------ */
+.ui-scale-widget {
+  border-color: var(--surface-1);
+}
+
+/* Hidden by request: auto-scaling still runs, the manual control is parked.
+   Compound selector outranks .chip's display below; delete this rule to bring
+   the chip back. */
+.chip.ui-scale-widget {
+  display: none;
+}
+
+.ui-scale-toggle {
+  color: var(--subtext-0);
+}
+
+.ui-scale-toggle:hover,
+.ui-scale-widget.open .ui-scale-toggle {
+  background: color-mix(in srgb, var(--subtext-0) 16%, transparent);
+}
+
+.ui-scale-dropdown {
+  width: 250px;
+}
+
+.ui-scale-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 8px 8px;
+}
+
+.ui-scale-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 24px;
+  border: 1px solid var(--surface-1);
+  border-radius: 7px;
+  background: var(--surface-0);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  line-height: 1;
+}
+
+.ui-scale-step:hover {
+  background: var(--surface-1);
+}
+
+.ui-scale-value {
+  min-width: 44px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.ui-scale-auto {
+  margin-left: auto;
+  padding: 4px 9px;
+  border: 1px solid var(--surface-1);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--subtext-0);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.ui-scale-auto:hover {
+  background: var(--surface-0);
+}
+
+.ui-scale-auto.active {
+  border-color: color-mix(in srgb, var(--blue) 55%, transparent);
+  color: var(--blue);
+}
+
+.ui-scale-note {
+  margin: 0;
+  padding: 0 8px 6px;
+  color: var(--subtext-0);
+  font-size: 10.5px;
+}
+
+/* Service navigation stays inside the existing 56px bar; each service keeps
+   its original full-height workspace, sidebar and window geometry. */
+#slackMessagesPageTitle,
+#linearPlanPageTitle,
+#linearInboxPageTitle {
+  display: none;
+}
+
+.service-navigation,
+.service-navigation-group {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 6px;
+}
+
+.service-navigation { padding: 0 10px; }
+.service-navigation-group { gap: 4px; }
+
+/* Keep the original notification sizing. Local navigation only reserves the
+   space previously used by the page title. */
+.top-bar:has(#serviceNavigation:not([hidden])) { grid-template-columns: max-content minmax(0, 1fr); }
+
+.service-nav-tab,
+.service-back,
+.service-return {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--subtext-0);
+  font: inherit;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* The service icon and notification target share the original colored outline. */
+.top-bar-right .service-toggle { flex: none; padding-inline: 8px; }
+.top-bar-right .chip:is(.has-notifs,.is-disconnected) .service-toggle { padding-right: 2px; }
+.top-bar-right .chip:is(.has-notifs,.is-disconnected) > :is(#linearToggle,#slackToggle) { padding-left: 2px; }
+.service-toggle.active { background: color-mix(in srgb, var(--mauve) 18%, transparent); }
+.slack-widget .service-toggle.active { background: color-mix(in srgb, var(--green) 18%, transparent); }
+/* With no notifications, keep the original quiet icon and mute control. */
+.top-bar-right .chip:not(.has-notifs,.is-disconnected) > :is(#linearToggle,#slackToggle) { display: none; }
+.service-nav-tab.active { background: var(--surface-0); color: var(--text); border-color: var(--surface-1); }
+.service-back { font-size: 16px; padding-inline: 7px; }
+.service-return { color: var(--blue); font-size: 11px; }
+.service-nav-tab:hover,
+.service-back:hover,
+.service-return:hover { background: var(--surface-0); color: var(--text); }
+.service-navigation :focus-visible,
+.service-toggle:focus-visible { outline: 1px solid var(--blue); outline-offset: 2px; }
+
+#slackServiceNavigation:not([data-view="messages"]) #slackSearchReturn { display: none; }
+body.slack-search-open .app-shell > .top-bar,
+body.slack-popover-open .app-shell > .top-bar,
+body.chip-popover-open .app-shell > .top-bar { z-index: 70; }
+
+/* Only a crowded service header truncates previews. The badges retain their
+   original size; available space never expands any notification widget. */
+@media (max-width: 1600px) {
+  .top-bar:has(#serviceNavigation:not([hidden])) .top-bar-right {
+    min-width: 0;
+    > *, > .top-bar-chips > * { flex-shrink: 0; }
+    > .chip, > .top-bar-chips > .chip { flex-shrink: 1; min-width: min-content; }
+    .chip-toggle { min-width: min-content; flex: 0 1 auto; }
+    .service-toggle { flex: none; }
+    .chip-toggle > :not(.chip-latest,.gcal-next) { flex-shrink: 0; }
+    .chip-latest, .gcal-next { min-width: 16px; }
+    .notif-dnd-toggle, .chip-clear { flex-shrink: 0; }
+    .chip.has-notifs:not(.is-dnd) :is(#linearToggle,#slackToggle) {
+      display: inline-grid;
+      grid-template-columns: max-content minmax(16px, max-content);
+    }
+    .slack-widget.has-notifs:not(.is-dnd) #slackToggle:has(.slack-direct:not([hidden])),
+    .gmail-widget.has-notifs:not(.is-dnd) #gmailToggle {
+      display: inline-grid;
+      grid-template-columns: max-content max-content minmax(16px, max-content);
+    }
+    .gcal-widget.has-events:not(.is-dnd) #gcalToggle {
+      display: inline-grid;
+      grid-template-columns: max-content minmax(16px, max-content);
+    }
+    .usage-bar { flex: 0 1 auto; min-width: 65px; overflow-x: auto; scrollbar-width: thin; }
+    .usage-prov { flex-shrink: 0; }
+  }
+}
+
+@media (max-width: 1250px) {
+  .top-bar:has(#serviceNavigation:not([hidden])) .top-bar-right { gap: 6px; }
+  .service-navigation { padding-inline: 6px; }
+  .service-nav-tab { padding-inline: 6px; }
+}
+
+@media (max-width: 1100px) {
+  .top-bar:has(#serviceNavigation:not([hidden])) .top-bar-right .usage-bar { min-width: 40px; }
+  .service-return { font-size: 0; padding-inline: 6px; }
+  .service-return::before { content: "↶"; font-size: 16px; }
+}
+

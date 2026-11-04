@@ -1,0 +1,754 @@
+/* ── WAKE task system (design docs/designs/TASKS-DESIGN.md) ─────────────────
+   Ported from the wt/wake prototype's wake.css. The "modal" shell — a centered
+   card over a dimmed+blurred backdrop; console/drawer/focus are a swap of the
+   .wake-view / .wake-panes positioning only. Consumes the Catppuccin tokens.
+   vh/vw are ×--ui-scale-inv (the app zooms via CSS zoom — see ui-scale). */
+.wake-toggle .requests-toggle-glyph {
+  color: var(--mauve);
+}
+.wake-toggle.active {
+  border-color: color-mix(in srgb, var(--mauve) 55%, var(--surface-1));
+  color: var(--mauve);
+  background: color-mix(in srgb, var(--mauve) 12%, var(--surface-0));
+}
+/* Hot-loop count badge on the ☼ toggle. The in-pane #wakeStrip is occluded by the
+   Slack Messages + requests overlays (position:fixed; inset:56px; z-index:30), so a
+   completion that arrived while you were in one of those was invisible until you
+   looked at the sidebar — this badge lives in the top bar, above them, and is the
+   glanceable "N loops are waiting on you". Count updates on every render (snapshot
+   + delta); the PULSE (below) fires only on a delta-arrived NEW loop, never the
+   boot snapshot, so a reconnect/restart never animates. */
+.wake-toggle {
+  position: relative;
+  overflow: visible;
+}
+.wake-toggle-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--mauve);
+  color: var(--crust);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 15px;
+  text-align: center;
+  box-shadow: 0 0 0 1.5px var(--surface-0);
+  pointer-events: none;
+}
+.wake-toggle-badge[hidden] {
+  display: none;
+}
+@keyframes wakeTogglePulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--mauve) 65%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--mauve) 0%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--mauve) 0%, transparent);
+  }
+}
+.wake-toggle-pulse {
+  animation: wakeTogglePulse 1.5s ease-out 2;
+}
+
+/* modal shell */
+.wake-view {
+  position: fixed;
+  inset: 0;
+  z-index: 62;
+  display: grid;
+  place-items: center;
+  padding: calc(6vh * var(--ui-scale-inv, 1)) 24px;
+  background: rgba(17, 17, 27, 0.62);
+  backdrop-filter: blur(5px);
+}
+.wake-view[hidden] {
+  display: none;
+}
+.wake-panes {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  width: min(1080px, calc(100vw * var(--ui-scale-inv, 1) - 64px));
+  height: min(760px, calc(100vh * var(--ui-scale-inv, 1) - 120px));
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--mauve) 40%, var(--surface-1));
+  border-radius: 12px;
+  background: var(--base);
+  box-shadow: 0 28px 100px rgba(0, 0, 0, 0.6);
+}
+
+/* ledger (dormant world) */
+.wake-ledger {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  border-right: 1px solid var(--surface-0);
+  background: var(--mantle);
+}
+.wake-pane-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid var(--surface-0);
+}
+.wake-pane-header .t {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+}
+.wake-pane-header .c {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+.wake-ledger-scroll {
+  overflow: auto;
+  padding: 8px 8px 14px;
+  min-height: 0;
+}
+.wake-lsec {
+  margin: 10px 6px 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--overlay-1);
+}
+.wake-lsec:first-child {
+  margin-top: 2px;
+}
+.wake-lrow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  color: var(--subtext-1);
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: default;
+}
+.wake-lrow:hover {
+  background: var(--surface-0);
+}
+.wake-lrow .nm {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wake-lrow .trg {
+  flex: 0 0 auto;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+.wake-lrow .trg .wm {
+  color: var(--sapphire);
+}
+.wake-lrow .who {
+  color: var(--subtext-0);
+  font-weight: 600;
+}
+.wake-lrow.agent .who {
+  color: var(--teal);
+}
+.wake-ledger.focused .wake-ledger-scroll {
+  box-shadow: inset 3px 0 0 var(--blue);
+}
+.wake-lrow.selected {
+  background: color-mix(in srgb, var(--blue) 16%, var(--surface-0));
+  color: var(--text);
+}
+.wake-lrow.selected .trg {
+  color: var(--subtext-1);
+}
+
+/* day surface */
+.wake-day {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  container: wake-day / inline-size;
+  min-width: 0;
+  min-height: 0;
+}
+.wake-day-header {
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--surface-0);
+}
+.wake-day-title {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+}
+.wake-day-title .glyph {
+  color: var(--mauve);
+  margin-right: 6px;
+}
+.wake-day-date {
+  color: var(--overlay-1);
+  font-size: 12px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+.wake-day-spacer {
+  flex: 1;
+}
+.wake-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface-1);
+  color: var(--subtext-1);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.wake-chip[hidden] {
+  display: none;
+}
+.wake-close {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: var(--surface-0);
+  color: var(--subtext-1);
+  font-size: 12px;
+  cursor: pointer;
+}
+.wake-close:hover {
+  color: var(--text);
+  border-color: var(--surface-2);
+}
+.wake-scroll {
+  grid-row: 3;
+  overflow: auto;
+  min-height: 0;
+  padding: 12px 16px 8px;
+}
+.wake-sec {
+  margin: 14px 0 6px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.wake-sec:first-child {
+  margin-top: 2px;
+}
+.wake-sec .n {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.wake-empty {
+  padding: 4px 10px 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* New manual task — static outside the rebuilt day surface, so WS deltas cannot
+   wipe half-typed fields. Blank Wake lands in Tray; a parsed value starts asleep. */
+.wake-new-task {
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(210px, 0.72fr) auto;
+  align-items: end;
+  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 10px 16px 12px;
+  border-bottom: 1px solid var(--surface-0);
+  background: color-mix(in srgb, var(--mauve) 7%, var(--mantle));
+}
+.wake-new-task[hidden] {
+  display: none;
+}
+/* Normal-mode `s` on a terminal borrows this form as a temporary Wake-only
+   composer. Its name/provenance are derived server-side from the terminal. */
+.wake-new-task.terminal-sleep {
+  grid-template-columns: minmax(210px, 1fr) auto;
+}
+.wake-new-task.terminal-sleep #wakeNewTaskNameField {
+  display: none;
+}
+.wake-new-heading {
+  grid-column: 1 / -1;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 800;
+}
+.wake-new-field {
+  position: relative;
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  color: var(--subtext-0);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.wake-new-field em {
+  color: var(--text-muted);
+  font-style: normal;
+  font-weight: 600;
+}
+.wake-new-field input {
+  width: 100%;
+  height: 34px;
+  padding: 0 9px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  outline: none;
+  background: var(--crust);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.wake-new-field input:focus {
+  border-color: var(--mauve);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--mauve) 35%, transparent);
+}
+.wake-new-field .wake-when-preview {
+  position: absolute;
+  right: 8px;
+  top: 29px;
+  max-width: calc(100% - 18px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+#wakeNewTaskWake:not(:placeholder-shown) {
+  padding-right: 96px;
+}
+.wake-new-actions {
+  display: flex;
+  gap: 6px;
+  padding-bottom: 1px;
+}
+.wake-new-actions button {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: var(--surface-0);
+  color: var(--subtext-1);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.wake-new-actions button.primary {
+  border-color: color-mix(in srgb, var(--mauve) 68%, var(--surface-1));
+  color: var(--mauve);
+}
+.wake-new-actions button:focus-visible {
+  border-color: var(--blue);
+  outline: none;
+}
+.wake-new-task.submitting {
+  opacity: 0.65;
+}
+/* Query the actual day-pane width, not the physical viewport: root CSS zoom can
+   make a wide viewport yield a narrow logical pane. */
+@container wake-day (max-width: 600px) {
+  .wake-new-task {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wake-new-task.terminal-sleep {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wake-new-actions {
+    justify-content: flex-end;
+  }
+}
+
+/* item rows */
+.wake-row {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 6px 10px;
+  margin: 1px 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text);
+  cursor: default;
+}
+.wake-row:hover {
+  background: var(--surface-0);
+}
+.wake-row.selected {
+  background: color-mix(in srgb, var(--blue) 16%, var(--surface-0));
+  border-color: color-mix(in srgb, var(--blue) 55%, var(--surface-1));
+}
+/* the hot loop you're on right now (its terminal is the active window) — the y
+   walk's position. A ring in the hot lane's own red, so it composes with the
+   blue keyboard cursor above instead of fighting it: a row can be both. */
+.wake-row.current {
+  border-color: color-mix(in srgb, var(--red) 50%, var(--surface-1));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 12%, transparent);
+}
+.wake-row.current:not(.selected) {
+  background: color-mix(in srgb, var(--red) 9%, var(--surface-0));
+}
+.wake-row.dim {
+  opacity: 0.5;
+}
+.wake-row .g {
+  flex: 0 0 20px;
+  text-align: center;
+  font-size: 12px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+.wake-row .nm {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wake-row .nm .who {
+  color: var(--subtext-0);
+  font-weight: 600;
+}
+.wake-row .why {
+  flex: 0 0 auto;
+  color: var(--overlay-1);
+  font-size: 11px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+.wake-row .why b {
+  color: var(--subtext-1);
+  font-weight: 600;
+}
+.wake-row.g-watermark .g {
+  color: var(--sapphire);
+}
+.wake-row.g-backstop .g {
+  color: var(--peach);
+}
+.wake-row.g-smolder .g {
+  color: var(--peach);
+  letter-spacing: 1px;
+  font-size: 8px;
+}
+.wake-row.g-confirm .g {
+  color: var(--green);
+}
+.wake-row.g-new .g {
+  color: var(--overlay-0);
+}
+.wake-row.g-due .g {
+  color: var(--yellow);
+}
+.wake-row.g-pick .g {
+  color: var(--green);
+}
+.wake-pill {
+  flex: 0 0 auto;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface-1);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.wake-pill.bounce {
+  color: var(--peach);
+}
+.wake-pill.hot {
+  color: var(--red);
+}
+.wake-pill.draft {
+  color: var(--sapphire);
+}
+
+/* inline duration input (sleep / wait / park) */
+.wake-sleep {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 9px 39px;
+}
+.wake-sleep .lbl {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.wake-sleep input {
+  width: 205px;
+  padding: 4px 9px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: var(--crust);
+  color: var(--text);
+  font-size: 12.5px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+.wake-sleep input:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+.wake-sleep .hint {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+/* live echo of what a typed duration/date resolves to */
+.wake-when-preview {
+  color: var(--green);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.wake-when-preview.bad {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* smolder bounded menu */
+.wake-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 10px 8px 39px;
+}
+.wake-menu button {
+  padding: 3px 10px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: var(--crust);
+  color: var(--subtext-1);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.wake-menu button:hover,
+.wake-menu button:focus-visible {
+  border-color: var(--peach);
+  color: var(--peach);
+  outline: none;
+}
+.wake-menu button b {
+  color: var(--peach);
+  margin-right: 5px;
+  font-weight: 700;
+}
+
+/* state line + footer */
+.wake-state {
+  grid-row: 4;
+  min-height: 20px;
+  padding: 3px 16px;
+  color: var(--peach);
+  font-size: 11.5px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+.wake-foot {
+  grid-row: 5;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--surface-0);
+  color: var(--subtext-0);
+  font-size: 11px;
+}
+.wake-foot .counts {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+.wake-foot .counts b {
+  color: var(--subtext-1);
+}
+.wake-foot .keys {
+  margin-left: auto;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wake-foot .keys code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  color: var(--text-muted);
+}
+
+/* The compact WAKE strip (top of the left pane): at most twenty hot rows, eight
+   sleeping rows and six awake-task rows. Height stays content-bounded in the
+   tree-pane's `auto` grid track — NOT an overflow:auto container, which
+   collapses to about one header in an auto track and clips its rows. The
+   normal-task window follows the focused task row, so it remains visible even
+   when "+N" says siblings are omitted. */
+.wake-strip {
+  min-height: 0;
+  padding: 6px 8px 8px;
+  border-bottom: 1px solid var(--surface-0);
+  background: color-mix(in srgb, var(--mauve) 4%, var(--mantle));
+}
+.wake-strip[hidden] {
+  display: none;
+}
+.wake-strip-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 3px 6px 5px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.wake-strip-head:hover {
+  color: var(--subtext-1);
+}
+.wake-strip-head .glyph {
+  color: var(--mauve);
+}
+.wake-strip-head.hot .c {
+  color: var(--red);
+}
+.wake-strip-head.tasks .c {
+  color: var(--blue);
+}
+/* Calm, never red (inv 5): a sleeping count is a schedule, not a debt. */
+.wake-strip-head.sleeping .glyph,
+.wake-strip-head.sleeping .c {
+  color: var(--lavender);
+}
+.wake-strip-head.after-section {
+  margin-top: 5px;
+  padding-top: 8px;
+  border-top: 1px solid var(--surface-0);
+}
+.wake-strip-more {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.wake-strip-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 4px 7px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.wake-strip-row:hover {
+  background: var(--surface-0);
+  border-color: var(--surface-1);
+}
+.wake-strip-row .g {
+  flex: 0 0 auto;
+  font-size: 11px;
+}
+.wake-strip-row.waiting .g {
+  color: var(--peach);
+}
+.wake-strip-hot-row:not(.waiting) .g {
+  color: var(--green);
+}
+.wake-strip-task-row.tray .g {
+  color: var(--sapphire);
+}
+.wake-strip-task-row.today .g {
+  color: var(--green);
+}
+.wake-strip-row .nm {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wake-strip-row.dim {
+  opacity: 0.5;
+}
+.wake-strip-task-row .lane {
+  flex: 0 0 auto;
+  color: var(--text-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+/* Sleeping rows are muted (per the mock: present, quiet) and undim on hover or
+   keyboard focus. Their state class is is-<state>, so the hot rows' .waiting /
+   .dim rules never apply. */
+.wake-strip-sleep-row {
+  color: var(--subtext-0);
+  opacity: 0.78;
+}
+.wake-strip-sleep-row:hover,
+.wake-strip-sleep-row:focus {
+  opacity: 1;
+}
+.wake-strip-sleep-row .g {
+  color: var(--overlay-1);
+}
+.wake-strip-sleep-row.is-waiting .g {
+  color: var(--peach);
+}
+.wake-strip-sleep-row .when {
+  flex: 0 0 auto;
+  color: var(--overlay-1);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+.wake-strip-task-row:focus,
+.wake-strip-sleep-row:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--blue) 58%, var(--surface-1));
+  background: color-mix(in srgb, var(--blue) 15%, var(--surface-0));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--blue) 12%, transparent);
+}
+/* same ring as the modal's hot row — one glance tells you which loop y left you
+   on, from either surface. Declared after :hover (equal specificity) so pointing
+   at another row can't visually move the marker. */
+.wake-strip-hot-row.current {
+  border-color: color-mix(in srgb, var(--red) 50%, var(--surface-1));
+  background: color-mix(in srgb, var(--red) 12%, var(--surface-0));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 12%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wake-row,
+  .wake-strip-row {
+    transition: background 0.12s ease, border-color 0.12s ease, opacity 0.18s ease;
+  }
+}
+

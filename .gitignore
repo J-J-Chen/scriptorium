@@ -1,0 +1,47 @@
+# Secrets & local config: every .env file but the documented example. It covers
+# atomic-json's .env.*.tmp sibling of .env/.env.local (worktrees write through the
+# symlink into THIS checkout; a crash between write and rename must not dirty main).
+.env*
+!.env.example
+# Key material and git bundles
+*.pem
+*.key
+*.p12
+*.bundle
+
+# Runtime state (terminal registry, logs) and generated shim binaries
+.logs/
+.viewer-bin/
+
+# Dev/test server state (isolated dev runs — see scripts/dev.sh)
+.dev-state/
+# Per-run boot-health gate state (request agent runs)
+.gate-state/
+
+# Coverage output (scripts/coverage.sh writes outside the checkout; a backstop)
+coverage/
+
+# Dependencies (also a symlink in worktrees — match with and without slash)
+node_modules
+node_modules/
+
+# An install's agent runbook and its generated Codex overlay (scripts/agent-docs-overlay.mjs).
+# This repo tracks its own copies (added with git add -f; ignore rules never untrack a
+# tracked file), so a contributor's copies stay untracked.
+CLAUDE.local.md
+AGENTS.override.md
+
+# Agent and tool runtime dirs (a shared .claude/ config, if any, can still be
+# force-added)
+.claude/
+.design/
+.gitnexus/
+.wrangler/
+__pycache__/
+
+# One-off scratch/diagnostic repro scripts (never part of the test net)
+scripts/scratch-*.mjs
+
+# OS / editor cruft
+.DS_Store
+*.swp

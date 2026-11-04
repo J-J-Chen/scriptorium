@@ -1,0 +1,964 @@
+/* plugins/pr-reviews/styles.css — the Reviews service page (#reviewsView,
+   reviews-page.js) and its own master+stack pool of review session terminals
+   (reviews-pool.js, pr-review-terminal.js) (phase 3 increment 3.16;
+   public/reviews.css until then). The loader links it only while the plugin
+   is on, after xterm.css and the shell's css/ parts: the viewport rule below
+   ties xterm.css's and wins by that order. Every selector is a .reviews-* or
+   #reviews* name. Shared pieces (.reviews-tag, .reviews-btn, .reviews-banner,
+   .reviews-split, the icons, the reviews-spin keyframes) stay in
+   public/css/widgets.css beside the chip and dropdown; this file only adds
+   the page. Colors come from css/tokens.css; sapphire is the Reviews accent. */
+
+.reviews-view {
+  --reviews-accent: var(--sapphire, #74c7ec);
+  --reviews-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  position: fixed;
+  inset: 56px 0 0;
+  z-index: 30;
+  min-height: 0;
+  overflow: hidden;
+  outline: none;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--blue) 8%, transparent), transparent 36%),
+    linear-gradient(315deg, color-mix(in srgb, var(--green) 6%, transparent), transparent 34%),
+    var(--base);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.reviews-view[hidden] {
+  display: none;
+}
+
+.reviews-view button {
+  font: inherit;
+  color: inherit;
+}
+
+.reviews-view [hidden] {
+  display: none !important;
+}
+
+.reviews-view .t-green { color: var(--green); }
+.reviews-view .t-blue { color: var(--blue); }
+
+.reviews-page {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+}
+
+/* --- the queue column ------------------------------------------------------ */
+
+.reviews-side {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  padding: 8px;
+  border-right: 1px solid var(--surface-0);
+}
+
+/* Explicit rows: the banners are often hidden, and auto-placement would then
+   move the panels into the auto row and push the footer off the page. */
+.reviews-banners {
+  display: grid;
+  grid-row: 1;
+  gap: 6px;
+}
+
+.reviews-banners .reviews-banner {
+  margin: 0;
+}
+
+.reviews-view .reviews-banner.is-muted {
+  border-color: var(--surface-1);
+  background: color-mix(in srgb, var(--surface-0) 40%, transparent);
+  color: var(--subtext-0);
+}
+
+.reviews-panels {
+  display: flex;
+  grid-row: 2;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.reviews-panel {
+  display: grid;
+  grid-template-rows: 36px auto;
+  flex: none;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--surface-1);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--mantle) 78%, transparent);
+}
+
+.reviews-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--surface-0);
+  color: var(--subtext-0);
+  font-family: var(--reviews-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.reviews-panel-head .n {
+  margin-left: auto;
+  color: var(--overlay-1);
+  font-size: 10px;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.reviews-panel.is-needYou .reviews-panel-head { color: var(--reviews-accent); }
+.reviews-panel.is-running .reviews-panel-head { color: var(--green); }
+.reviews-panel.is-approved .reviews-panel-head { color: var(--teal); }
+
+.reviews-panel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+  padding: 5px;
+}
+
+.reviews-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  box-sizing: border-box;
+  height: 42px;
+  padding: 4px 8px 4px 9px;
+  overflow: hidden;
+  border-radius: 5px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.reviews-row:hover {
+  background: color-mix(in srgb, var(--surface-0) 72%, transparent);
+}
+
+.reviews-row.is-failed {
+  background: color-mix(in srgb, var(--red) 9%, transparent);
+  box-shadow: inset 2px 0 0 var(--red);
+}
+
+.reviews-row.is-failed .reviews-row-num {
+  color: var(--red);
+}
+
+.reviews-row.is-current {
+  background: color-mix(in srgb, var(--blue) 22%, transparent);
+  box-shadow: inset 2px 0 0 var(--blue);
+}
+
+.reviews-row.is-failed.is-current {
+  box-shadow: inset 2px 0 0 var(--red);
+}
+
+.reviews-row-main {
+  display: block;
+  min-width: 0;
+}
+
+.reviews-row-title {
+  display: block;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reviews-row-num {
+  color: var(--subtext-1);
+  font-family: var(--reviews-mono);
+  font-size: 11px;
+}
+
+.reviews-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--subtext-0);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.reviews-row-meta-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Another reviewer's approval ("Approved by ana +2") keeps its room: the meta
+   text after it gives way first, and only then does it ellipsize. */
+.reviews-row-approval {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--green);
+  font-size: 10.5px;
+}
+.reviews-row-approval + .reviews-row-meta-text { flex-shrink: 1000; }
+
+.reviews-row-acts {
+  display: inline-flex;
+  flex: none;
+  gap: 4px;
+}
+
+.reviews-row.is-compact {
+  grid-template-columns: minmax(0, 1fr);
+  height: 34px;
+}
+
+.reviews-row.is-compact.has-acts {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.reviews-row.is-compact .reviews-row-title {
+  color: var(--subtext-0);
+}
+
+.reviews-done-mark.is-merged { color: var(--green); }
+.reviews-done-mark.is-closed { color: var(--overlay-1); }
+
+.reviews-row.is-skeleton {
+  cursor: default;
+}
+
+.reviews-row.is-skeleton:hover {
+  background: transparent;
+}
+
+.reviews-sk {
+  display: block;
+  width: 100%;
+  height: 9px;
+  border-radius: 4px;
+  background: var(--surface-0);
+  animation: reviews-page-pulse 1.4s ease-in-out infinite;
+}
+
+.reviews-sk.short {
+  width: 55%;
+  margin-top: 8px;
+}
+
+@keyframes reviews-page-pulse {
+  50% { opacity: 0.55; }
+}
+
+.reviews-empty {
+  padding: 12px 8px;
+  color: var(--overlay-1);
+  font-size: 12px;
+}
+
+.reviews-side-foot {
+  display: grid;
+  grid-row: 3;
+  gap: 4px;
+  padding: 6px 4px 2px;
+  border-top: 1px solid var(--surface-0);
+  color: var(--overlay-1);
+  font-size: 11px;
+}
+
+.reviews-foot-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.reviews-updated {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reviews-foot-agent {
+  overflow: hidden;
+  color: var(--subtext-0);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* One group per key and its label, sized to fit the 300px column on one line;
+   if it ever wraps, a key cap never strands its label. */
+.reviews-foot-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 7px;
+}
+
+.reviews-foot-key {
+  white-space: nowrap;
+}
+
+.reviews-foot-keys kbd + kbd {
+  margin-left: 2px;
+}
+
+.reviews-foot-keys kbd {
+  padding: 0 3px;
+  border: 1px solid var(--surface-1);
+  border-radius: 4px;
+  color: var(--overlay-1);
+  font-family: var(--reviews-mono);
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.reviews-icon-btn {
+  display: inline-grid;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--overlay-1);
+  cursor: pointer;
+}
+
+.reviews-icon-btn + .reviews-icon-btn {
+  margin-left: 0;
+}
+
+.reviews-icon-btn:hover {
+  background: var(--surface-0);
+  color: var(--text);
+}
+
+.reviews-icon-btn.is-spinning .reviews-icon {
+  animation: reviews-spin 1.1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews-icon-btn.is-spinning .reviews-icon,
+  .reviews-sk { animation: none; }
+}
+
+.reviews-flash {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  z-index: 45;
+  max-width: min(560px, calc(100% - 32px));
+  padding: 7px 12px;
+  transform: translateX(-50%);
+  border: 1px solid var(--surface-1);
+  border-radius: 8px;
+  background: var(--mantle);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  color: var(--subtext-1);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.reviews-flash[data-tone="bad"] {
+  border-color: color-mix(in srgb, var(--red) 45%, var(--surface-1));
+  color: var(--red);
+}
+
+.reviews-flash-act {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border: 1px solid var(--surface-2);
+  border-radius: 6px;
+  background: var(--surface-0);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.reviews-flash-act:hover {
+  background: var(--surface-1);
+}
+
+/* --- the pool (master + stack) ----------------------------------------------- */
+
+.reviews-pool {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-rows: repeat(var(--reviews-stack-rows, 1), minmax(0, 1fr));
+  min-width: 0;
+  min-height: 0;
+}
+
+.reviews-pool.is-single,
+.reviews-pool.is-empty {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.reviews-pool-empty {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  place-items: center;
+  padding: 24px;
+  color: var(--overlay-1);
+  font-size: 12px;
+}
+
+.reviews-window {
+  position: relative;
+  display: grid;
+  grid-template-rows: 34px minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  border-bottom: 1px solid var(--surface-0);
+  background: var(--crust);
+}
+
+.reviews-pool:not(.is-single) .reviews-window:not(.is-master) {
+  border-left: 1px solid var(--surface-0);
+}
+
+.reviews-window-head {
+  container: reviews-head / inline-size;
+  display: grid;
+  /* Title and chip get their full width first, the meta line takes what is
+     left; in a narrow stack window the chip clips instead of running under
+     the buttons. */
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 4px 6px 4px 12px;
+  border-bottom: 1px solid var(--surface-0);
+  background: color-mix(in srgb, var(--surface-0) 72%, var(--crust));
+}
+
+.reviews-wl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.reviews-wt {
+  flex: none;
+  color: var(--subtext-1);
+  font-family: var(--reviews-mono);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.reviews-window.is-focused .reviews-wt {
+  color: var(--text);
+}
+
+.reviews-prc {
+  --c: var(--reviews-accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 7px;
+  border: 1px solid color-mix(in srgb, var(--c) 45%, var(--surface-1));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--c) 10%, transparent);
+  color: var(--c);
+  cursor: default;
+  font-family: var(--reviews-mono);
+  font-size: 11px;
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reviews-prc .s {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+/* In a window header the chip is a block so a squeezed one ends in "…"
+   instead of being cut mid-word (an inline-flex box ignores text-overflow). */
+.reviews-window-head .reviews-prc {
+  display: inline-block;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.reviews-window-head .reviews-prc .s {
+  margin-right: 6px;
+}
+
+/* A narrow (stack) window folds long button labels to their icon, so the chip
+   and the PR number keep the room. */
+@container reviews-head (max-width: 560px) {
+  .reviews-window-head .reviews-btn-label {
+    display: none;
+  }
+}
+
+.reviews-prc.tone-green { --c: var(--green); }
+.reviews-prc.tone-yellow { --c: var(--yellow); }
+.reviews-prc.tone-red { --c: var(--red); }
+.reviews-prc.tone-mauve { --c: var(--mauve); }
+.reviews-prc.tone-muted,
+.reviews-prc.tone-quiet { --c: var(--overlay-1); }
+
+.reviews-hmeta {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--overlay-1);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reviews-hmeta-warn {
+  color: var(--yellow);
+}
+
+.reviews-wcs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* xterm paints its viewport black below the last whole row; let the body's
+   theme-coloured padding show through instead. */
+.reviews-term-body .xterm .xterm-viewport {
+  background-color: transparent;
+}
+
+.reviews-wc {
+  display: inline-grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: var(--surface-0);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.reviews-wc:hover {
+  border-color: var(--surface-2);
+}
+
+.reviews-wc.is-active {
+  border-color: color-mix(in srgb, var(--reviews-accent) 55%, var(--surface-1));
+  color: var(--reviews-accent);
+}
+
+.reviews-vbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid color-mix(in srgb, var(--reviews-accent) 50%, var(--surface-1));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--reviews-accent) 12%, var(--surface-0));
+  color: var(--reviews-accent);
+  cursor: pointer;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.reviews-vbtn:hover,
+.reviews-vbtn.is-open {
+  background: color-mix(in srgb, var(--reviews-accent) 24%, var(--surface-0));
+}
+
+.reviews-vbtn.is-blocked {
+  opacity: 0.5;
+}
+
+.reviews-vbtn.is-blocked:hover {
+  background: color-mix(in srgb, var(--reviews-accent) 12%, var(--surface-0));
+}
+
+.reviews-split > .reviews-vbtn:first-child {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.reviews-split > .reviews-vbtn + .reviews-vbtn {
+  padding-inline: 5px;
+  border-left: 0;
+  border-radius: 0 6px 6px 0;
+}
+
+.reviews-window-head .reviews-btn {
+  height: 26px;
+}
+
+.reviews-term {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--base);
+}
+
+/* The window that owns the page focus: blue in Normal mode, pink while its
+   xterm takes the keys (Insert), like the workspace's edit-mode ring. */
+.reviews-window.is-focused .reviews-term::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 2px solid var(--blue);
+  pointer-events: none;
+}
+
+.reviews-view[data-mode="insert"] .reviews-window.is-focused .reviews-term::after {
+  border-color: var(--pink);
+}
+
+.reviews-term-body {
+  position: relative;
+  /* FitAddon reads this element's computed width/height as usable grid space:
+     keep the padding outside those measurements so the last row stays visible. */
+  box-sizing: content-box;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 6px;
+  background: var(--base);
+  /* xterm runs at an effective zoom of 1 (applyUiScale scales its font). */
+  zoom: var(--ui-scale-inv, 1);
+}
+
+.reviews-term-body .xterm {
+  height: 100%;
+}
+
+.reviews-term-body .xterm-screen {
+  will-change: transform;
+}
+
+.reviews-term-body.letterboxed {
+  display: flex;
+  overflow: auto;
+  background: color-mix(in srgb, var(--base) 80%, black);
+}
+
+.reviews-term-body.letterboxed .xterm {
+  flex: none;
+  height: auto;
+  margin: auto;
+  outline: 1px solid rgba(255, 255, 255, 0.18);
+  outline-offset: 2px;
+}
+
+.reviews-term-chip {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  z-index: 3;
+  display: none;
+  padding: 1px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--overlay-2);
+  cursor: pointer;
+  font: 10px "SF Mono", Menlo, monospace;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.reviews-term-chip.visible {
+  display: inline-block;
+}
+
+.reviews-term-chip:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: var(--text);
+}
+
+/* Light: a black scrim darkens a light terminal under its text (1.8:1); a
+   white one lifts it (6.3:1, 12:1 on hover). */
+:root[data-theme="light"] .reviews-term-chip {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.reviews-term-status {
+  position: absolute;
+  bottom: 8px;
+  left: 10px;
+  z-index: 3;
+  max-width: calc(100% - 20px);
+  overflow: hidden;
+  padding: 3px 8px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--mantle) 92%, transparent);
+  color: var(--subtext-0);
+  font-size: 11px;
+  pointer-events: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --- Verdict + add-on menus ---------------------------------------------------- */
+
+.reviews-menu {
+  position: absolute;
+  z-index: 40;
+  width: 360px;
+  max-height: calc(100% - 16px);
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--surface-1);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--mantle) 97%, transparent);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+.reviews-menu.is-addons {
+  width: 320px;
+}
+
+.reviews-menu-sec {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  color: var(--overlay-1);
+  font-family: var(--reviews-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.reviews-menu-sec .n {
+  margin-left: auto;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.reviews-menu .reviews-banner {
+  margin: 2px 2px 4px;
+}
+
+.reviews-mi {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 10px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.reviews-mi:hover:not(.is-off, .is-session) {
+  background: color-mix(in srgb, var(--overlay-1) 10%, transparent);
+}
+
+.reviews-mi .t {
+  color: var(--text);
+  font-size: 12.5px;
+}
+
+.reviews-mi .kbd {
+  align-self: start;
+  padding: 0 4px;
+  border: 1px solid var(--surface-1);
+  border-radius: 4px;
+  color: var(--overlay-1);
+  font-family: var(--reviews-mono);
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.reviews-mi .q {
+  grid-column: 1 / -1;
+  color: var(--subtext-0);
+  font-size: 11px;
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.reviews-mi .e {
+  grid-column: 1 / -1;
+  color: var(--overlay-1);
+  font-family: var(--reviews-mono);
+  font-size: 10px;
+}
+
+.reviews-mi .e b {
+  font-weight: 700;
+}
+
+.reviews-mi.is-sel {
+  background: color-mix(in srgb, var(--overlay-1) 17%, transparent);
+  box-shadow: inset 2px 0 0 var(--reviews-accent);
+}
+
+.reviews-mi.is-off {
+  cursor: default;
+}
+
+.reviews-mi.is-off .t,
+.reviews-mi.is-off .q {
+  color: var(--overlay-0);
+}
+
+.reviews-mi-note {
+  align-self: center;
+  color: var(--overlay-1);
+  font-size: 10px;
+}
+
+.reviews-mi.is-session {
+  cursor: default;
+}
+
+.reviews-link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--subtext-1);
+  cursor: pointer;
+  font-size: 12.5px;
+}
+
+.reviews-link-btn:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.reviews-mi.is-addon .t,
+.reviews-mi.is-launch .t {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.reviews-mi.is-addon .reviews-check {
+  display: inline-grid;
+  width: 13px;
+  height: 13px;
+  place-items: center;
+  border: 1px solid var(--surface-2);
+  border-radius: 3px;
+  font-size: 10px;
+}
+
+.reviews-mi.is-addon.is-on .t {
+  color: var(--reviews-accent);
+}
+
+.reviews-mi.is-addon.is-on .reviews-check {
+  border-color: var(--reviews-accent);
+}
+
+.reviews-mi.is-launch .t {
+  color: var(--reviews-accent);
+  font-weight: 600;
+}
+
+.reviews-mhr {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--surface-0);
+}
+
+.reviews-mfoot {
+  padding: 7px 9px 4px;
+  color: var(--overlay-1);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+/* --- hover card (PR chip, pointer only) ----------------------------------------- */
+
+.reviews-hover {
+  position: absolute;
+  z-index: 40;
+  display: grid;
+  gap: 10px;
+  width: 320px;
+  padding: 12px;
+  border: 1px solid var(--surface-1);
+  border-radius: 10px;
+  background: var(--mantle);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+.reviews-hover-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reviews-hover-title {
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+.reviews-kv {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 7px 12px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.reviews-kv dt {
+  color: var(--subtext-0);
+}
+
+.reviews-kv dd {
+  margin: 0;
+  overflow: hidden;
+  color: var(--text);
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reviews-kv dd.mono {
+  font-family: var(--reviews-mono);
+}
+
+.reviews-hover-acts {
+  display: flex;
+  gap: 6px;
+}

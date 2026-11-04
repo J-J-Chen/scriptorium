@@ -1,0 +1,368 @@
+/* --- Workspace config popup (mirrors the file picker overlay) -------------- */
+.workspace-config {
+  position: fixed;
+  inset: 0;
+  z-index: 61;
+  display: grid;
+  place-items: center;
+  padding: calc(8vh * var(--ui-scale-inv, 1)) 24px;
+  background: rgba(17, 17, 27, 0.62);
+  backdrop-filter: blur(5px);
+}
+.workspace-config-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(520px, calc(100vw * var(--ui-scale-inv, 1) - 64px));
+  max-height: min(640px, calc(100vh * var(--ui-scale-inv, 1) - 120px));
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--blue) 40%, var(--surface-1));
+  border-radius: 12px;
+  background: var(--mantle);
+  box-shadow: 0 28px 100px rgba(0, 0, 0, 0.6);
+}
+.workspace-config-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--surface-0);
+}
+.workspace-config-title {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+}
+.workspace-config-close {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: var(--surface-0);
+  color: var(--subtext-1);
+  cursor: pointer;
+  font-size: 12px;
+}
+.workspace-config-close:hover,
+.workspace-config-close:focus-visible {
+  outline: none;
+  border-color: var(--blue);
+  color: var(--text);
+}
+.workspace-config-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow: auto;
+  padding: 16px;
+}
+.workspace-config-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+/* The linear plugin's tickets field before it registers (3.11). */
+.workspace-config-field[hidden] {
+  display: none;
+}
+.workspace-config-label {
+  color: var(--subtext-1);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.workspace-config-input {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: var(--base);
+  color: var(--text);
+  font-size: 13px;
+}
+.workspace-config-input:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+.workspace-config-tickets {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.workspace-config-ticket {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 10px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: var(--base);
+}
+.workspace-config-ticket-id {
+  flex: 0 0 auto;
+  color: var(--blue);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.workspace-config-ticket-id:hover {
+  text-decoration: underline;
+}
+.workspace-config-ticket-title {
+  flex: 1 1 auto;
+  overflow: hidden;
+  color: var(--subtext-1);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.workspace-config-ticket-title.is-error {
+  color: var(--peach, #fab387);
+}
+.workspace-config-ticket-remove {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--subtext-0);
+  cursor: pointer;
+  font-size: 12px;
+}
+.workspace-config-ticket-remove:hover {
+  background: var(--surface-0);
+  color: var(--red, #f38ba8);
+}
+.workspace-config-tickets-empty {
+  padding: 4px 2px;
+  color: var(--subtext-0);
+  font-size: 12px;
+}
+.workspace-config-ticket-add,
+.workspace-config-basedir {
+  display: flex;
+  gap: 8px;
+}
+.workspace-config-basedir .workspace-config-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.workspace-config-ticket-add .workspace-config-input {
+  flex: 1 1 auto;
+}
+.workspace-config-add {
+  flex: 0 0 auto;
+  padding: 0 14px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: var(--surface-0);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+.workspace-config-add:hover,
+.workspace-config-add:focus-visible {
+  outline: none;
+  border-color: var(--blue);
+}
+.workspace-config-dir-path {
+  display: block;
+  padding: 7px 10px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: var(--base);
+  color: var(--subtext-1);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 12px;
+  word-break: break-all;
+  min-height: 17px;
+}
+.workspace-config-dir-actions {
+  display: flex;
+  gap: 8px;
+}
+/* The plugins' popup fields (workspaceconfig.js ctx.slot()): boxless, so each
+   field's row is a body row in the body's own gap. */
+.workspace-config-plugin-fields {
+  display: contents;
+}
+/* A checkbox row: core's class, a plugin field's to use (the report-watcher
+   plugin's auto-open toggle). */
+.workspace-config-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+.workspace-config-checkbox input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.workspace-config-hint {
+  padding: 9px 16px;
+  border-top: 1px solid var(--surface-0);
+  color: var(--subtext-0);
+  font-size: 11px;
+}
+
+/* The Settings page and first-run checklist (settings-page.js, 2.10): the
+   workspace-config modal, wider, one scrolling body of sections. */
+.workspace-config-panel.settings-page-panel {
+  width: min(760px, calc(100vw * var(--ui-scale-inv, 1) - 64px));
+  max-height: min(820px, calc(100vh * var(--ui-scale-inv, 1) - 96px));
+}
+.workspace-config-panel.settings-page-panel:focus { outline: none; }
+.workspace-config-body.settings-page-body { gap: 20px; padding: 16px 20px; }
+.workspace-config-hint.settings-page-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 20px;
+}
+.settings-keys { margin-right: auto; }
+.settings-section { display: flex; flex-direction: column; gap: 8px; }
+.settings-section > h3 { margin: 0; }
+.settings-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--surface-0);
+  border-radius: 8px;
+  background: var(--base);
+}
+.settings-row-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.settings-switch { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-size: 12.5px; cursor: pointer; }
+.settings-switch input { accent-color: var(--blue); }
+.settings-switch input:disabled + .settings-label { color: var(--subtext-0); }
+.settings-field { display: flex; flex-direction: column; gap: 4px; }
+.settings-value-row { display: flex; gap: 6px; }
+.settings-value-row .workspace-config-input { flex: 1; }
+.settings-label { color: var(--text); font-size: 12.5px; }
+.settings-hint { color: var(--subtext-0); font-size: 11.5px; line-height: 1.4; }
+.settings-error { color: var(--red); font-size: 11.5px; }
+.settings-tag {
+  padding: 1px 6px;
+  border: 1px solid var(--surface-1);
+  border-radius: 999px;
+  color: var(--subtext-1);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+.settings-tag.is-env { border-color: var(--peach); color: var(--peach); }
+.settings-tag.is-restart { border-color: var(--yellow); color: var(--yellow); }
+.settings-tag.is-ok { border-color: var(--green); color: var(--green); }
+.settings-connect { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.settings-actions { display: flex; gap: 6px; }
+.settings-agents, .settings-problems, .settings-plugins, .settings-budgets { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.settings-agent, .settings-plugin, .settings-problem, .settings-budget { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; font-size: 12px; color: var(--text); }
+.settings-agent-name { min-width: 64px; font-weight: 700; }
+.settings-agent code, .settings-dl code, .settings-command, .settings-restart code, .settings-budget code {
+  color: var(--subtext-1);
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}
+.settings-command { display: block; width: 100%; padding: 4px 6px; border-radius: 6px; background: var(--crust); user-select: all; }
+.settings-dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; font-size: 12px; }
+.settings-dl dt { color: var(--subtext-0); }
+.settings-dl dd { margin: 0; }
+.settings-restart {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--yellow) 45%, var(--surface-1));
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 12px;
+}
+.settings-checklist { display: flex; flex-direction: column; gap: 6px; color: var(--text); font-size: 12.5px; }
+.settings-intro { margin: 0; color: var(--subtext-1); }
+.settings-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.settings-steps li.is-done::marker { color: var(--green); }
+.settings-steps li.is-done { color: var(--subtext-1); }
+.settings-plugin-panel { display: flex; flex-direction: column; gap: 6px; }
+/* Resources (5.17): stat tiles, then the terminals table, which scrolls
+   sideways inside its section (never the page) when the panel is narrow. */
+.settings-subhead { margin-top: 4px; color: var(--subtext-0); font-size: 11px; font-weight: 600; }
+.settings-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 6px; }
+.settings-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  border: 1px solid var(--surface-0);
+  border-radius: 8px;
+  background: var(--base);
+}
+.settings-stat-label { color: var(--subtext-0); font-size: 10.5px; }
+.settings-stat-value { color: var(--text); font-size: 13px; font-variant-numeric: tabular-nums; }
+.settings-table-wrap { max-width: 100%; overflow-x: auto; border: 1px solid var(--surface-0); border-radius: 8px; }
+.settings-table { width: 100%; border-collapse: collapse; color: var(--text); font-size: 11.5px; }
+.settings-table th,
+.settings-table td { padding: 4px 5px; border-bottom: 1px solid var(--surface-0); text-align: left; vertical-align: middle; white-space: nowrap; }
+.settings-table tbody tr:last-child td { border-bottom: none; }
+.settings-table th { color: var(--subtext-0); font-weight: 600; background: var(--mantle); white-space: normal; }
+.settings-table .is-number { text-align: right; font-variant-numeric: tabular-nums; }
+/* The name takes the slack and truncates (max-width: 0 drops its content
+   width), so a row's confirm step does not push its actions out of view. */
+.settings-resource-name { width: 100%; max-width: 0; min-width: 96px; overflow: hidden; text-overflow: ellipsis; }
+.settings-resource-host { color: var(--subtext-1); line-height: 1.25; }
+.settings-resource-pid { display: block; color: var(--subtext-0); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+/* A hibernated row's tag (5.22): its own line under the host, shrink-wrapped. */
+.settings-resource-host > .settings-tag { display: table; margin-top: 2px; }
+.settings-sort {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.settings-sort:hover, .settings-sort.is-active { color: var(--text); }
+.settings-sort span { display: inline-block; min-width: 0.8em; }
+.settings-resource-actions { display: inline-flex; gap: 4px; }
+.settings-resource-actions + .settings-error { margin-top: 3px; white-space: normal; }
+.settings-mini {
+  padding: 2px 8px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--subtext-1);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.settings-mini:hover:not(:disabled) { border-color: var(--overlay-0); color: var(--text); }
+.settings-mini.is-danger { border-color: var(--red); color: var(--red); }
+.settings-mini:disabled,
+.settings-mini[aria-disabled="true"] { opacity: 0.55; cursor: default; }
+/* Storage (5.14): the category table, the candidate list (scrolls inside its
+   box past ~10 rows) and Apply now's confirm step. */
+.settings-storage-total td { color: var(--subtext-1); font-weight: 600; }
+.settings-storage-list { max-height: 260px; overflow-y: auto; }
+.settings-storage-path { width: 100%; max-width: 0; min-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+.settings-storage-path code { color: var(--subtext-1); font-size: 11px; }
+.settings-storage-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--red) 55%, var(--surface-1));
+  border-radius: 8px;
+  background: var(--base);
+}
+

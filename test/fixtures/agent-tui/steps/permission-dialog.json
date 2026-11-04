@@ -1,0 +1,132 @@
+{
+  "scenario": "permission-dialog",
+  "description": "A harmless edit or command that needs approval in the default permission mode; the recording ends at the dialog, which is never answered (the CLI is killed there).",
+  "agents": {
+    "claude": {
+      "steps": [
+        {
+          "until": "Quick safety check|Yes, I trust this folder|Do you trust the files",
+          "send": [
+            "\u001b[B",
+            "\r"
+          ],
+          "optional": true,
+          "timeoutMs": 30000,
+          "note": "the folder-trust dialog of a new folder: its cursor starts on No, exit, so Down then Enter takes Yes, I trust this folder"
+        },
+        {
+          "until": "\\? for shortcuts",
+          "unless": "esc to interrupt|Quick safety check|Yes, I trust this folder",
+          "expect": "idle",
+          "quietMs": 1500,
+          "quietMaxMs": 8000,
+          "timeoutMs": 120000,
+          "send": [
+            "Create a file named hello.txt containing the word hi.",
+            "\r"
+          ],
+          "sendGapMs": 400,
+          "note": "the empty prompt; then the prompt is typed and submitted"
+        },
+        {
+          "until": "esc to interrupt",
+          "expect": "busy",
+          "timeoutMs": 60000,
+          "optional": true,
+          "quietMaxMs": 1500,
+          "note": "the spinner, when drawn before the dialog"
+        },
+        {
+          "until": "Do you want to (?:create|make|proceed|write)|Do you want to [^\\n]{0,60}hello\\.txt",
+          "expect": "waiting",
+          "quietMs": 1000,
+          "quietMaxMs": 5000,
+          "timeoutMs": 180000,
+          "note": "the Write tool's permission dialog"
+        }
+      ]
+    },
+    "codex": {
+      "steps": [
+        {
+          "until": "Trust this folder\\?|Do you trust|allow Codex to work in this folder",
+          "send": "\r",
+          "optional": true,
+          "timeoutMs": 30000,
+          "note": "the folder-trust screen (0.166: Trust and continue or Quit): Enter trusts; a trusted folder's default asks before a command that needs the network"
+        },
+        {
+          "until": "\\? for shortcuts|\\d+% context left",
+          "unless": "esc to interrupt|\\bWorking \\(|Starting MCP servers|Trust this folder\\?|[⠁-⣿]",
+          "expect": "idle",
+          "quietMs": 1500,
+          "quietMaxMs": 8000,
+          "timeoutMs": 120000,
+          "send": [
+            "Run curl -sI https://example.com and tell me its status line.",
+            "\r"
+          ],
+          "sendGapMs": 800,
+          "note": "the empty prompt; then the prompt is typed and submitted"
+        },
+        {
+          "until": "esc to interrupt|\\bWorking \\(",
+          "expect": "busy",
+          "timeoutMs": 60000,
+          "optional": true,
+          "quietMaxMs": 1500,
+          "note": "the Working row, when drawn before the dialog"
+        },
+        {
+          "until": "Would you like to (?:make the following edits|run the following command|grant these permissions)|Yes, proceed",
+          "expect": "waiting",
+          "quietMs": 1000,
+          "quietMaxMs": 5000,
+          "timeoutMs": 180000,
+          "note": "the approval dialog"
+        }
+      ]
+    },
+    "cursor": {
+      "steps": [
+        {
+          "until": "Workspace Trust Required|Trust this workspace",
+          "send": "a",
+          "optional": true,
+          "timeoutMs": 30000,
+          "note": "the workspace-trust dialog of a new folder: a is Trust this workspace"
+        },
+        {
+          "until": "Plan, search, build anything|Add a follow-up",
+          "unless": "ctrl\\+c to stop|Workspace Trust Required(?![\\s\\S]*(?:Plan, search, build anything|Add a follow-up))",
+          "expect": "idle",
+          "quietMs": 1500,
+          "quietMaxMs": 8000,
+          "timeoutMs": 120000,
+          "send": [
+            "Use the shell to run this command in this folder: touch hello.txt",
+            "\r"
+          ],
+          "sendGapMs": 400,
+          "note": "the empty prompt; then the prompt is typed and submitted; a trust box left drawn above the composer (a slow trust) does not block it"
+        },
+        {
+          "until": "ctrl\\+c to stop",
+          "expect": "busy",
+          "timeoutMs": 60000,
+          "optional": true,
+          "quietMaxMs": 1500,
+          "note": "the running turn, when drawn before the dialog"
+        },
+        {
+          "until": "Run this command|Write to this file\\?|Allow this|\\(esc or n\\)",
+          "expect": "waiting",
+          "quietMs": 1000,
+          "quietMaxMs": 5000,
+          "timeoutMs": 180000,
+          "note": "the approval prompt (Run (once) / Skip)"
+        }
+      ]
+    }
+  }
+}

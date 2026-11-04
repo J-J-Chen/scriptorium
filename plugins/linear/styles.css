@@ -1,0 +1,1680 @@
+/* plugins/linear/styles.css — Linear's pages: Plan (the focus path, the map,
+   the issue view and its reactions) and Inbox, and the Plan search (phase 4
+   increment 4.32; public/styles.css until then). The loader links it only
+   while the plugin is on, after the shell's public/css/*.css. The chip wears
+   the shell's generic chip-* frame (public/css/widgets.css). */
+
+.linear-plan-search-fields {
+  grid-template-columns: 1fr;
+}
+
+.linear-plan-search-result {
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  box-shadow: inset 2px 0 0 var(--peach);
+}
+
+.linear-plan-view {
+  position: fixed;
+  inset: 56px 0 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: minmax(268px, 24%) 8px minmax(0, 1fr);
+  min-width: 960px;
+  min-height: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--peach) 5%, transparent), transparent 38%),
+    color-mix(in srgb, var(--base) 94%, var(--crust));
+}
+
+.linear-plan-view[hidden] {
+  display: none;
+}
+
+.plan-sidebar {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+  padding: 14px 8px 14px 14px;
+}
+
+.plan-box {
+  display: grid;
+  grid-template-rows: 32px minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--surface-1);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--mantle) 78%, transparent);
+  transition: border-color 100ms ease, box-shadow 100ms ease;
+}
+
+.plan-box.is-active-focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--blue) 42%, transparent);
+}
+
+.plan-box.is-next,
+.plan-box.is-projects {
+  grid-template-rows: 32px auto;
+}
+
+.plan-box.is-projects .plan-box-body {
+  max-height: 200px;
+}
+
+.plan-box-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--surface-0);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+}
+
+.plan-box.is-next .plan-box-head {
+  color: var(--peach);
+}
+
+.plan-box.is-projects .plan-box-head {
+  color: var(--lavender);
+}
+
+.plan-box.is-ready .plan-box-head {
+  color: var(--green);
+}
+
+.plan-box-count {
+  margin-left: auto;
+  color: var(--overlay-1);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.plan-refresh {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--overlay-1);
+  cursor: pointer;
+}
+
+.plan-refresh:hover {
+  background: var(--surface-0);
+  color: var(--text);
+}
+
+.plan-focus-hint {
+  display: none;
+  color: var(--blue);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.plan-box.is-active-focus .plan-focus-hint,
+.plan-path-stage.is-active-focus .plan-focus-hint {
+  display: inline;
+}
+
+.plan-box-body {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 6px;
+  scrollbar-width: thin;
+}
+
+.plan-empty {
+  margin: 8px 6px;
+  color: var(--overlay-1);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.plan-next-card {
+  position: relative;
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  padding: 9px 52px 10px 11px;
+  border: 1px solid color-mix(in srgb, var(--peach) 48%, var(--surface-1));
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--peach) 9%, var(--mantle));
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.plan-next-id {
+  color: var(--text);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.plan-next-card.is-current {
+  box-shadow: inset 2px 0 0 color-mix(in srgb, var(--blue) 40%, transparent);
+}
+
+.plan-next-card.is-selected {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--blue) 70%, transparent);
+  background: color-mix(in srgb, var(--blue) 14%, var(--mantle));
+}
+
+.plan-next-kind {
+  color: var(--peach);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.plan-next-title {
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.plan-next-meta {
+  color: var(--subtext-0);
+  font-size: 10.5px;
+}
+
+.plan-project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 8px;
+  width: 100%;
+  padding: 7px 8px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+}
+
+.plan-project:hover {
+  background: color-mix(in srgb, var(--surface-0) 80%, transparent);
+}
+
+.plan-project.is-current {
+  background: color-mix(in srgb, var(--surface-0) 88%, transparent);
+}
+
+.plan-project.is-selected {
+  background: color-mix(in srgb, var(--blue) 22%, var(--surface-0));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--blue) 55%, transparent);
+}
+
+.plan-project-name {
+  overflow: hidden;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plan-project-counts {
+  color: var(--overlay-1);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-project-meta {
+  grid-column: 1 / -1;
+  color: var(--subtext-0);
+  font-size: 10.5px;
+}
+
+.plan-ready-group {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.plan-ready-group + .plan-ready-group {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--surface-0);
+}
+
+.plan-ready-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0 4px 2px;
+}
+
+.plan-ready-name {
+  overflow: hidden;
+  color: var(--subtext-0);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plan-ready-count {
+  margin-left: auto;
+  color: var(--overlay-1);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-ready-card {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+  padding: 7px 10px 8px;
+  border: 1px solid color-mix(in srgb, var(--green) 32%, var(--surface-1));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--green) 7%, var(--mantle));
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.plan-ready-card:hover {
+  background: color-mix(in srgb, var(--green) 12%, var(--mantle));
+}
+
+.plan-ready-card.is-current {
+  box-shadow: inset 2px 0 0 color-mix(in srgb, var(--blue) 40%, transparent);
+}
+
+.plan-ready-card.is-selected {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--blue) 70%, transparent);
+  background: color-mix(in srgb, var(--blue) 14%, var(--mantle));
+}
+
+.plan-ready-id {
+  color: var(--text);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.plan-ready-title {
+  overflow: hidden;
+  color: var(--subtext-0);
+  font-size: 12px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plan-column-divider {
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--surface-0) 62%, transparent);
+  color: var(--overlay-0);
+  font-family: monospace;
+}
+
+.plan-path-stage {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  margin: 14px 14px 14px 0;
+  border: 1px solid var(--surface-1);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--mantle) 78%, transparent);
+  transition: border-color 100ms ease, box-shadow 100ms ease;
+}
+
+.plan-path-stage.is-active-focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--blue) 42%, transparent);
+}
+
+/* The Plan's focus path: its own layout, not the Messages three-box. */
+.plan-map {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  justify-items: stretch;
+  align-content: start;
+  gap: 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px 20px 20px;
+}
+
+.plan-map-head {
+  display: grid;
+  gap: 3px;
+  margin-bottom: 14px;
+}
+
+.plan-map-kicker-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.plan-map-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px 32px;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.plan-map-chain,
+.plan-map-loose {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0;
+  min-width: 0;
+}
+
+.plan-map-loose {
+  flex: 1 1 280px;
+  justify-items: stretch;
+}
+
+.plan-map-layer {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.plan-map-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.plan-map-card {
+  position: relative;
+  width: min(280px, 100%);
+  display: grid;
+  gap: 5px;
+  padding: 12px 48px 12px 14px;
+  border: 1px solid var(--surface-1);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--mantle) 74%, transparent);
+}
+
+.plan-map-card.is-foreign {
+  border-style: dashed;
+  opacity: 0.92;
+}
+
+.plan-map-card.is-ready {
+  border-color: color-mix(in srgb, var(--green) 38%, var(--surface-1));
+}
+
+.plan-map-card.is-stuck {
+  border-color: color-mix(in srgb, var(--yellow) 42%, var(--surface-1));
+}
+
+.plan-map-card.is-bottleneck {
+  border-color: color-mix(in srgb, var(--peach) 48%, var(--surface-1));
+  background: color-mix(in srgb, var(--peach) 7%, var(--mantle));
+}
+
+.plan-map-card.is-related {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--blue) 28%, transparent);
+}
+
+.plan-map-card.is-current {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--blue) 32%, transparent);
+}
+
+.plan-map-card.is-focus {
+  width: min(340px, 100%);
+  padding: 16px 56px 16px 16px;
+  border-color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 10%, var(--mantle));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--blue) 55%, transparent);
+}
+
+.plan-map-kind {
+  color: var(--overlay-1);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.plan-map-card.is-ready .plan-map-kind { color: var(--green); }
+.plan-map-card.is-stuck .plan-map-kind { color: var(--yellow); }
+.plan-map-card.is-bottleneck .plan-map-kind { color: var(--peach); }
+.plan-map-card.is-foreign .plan-map-kind { color: var(--overlay-1); }
+
+.plan-map-rel {
+  color: var(--subtext-0);
+  font-size: 11px;
+}
+
+.plan-path-link {
+  width: 2px;
+  height: 28px;
+  background: var(--surface-1);
+}
+
+.plan-path-caption {
+  margin: 4px 0;
+  color: var(--overlay-1);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.plan-node-id {
+  color: var(--text);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.plan-node-title {
+  color: var(--subtext-1);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.plan-node-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+.plan-view .issue-chip {
+  display: inline-grid;
+  place-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border: 1px solid var(--surface-1);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-0) 70%, transparent);
+  color: var(--subtext-0);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.plan-view .issue-chip.is-progress {
+  border-color: color-mix(in srgb, var(--yellow) 50%, var(--surface-1));
+  color: var(--yellow);
+}
+
+.plan-view .issue-chip.is-todo {
+  color: var(--overlay-2);
+}
+
+.plan-view .issue-chip.is-done {
+  border-color: color-mix(in srgb, var(--green) 50%, var(--surface-1));
+  color: var(--green);
+}
+
+.plan-view .issue-chip.is-priority {
+  border-color: color-mix(in srgb, var(--peach) 46%, var(--surface-1));
+  color: var(--peach);
+}
+
+.plan-view .issue-chip.is-github {
+  border-color: color-mix(in srgb, var(--sapphire) 46%, var(--surface-1));
+  color: var(--sapphire);
+}
+
+.plan-card-actions {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  margin: 0;
+}
+
+.plan-card-action {
+  display: inline-grid;
+  place-items: center;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--surface-0) 82%, transparent);
+  color: var(--subtext-1);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 10.5px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.plan-card-action.is-link {
+  width: 22px;
+  padding: 0;
+}
+
+.plan-card-action.is-link .plan-copied-icon {
+  display: none;
+}
+
+.plan-card-action.is-link.is-copied {
+  color: var(--green);
+  border-color: color-mix(in srgb, var(--green) 50%, var(--surface-1));
+  background: color-mix(in srgb, var(--green) 14%, var(--surface-0));
+  animation: plan-copied-pop 420ms ease;
+}
+
+.plan-card-action.is-link.is-copied .plan-link-icon {
+  display: none;
+}
+
+.plan-card-action.is-link.is-copied .plan-copied-icon {
+  display: block;
+}
+
+@keyframes plan-copied-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+
+.plan-card-action.is-github {
+  color: var(--sapphire);
+  border-color: color-mix(in srgb, var(--sapphire) 40%, var(--surface-1));
+}
+
+.plan-card-action:hover {
+  background: var(--surface-0);
+  color: var(--text);
+}
+
+.plan-link-icon,
+.plan-copied-icon {
+  display: block;
+}
+
+.plan-facts {
+  margin: 10px 0 0;
+}
+
+.plan-fact {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 8px;
+  margin: 0 0 7px;
+  color: var(--subtext-0);
+  font-size: 12px;
+}
+
+.plan-fact dt {
+  color: var(--overlay-1);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.plan-live {
+  color: var(--green);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.plan-verbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.plan-verb {
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: var(--surface-0);
+  color: var(--subtext-1);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 10.5px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.plan-verb.is-wake {
+  border-color: color-mix(in srgb, var(--mauve) 46%, var(--surface-1));
+  color: var(--mauve);
+}
+
+.plan-verb:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.plan-when {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+  color: var(--overlay-1);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.plan-when input {
+  height: 26px;
+  width: 160px;
+  padding: 0 8px;
+  border: 1px solid var(--surface-1);
+  border-radius: 6px;
+  background: var(--base);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.plan-note {
+  margin: 10px 0 0;
+  color: var(--overlay-1);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.plan-roster-kicker {
+  color: var(--lavender);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+}
+
+.plan-roster-name {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.plan-roster-counts {
+  color: var(--subtext-0);
+  font-size: 11px;
+}
+
+.plan-roster-blurb {
+  margin: 0 6px 4px;
+  color: var(--overlay-1);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.plan-card-action.is-expand {
+  color: var(--lavender);
+  border-color: color-mix(in srgb, var(--lavender) 40%, var(--surface-1));
+}
+
+.plan-issue-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: color-mix(in srgb, var(--crust) 72%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.plan-issue-overlay[hidden] {
+  display: none;
+}
+
+.plan-issue-overlay.is-stack {
+  place-items: stretch;
+  padding: 16px;
+}
+
+.plan-issue-pool {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(1080px, calc(100vw * var(--ui-scale-inv, 1) - 48px));
+  height: min(840px, calc(100vh * var(--ui-scale-inv, 1) - 88px));
+  min-width: 0;
+  min-height: 0;
+}
+
+.plan-issue-overlay.is-stack .plan-issue-pool {
+  width: 100%;
+  height: 100%;
+  grid-template-columns: minmax(380px, 1.7fr) 8px minmax(240px, 1fr);
+}
+
+.plan-issue-master,
+.plan-issue-stack {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+}
+
+.plan-issue-master {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.plan-issue-pool-divider {
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--surface-0) 62%, transparent);
+  color: var(--overlay-0);
+  font-family: monospace;
+}
+
+.plan-issue-pool-divider[hidden],
+.plan-issue-stack[hidden] {
+  display: none;
+}
+
+.plan-issue-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.plan-issue-stack > .plan-issue-window {
+  flex: 1 1 0;
+  min-height: 180px;
+}
+
+.plan-issue-window {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--surface-1);
+  border-radius: 10px;
+  background: var(--base);
+  box-shadow: 0 24px 96px rgba(0, 0, 0, 0.56);
+}
+
+.plan-issue-window.is-focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--blue) 42%, transparent), 0 24px 96px rgba(0, 0, 0, 0.56);
+}
+
+.plan-issue-stack .plan-issue-window {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+}
+
+.plan-issue-stack .plan-issue-window.is-focus {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--blue) 42%, transparent), 0 8px 28px rgba(0, 0, 0, 0.32);
+}
+
+.plan-issue-stack .plan-issue-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.plan-issue-stack .plan-issue-props {
+  display: none;
+}
+
+.plan-issue-stack .plan-issue-title {
+  font-size: 18px;
+}
+
+.plan-issue-stack .plan-issue-doc {
+  padding: 14px 16px 20px;
+}
+
+.plan-issue-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px 0 16px;
+  border-bottom: 1px solid var(--surface-0);
+}
+
+.plan-issue-id {
+  color: var(--text);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.plan-issue-kind {
+  color: var(--overlay-1);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.plan-issue-kind.is-ready { color: var(--green); }
+.plan-issue-kind.is-stuck { color: var(--yellow); }
+.plan-issue-kind.is-bottleneck { color: var(--peach); }
+
+.plan-issue-bar-spacer {
+  flex: 1;
+}
+
+.plan-issue-close {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--overlay-1);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.plan-issue-close:hover {
+  background: var(--surface-0);
+  color: var(--text);
+}
+
+.plan-issue-body {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.plan-issue-replies {
+  margin: 10px 0 0;
+  padding: 0 0 0 8px;
+  border-left: 1px solid var(--surface-0);
+  list-style: none;
+}
+
+.plan-issue-replies .plan-issue-comment {
+  margin: 8px 0 0;
+  padding: 10px 8px 10px 6px;
+}
+
+.plan-issue-reply-btn {
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--overlay-1);
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.plan-issue-reply-btn:hover {
+  color: var(--text);
+}
+
+.plan-issue-comment-meta {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Reactions (linear-issue-reactions.js): a chip per emoji, then the add
+   button. A comment without any keeps a quiet add button in its header. */
+.plan-issue-reactions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.plan-issue-doc > .plan-issue-reactions {
+  margin: 14px 0 6px;
+}
+
+.plan-issue-reaction,
+.plan-issue-reaction-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 26px;
+  min-width: 26px;
+  padding: 0 9px 0 7px;
+  border: 1px solid color-mix(in srgb, var(--surface-1) 82%, transparent);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--surface-0) 48%, transparent);
+  color: var(--subtext-0);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.plan-issue-reaction-emoji {
+  display: inline-flex;
+  align-items: center;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.plan-issue-reaction-image {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.plan-issue-reaction-count {
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-issue-reaction:hover,
+.plan-issue-reaction:focus-visible,
+.plan-issue-reaction-add:hover,
+.plan-issue-reaction-add:focus-visible,
+.plan-issue-reaction-add[aria-expanded="true"] {
+  border-color: color-mix(in srgb, var(--blue) 55%, var(--surface-1));
+  color: var(--text);
+}
+
+.plan-issue-reaction.is-mine {
+  border-color: color-mix(in srgb, var(--blue) 62%, var(--surface-1));
+  background: color-mix(in srgb, var(--blue) 16%, transparent);
+  color: var(--blue);
+}
+
+.plan-issue-reaction:focus-visible,
+.plan-issue-reaction-add:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--blue) 82%, white);
+  outline-offset: 2px;
+}
+
+.plan-issue-reaction.is-pending,
+.plan-issue-reaction-add.is-pending {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.plan-issue-reaction-add {
+  width: 26px;
+  padding: 0;
+  color: var(--overlay-1);
+}
+
+.plan-issue-reaction-add svg {
+  width: 15px;
+  height: 15px;
+}
+
+.plan-issue-reaction-add.is-quiet {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--overlay-0);
+}
+
+.plan-issue-reaction-add.is-quiet:hover,
+.plan-issue-reaction-add.is-quiet:focus-visible,
+.plan-issue-reaction-add.is-quiet[aria-expanded="true"] {
+  border-color: color-mix(in srgb, var(--blue) 55%, var(--surface-1));
+  background: color-mix(in srgb, var(--surface-0) 48%, transparent);
+  color: var(--text);
+}
+
+.plan-issue-compose {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--surface-0);
+  background: color-mix(in srgb, var(--mantle) 78%, var(--base));
+}
+
+.plan-issue-comment .plan-issue-compose {
+  margin-top: 10px;
+  padding: 8px 10px 10px;
+  border: 1px solid var(--surface-0);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--base) 70%, transparent);
+}
+
+.plan-issue-compose-input {
+  width: 100%;
+  min-height: 44px;
+  max-height: 220px;
+  padding: 8px 10px;
+  border: 1px solid var(--surface-0);
+  border-radius: 8px;
+  background: var(--base);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.45;
+  resize: none;
+}
+
+.plan-issue-compose-input:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--blue) 55%, var(--surface-0));
+}
+
+.plan-issue-compose-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.plan-issue-compose-hint {
+  color: var(--overlay-1);
+  font-size: 11px;
+}
+
+.plan-issue-compose-error {
+  color: var(--red);
+  font-size: 12px;
+}
+
+.plan-issue-compose-bar .plan-verb {
+  margin-left: auto;
+}
+
+.plan-issue-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  grid-auto-rows: max-content;
+  align-content: start;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.plan-issue-doc {
+  min-width: 0;
+  min-height: 0;
+  overflow: visible;
+  padding: 22px 28px 32px;
+}
+
+.plan-issue-title {
+  margin: 0 0 16px;
+  color: var(--text);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.plan-issue-empty {
+  color: var(--overlay-1);
+  font-size: 13px;
+}
+
+.plan-issue-section {
+  margin-top: 28px;
+}
+
+.plan-issue-section h3 {
+  margin: 0 0 10px;
+  color: var(--overlay-1);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* File-window .markdown-body is a full-height scroller (height:100% +
+   overflow:auto). Inside a ticket it must flow so j/k has one bar. */
+.plan-issue-doc .markdown-body {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  overscroll-behavior: auto;
+  padding: 0;
+  font-size: 14px;
+  scroll-behavior: auto;
+}
+
+.plan-issue-link {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--surface-0);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--mantle) 70%, transparent);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.plan-issue-link + .plan-issue-link {
+  margin-top: 6px;
+}
+
+.plan-issue-link:hover {
+  background: var(--surface-0);
+}
+
+.plan-issue-link-id {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.plan-issue-link-title {
+  overflow: hidden;
+  color: var(--subtext-0);
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plan-issue-comment {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  margin: 8px 0;
+  padding: 12px 12px 12px 8px;
+  border: 1px solid color-mix(in srgb, var(--surface-0) 88%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface-0) 58%, transparent);
+}
+
+.plan-issue-comment.is-target {
+  border-color: color-mix(in srgb, var(--lavender) 55%, var(--surface-0));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--lavender) 28%, transparent);
+}
+
+.plan-issue-comment-body {
+  min-width: 0;
+}
+
+.plan-issue-comment-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.plan-issue-comment-author {
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.plan-issue-comment time,
+.plan-issue-event time {
+  color: var(--overlay-1);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.plan-issue-comment .markdown-body {
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.plan-issue-comment .markdown-body > :first-child {
+  margin-top: 0;
+}
+
+.plan-issue-comment .markdown-body > :last-child {
+  margin-bottom: 0;
+}
+
+.plan-issue-activity {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid var(--surface-0);
+}
+
+.plan-issue-activity > h3 {
+  margin: 0 0 14px;
+  color: var(--subtext-0);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.plan-issue-activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plan-issue-event {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 4px;
+  color: var(--overlay-1);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.plan-issue-event-body {
+  min-width: 0;
+}
+
+.plan-issue-event-author {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.plan-issue-event-text {
+  color: var(--overlay-1);
+}
+
+.plan-issue-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--avatar-tone, var(--lavender)) 28%, var(--surface-0));
+  color: var(--avatar-tone, var(--lavender));
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.plan-issue-props {
+  min-width: 0;
+  min-height: 0;
+  overflow: visible;
+  padding: 16px 16px 24px;
+  border-left: 1px solid var(--surface-0);
+  background: color-mix(in srgb, var(--mantle) 62%, transparent);
+}
+
+.plan-issue-prop {
+  display: grid;
+  gap: 3px;
+  margin-bottom: 14px;
+}
+
+.plan-issue-prop dt {
+  color: var(--overlay-1);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.plan-issue-prop dd {
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.plan-issue-hints {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.plan-issue-hint {
+  position: absolute;
+  z-index: 41;
+  min-width: 16px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--yellow);
+  color: var(--crust);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  transform: translate(-15%, -70%);
+}
+
+.plan-issue-hint b {
+  color: var(--red);
+}
+
+@media (max-width: 900px) {
+  .plan-issue-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .plan-issue-props {
+    border-left: 0;
+    border-top: 1px solid var(--surface-0);
+  }
+}
+
+/* Linear Inbox — notification history. Linear diamond / `a` toggle it. */
+.linear-inbox-view {
+  position: fixed;
+  inset: 56px 0 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: minmax(288px, 28%) 8px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  min-width: 960px;
+  min-height: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--lavender) 6%, transparent), transparent 38%),
+    color-mix(in srgb, var(--base) 94%, var(--crust));
+}
+
+#linearInboxLive {
+  grid-column: 1;
+  grid-row: 1;
+  pointer-events: none;
+}
+
+.linear-inbox-view[hidden] {
+  display: none;
+}
+
+.inbox-sidebar {
+  display: grid;
+  grid-template-rows: minmax(0, 38%) minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+  padding: 14px 8px 14px 14px;
+}
+
+.inbox-box.is-unread .plan-box-head {
+  color: var(--lavender);
+}
+
+.inbox-box.is-all .plan-box-head {
+  color: var(--overlay-1);
+}
+
+.inbox-list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+}
+
+.inbox-empty {
+  padding: 14px 12px;
+  color: var(--overlay-1);
+  font-size: 12px;
+}
+
+.inbox-day-label {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 6px 12px 4px;
+  background: color-mix(in srgb, var(--mantle) 92%, transparent);
+  color: var(--overlay-1);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.inbox-row {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+  padding: 7px 12px 8px 10px;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--surface-0) 70%, transparent);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.inbox-row:hover {
+  background: color-mix(in srgb, var(--surface-0) 70%, transparent);
+}
+
+.inbox-row.is-selected {
+  background: color-mix(in srgb, var(--lavender) 16%, var(--surface-0));
+}
+
+.inbox-row-pip {
+  width: 7px;
+  height: 7px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.inbox-row.is-unread .inbox-row-pip {
+  background: var(--lavender);
+}
+
+.inbox-row-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.inbox-row-label {
+  color: var(--overlay-1);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.inbox-row-title {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inbox-row.is-unread .inbox-row-title {
+  color: var(--text);
+}
+
+.inbox-row:not(.is-unread) .inbox-row-title {
+  color: var(--subtext-1);
+  font-weight: 500;
+}
+
+.inbox-row-summary {
+  overflow: hidden;
+  color: var(--subtext-0);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inbox-row-meta {
+  overflow: hidden;
+  color: var(--overlay-1);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inbox-load-more {
+  margin: 8px 12px 12px;
+  padding: 6px 10px;
+  border: 1px solid var(--surface-1);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--subtext-0);
+  cursor: pointer;
+}
+
+.inbox-load-more:hover {
+  border-color: var(--lavender);
+  color: var(--text);
+}
+
+.inbox-detail {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  padding: 14px 14px 14px 8px;
+}
+
+.inbox-detail.is-active-focus .inbox-detail-window {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--blue) 42%, transparent);
+}
+
+.inbox-detail-window {
+  display: grid;
+  grid-template-rows: 36px minmax(0, 1fr);
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--surface-1);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--mantle) 78%, transparent);
+}
+
+.inbox-detail-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  min-width: 0;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--surface-0);
+}
+
+.inbox-detail-label {
+  color: var(--overlay-1);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.inbox-detail-label.is-unread {
+  color: var(--lavender);
+}
+
+.inbox-detail-meta {
+  overflow: hidden;
+  color: var(--overlay-1);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inbox-detail-spacer {
+  flex: 1;
+}
+
+.inbox-detail-window .plan-issue-body {
+  min-height: 0;
+}
+
+.inbox-detail-window .plan-issue-layout {
+  min-height: 0;
+}
+
+.inbox-detail-empty {
+  padding: 28px 22px;
+  color: var(--overlay-1);
+}
+
+.inbox-detail-summary {
+  margin: 0 0 16px;
+  color: var(--subtext-0);
+  font-size: 14px;
+}
+
+.inbox-detail-comment {
+  margin: 0 0 16px;
+}
+
+.inbox-detail-url {
+  margin: 12px 0 0;
+  overflow-wrap: anywhere;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 12px;
+}
+
+.inbox-detail-url a {
+  color: var(--lavender);
+}
+
+.linear-inbox-search-overlay {
+  z-index: 40;
+}
+
+.linear-inbox-search-fields {
+  margin-bottom: 8px;
+}
+
+.linear-inbox-view[data-focus-group="unread"] .inbox-box.is-unread .plan-focus-hint,
+.linear-inbox-view[data-focus-group="all"] .inbox-box.is-all .plan-focus-hint,
+.linear-inbox-view[data-focus-group="detail"] .inbox-detail .plan-focus-hint {
+  display: inline;
+}

@@ -1,0 +1,60 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"/private/tmp/rv-viewer-bin-fixture/bin/agent-session\" claude-session-start",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"/private/tmp/rv-viewer-bin-fixture/bin/agent-stop\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"/private/tmp/rv-viewer-bin-fixture/bin/claude-session-event\" UserPromptSubmit",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"/private/tmp/rv-viewer-bin-fixture/bin/claude-session-event\" StopFailure",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"/private/tmp/rv-viewer-bin-fixture/bin/claude-notification\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

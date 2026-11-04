@@ -1,0 +1,13 @@
+{
+  "agent": "cursor",
+  "version": "2026.10.14-941492e",
+  "scenario": "turn-finished",
+  "recorded": null,
+  "synthetic": true,
+  "source": "probe-ai-activity.mjs: the follow-up placeholder with ctrl+c, a leftover Working row above Add a follow-up, the composer with its Tip row",
+  "timeline": [
+    {"event": 0, "state": "busy"},
+    {"event": 1, "state": "finished"},
+    {"event": 2, "state": "finished"}
+  ]
+}

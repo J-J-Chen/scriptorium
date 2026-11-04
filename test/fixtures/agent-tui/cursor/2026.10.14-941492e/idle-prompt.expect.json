@@ -1,0 +1,11 @@
+{
+  "agent": "cursor",
+  "version": "2026.10.14-941492e",
+  "scenario": "idle-prompt",
+  "recorded": null,
+  "synthetic": true,
+  "source": "probe-ai-activity.mjs: the Cursor fresh-launch composer",
+  "timeline": [
+    {"event": 0, "state": "idle"}
+  ]
+}

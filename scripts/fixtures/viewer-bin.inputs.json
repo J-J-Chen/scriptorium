@@ -1,0 +1,7 @@
+{
+  "binDir": "/private/tmp/rv-viewer-bin-fixture/bin",
+  "realAgent": "/opt/x/agent",
+  "locale": "en_US.UTF-8",
+  "codexEffort": "ultra",
+  "codexLegacyOverrides": true
+}

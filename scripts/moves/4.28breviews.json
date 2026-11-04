@@ -1,0 +1,33 @@
+{
+  "increment": "4.28breviews",
+  "moves": [
+    {
+      "from": "public/js/pr-review-terminal.js",
+      "to": "plugins/pr-reviews/client/legacy/pr-review-terminal.js"
+    },
+    {
+      "from": "public/js/reviews-api.js",
+      "to": "plugins/pr-reviews/client/legacy/reviews-api.js"
+    },
+    {
+      "from": "public/js/reviews-format.js",
+      "to": "plugins/pr-reviews/client/legacy/reviews-format.js"
+    },
+    {
+      "from": "public/js/reviews-page.js",
+      "to": "plugins/pr-reviews/client/legacy/reviews-page.js"
+    },
+    {
+      "from": "public/js/reviews-pool.js",
+      "to": "plugins/pr-reviews/client/legacy/reviews-pool.js"
+    },
+    {
+      "from": "public/js/reviews-settings.js",
+      "to": "plugins/pr-reviews/client/legacy/reviews-settings.js"
+    },
+    {
+      "from": "public/js/widgets/pr-reviews.js",
+      "to": "plugins/pr-reviews/client/legacy/widgets/pr-reviews.js"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "agent": "claude",
+  "version": "2.1.288",
+  "scenario": "turn-finished",
+  "recorded": "2026-11-03",
+  "synthetic": false,
+  "source": "scripts/record-agent-fixture.mjs --steps steps/turn-finished.json",
+  "castSha256": "eb00dafc0774d1607a7bc111aafff68b7f5aa75c42ed24bc78551abc9a8d7b9f",
+  "timeline": [
+    {"event": 8, "state": "idle"},
+    {"event": 21, "state": "busy"},
+    {"event": 22, "state": "finished"}
+  ]
+}
